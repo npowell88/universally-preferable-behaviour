@@ -74,30 +74,37 @@ The tuner hands you a report: “Middle C is in tune. Middle C is not in tune.�
 
 Alice submits a four-minute recording. The audition panel says it’s too long. You change just the name on the file to Bob’s. Now it fits. “How do you work out the time limit?” you ask. “Three minutes for Alice. Five for Bob.”
 
-### A3. Which night did they agree on?<a id="a3-is-an-equal-chance-to-impose-enough"></a>
+### A3. Did they agree?<a id="a3-which-night-did-they-agree-on"></a><a id="a3-is-an-equal-chance-to-impose-enough"></a>
 
-Bob has booked the only piano for six each evening. The organizer asks both players, “Shall we give Bob’s hour to Alice?”
+Bob has booked the only piano for six. Alice wants his slot. The organizer asks them separately, “Who do you want at the piano at six?”
 
-- **Tonight:** Alice says yes. Bob says no.
-- **Tomorrow:** Alice says no. Bob says yes.
+“Me,” says Alice.
 
-“I have a yes from each of you,” says the organizer, handing Alice the key for tonight.
+“Me,” says Bob.
 
-**Which night got two yeses?** The organizer has borrowed Bob’s yes from tomorrow. Can the two agree on tonight while Bob’s answer for tonight is still no?
+“Perfect,” says the organizer. “You agree.”
+
+**Replace each “me” with the speaker’s name.** Now ask both players, “Do you want Alice to take Bob’s place at the piano at six?”
+
+Alice says yes. Bob says no. Could they both want that switch without Bob changing his mind?
+
+The organizer tries again. “All right, they disagree. Our system lets Alice cancel Bob’s booking and take his place anyway.” That system can work exactly as designed. What it gives up is A3: the switch can go ahead even while Bob’s answer makes agreement impossible.
 
 ### A4. How do you submit the form?<a id="a4-what-should-alice-have-done"></a>
 
 The entry form has one box. Tick it and the screen says, “This box must be empty.” Leave it empty and the screen says, “This box must be ticked.” What would a correctly filled-in form look like?
 
-### A5. Whom did we forget to ask?
+### A5. What’s it got to do with Bob?<a id="a5-whom-did-we-forget-to-ask"></a>
 
-The orchestra votes to use Bob’s violin as a spare. Bob asks, “Was I outvoted?”
+Alice asks an engraver to carve her initials into the back of her violin. As he lifts it out of the case, she spots a familiar scratch.
 
-“No. We counted everyone’s vote except yours.”
+“Wait! I picked up the wrong case. We’d better ask Bob first.”
 
-“Whose vote would you leave out if you picked a different violin?”
+“What’s it got to do with Bob?”
 
-“The owner’s.”
+**“It’s his violin.”**
+
+Even if Bob says yes, the engraver can turn down the job. But if owning the violin gives Bob no say at all, why ask him rather than the next person who walks past the shop?
 
 ### A6. Who interrupted the song?<a id="a6-can-an-aggressor-veto-a-defense"></a>
 
@@ -114,7 +121,7 @@ The director announces, “We have four volunteers!” You ask how each one sign
 
 The director can assign a solo without a volunteer. But how many volunteers are on that list?
 
-The tuner asks us to believe a contradiction. The organizer has another way out: “I know Bob said no. Our booking system lets me give his hour to Alice anyway.” That system can work exactly as designed. What it gives up is the requirement that both players could agree to the very change it makes. Now let’s see what that distinction means for the bicycle.
+Now return to the bicycle. **Whose answer counts?** That’s the question behind A5. **What if the owner’s answer is a firm no?** That’s where A3 comes in.
 
 ## 1. The difference between asking and imposing
 
