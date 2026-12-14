@@ -46,7 +46,11 @@ The labels A1–A7 are ours. They distinguish the rules of reasoning, the facts 
 
 **A2. Universality.** If two people exchange places and all the relevant facts go with the roles, the verdict must stay the same. This is a test of a general moral rule. We can examine a single taking without first proving anything about every other person.
 
-**A3. Both must be able to will the same act.** Suppose someone initiates an act that removes an option from a person entitled to a say about it. Permission requires at least one way for both people to will that very act together, keeping the affected person’s settled answer fixed. Being willing to lend the bicycle tomorrow cannot answer the question about tonight. If the owner really is undecided, a yes remains possible. That is different from having said yes.
+**A3. May Alice go ahead after Bob says no?** Alice asks to borrow Bob’s bicycle. “Not tonight,” he says. “I need it to get home.” Asking leaves Bob free to ride home. If Alice rides away on his bicycle, Bob loses that choice.
+
+Suppose you initiate an act that takes away a choice someone else is entitled to make. A3 says: **if that person firmly objects to what you’re about to do, you may not go ahead.**
+
+The proof calls this the test of whether both people *could will the same act*. In plain English, could they both agree to Alice taking the bicycle tonight, given Bob’s answer? No. To get agreement, we’d have to change his no to a yes. If Bob were still undecided, agreement would be possible, but Alice wouldn’t yet have his consent.
 
 **A4. There must be a way to comply.** For each choice under review, the rule must permit at least one course of action. We divide the possibilities into doing this act and refraining from it. This assumption matters when we say what someone *must* do, beyond identifying what they *may not* do.
 
@@ -74,21 +78,21 @@ The tuner hands you a report: “Middle C is in tune. Middle C is not in tune.�
 
 Alice submits a four-minute recording. The audition panel says it’s too long. You change just the name on the file to Bob’s. Now it fits. “How do you work out the time limit?” you ask. “Three minutes for Alice. Five for Bob.”
 
-### A3. Did they agree?<a id="a3-which-night-did-they-agree-on"></a><a id="a3-is-an-equal-chance-to-impose-enough"></a>
+### A3. May Alice take Bob’s turn anyway?<a id="a3-did-they-agree"></a><a id="a3-which-night-did-they-agree-on"></a><a id="a3-is-an-equal-chance-to-impose-enough"></a>
 
-Bob has booked the only piano for six. Alice wants his slot. The organizer asks them separately, “Who do you want at the piano at six?”
+Bob has booked the only piano for six. Alice asks, “Can I have your turn?”
 
-“Me,” says Alice.
+“No,” says Bob. “It’s my only chance to rehearse before the concert.”
 
-“Me,” says Bob.
+The organizer tells Alice, “I heard him. You can cancel his booking and take his turn anyway.”
 
-“Perfect,” says the organizer. “You agree.”
+“You mean the booking page lets me do that?”
 
-**Replace each “me” with the speaker’s name.** Now ask both players, “Do you want Alice to take Bob’s place at the piano at six?”
+“I mean **you’d be doing nothing wrong.**”
 
-Alice says yes. Bob says no. Could they both want that switch without Bob changing his mind?
+The organizer knows Bob said no and knows what he’ll lose. **A3 says Alice may not take Bob’s turn while his no stands. The organizer says she may.**
 
-The organizer tries again. “All right, they disagree. Our system lets Alice cancel Bob’s booking and take his place anyway.” That system can work exactly as designed. What it gives up is A3: the switch can go ahead even while Bob’s answer makes agreement impossible.
+**What would rejecting A3 mean?** You’d have to accept at least one exception, though it needn’t be this piano booking. Somewhere you’d have to be willing to say, “Yes, Bob had a say. Yes, he firmly refused. And it was still all right for Alice to step in and take that choice away from him.”
 
 ### A4. How do you submit the form?<a id="a4-what-should-alice-have-done"></a>
 
