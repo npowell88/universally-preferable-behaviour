@@ -598,9 +598,17 @@ Enforcement.Tests.without_liberty (i : Bool) :
 ## checks/ImpositionChecks.lean
 Imposition.share_iff (e : Imposition.Event) : Imposition.Share e ↔ e.stance ≠ some false
 'Imposition.share_iff' does not depend on any axioms
+Imposition.no_share {e : Imposition.Event} (no : e.stance = some false) : ¬Imposition.Share e
+'Imposition.no_share' does not depend on any axioms
+Imposition.exclude_of_no_share {X : Type} {F : X → Imposition.Event} {P : X → Bool → Prop} (test : Imposition.Test F P)
+  (x : X) (scope : Imposition.Scope (F x)) (blocked : ¬Imposition.Share (F x)) : ¬P x true
+'Imposition.exclude_of_no_share' does not depend on any axioms
 Imposition.exclude {X : Type} {F : X → Imposition.Event} {P : X → Bool → Prop} (test : Imposition.Test F P) (x : X)
   (facts : Imposition.Opposed (F x)) : ¬P x true
 'Imposition.exclude' does not depend on any axioms
+Imposition.duty_of_exclusion {X : Type} {P : X → Bool → Prop} (x : X) (excluded : ¬P x true) (live : ∃ b, P x b) :
+  P x false ∧ ∀ (b : Bool), P x b → b = false
+'Imposition.duty_of_exclusion' does not depend on any axioms
 Imposition.duty {X : Type} {F : X → Imposition.Event} {P : X → Bool → Prop} (test : Imposition.Test F P) (x : X)
   (facts : Imposition.Opposed (F x)) (live : ∃ b, P x b) : P x false ∧ ∀ (b : Bool), P x b → b = false
 'Imposition.duty' does not depend on any axioms
@@ -688,6 +696,18 @@ Imposition.Audit.rival_case :
                   ¬Direct.Audit.loose (Direct.Audit.scene Direct.Audit.child) true ∧
                     ¬Imposition.Audit.Checks Direct.Audit.loose
 'Imposition.Audit.rival_case' does not depend on any axioms
+Imposition.Audit.same_ride (i : Bool) :
+  (¬∃ b, b = true ∧ (Imposition.Audit.event Imposition.Audit.ride).stance = some b) ∧
+    Imposition.Scope (Imposition.Audit.event Imposition.Audit.ride) ∧
+      ¬Imposition.Share (Imposition.Audit.event Imposition.Audit.ride) ∧
+        Imposition.Audit.menu Enforcement.Tests.Mode.reciprocal i Imposition.Audit.eight true ∧
+          Imposition.Audit.menu Enforcement.Tests.Mode.reciprocal i Imposition.Audit.eight false ∧
+            ¬Imposition.Test (fun v => Imposition.Audit.event (Imposition.Audit.opposedBike v))
+                  (Imposition.Audit.menu Enforcement.Tests.Mode.reciprocal i) ∧
+              Imposition.Audit.Checks Direct.standard ∧
+                ¬Imposition.Audit.readPolicy Direct.standard Imposition.Audit.ride true ∧
+                  Imposition.Audit.readPolicy Direct.standard Imposition.Audit.ride false
+'Imposition.Audit.same_ride' does not depend on any axioms
 Imposition.Audit.reciprocal (i : Bool) :
   Direct.Universal.UPB (Enforcement.Tests.rank Enforcement.Tests.Mode.reciprocal)
       (Enforcement.Tests.code Enforcement.Tests.Mode.reciprocal) ∧
@@ -1764,4 +1784,4 @@ Verdict.hardTest :
     Refusal.transport (Verdict.access false) ∧ ¬Refusal.safe (Verdict.access false) ∧ Refusal.safe (Verdict.access true)
 'Verdict.hardTest' does not depend on any axioms
 
-PASS: 63 Lean files; 343 axiom checks; no axiom dependencies.
+PASS: 63 Lean files; 347 axiom checks; no axiom dependencies.
