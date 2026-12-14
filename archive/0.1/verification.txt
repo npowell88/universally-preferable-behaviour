@@ -1,0 +1,89 @@
+Lean 4.12.0
+
+Check.lean
+UPBPaper.one {p : Policy} {g : GroundsTest} {a : Description} (h : A6 p) (scope : targeted a)
+  (absence : ∀ (f : Facts), f.act = a → ¬ground g f) : ¬possible g p a
+'UPBPaper.one' does not depend on any axioms
+UPBPaper.five {p : Policy} {g : GroundsTest} (h : A6 p) (n : A10 g) : AllFive fun a => ¬possible g p a
+'UPBPaper.five' does not depend on any axioms
+UPBPaper.permission (g : GroundsTest) (s : Scene) : code g s true true ↔ Basis (event g s.f)
+'UPBPaper.permission' does not depend on any axioms
+UPBPaper.upb (g : GroundsTest) : Universal.Complete (code g) ∧ Universal.UPB (comparison g) (code g)
+'UPBPaper.upb' does not depend on any axioms
+UPBPaper.verdicts {g : GroundsTest} (n : A10 g) (s : Scene) : targeted s.f.act → code g s true false
+'UPBPaper.verdicts' does not depend on any axioms
+Audit.controls :
+  A6 Basis ∧
+    A10 Audit.narrow ∧
+      code Audit.narrow (Audit.scene Audit.bike) true false ∧
+        code Audit.narrow (Audit.scene Audit.transfer) true true ∧
+          code Audit.narrow (Audit.scene Audit.defense) true true ∧
+            code Audit.narrow (Audit.scene Audit.defense) false true
+'Audit.controls' does not depend on any axioms
+Audit.dropA6 : A10 Audit.narrow ∧ ¬A6 Audit.bodilyOnly ∧ possible Audit.narrow Audit.bodilyOnly theft
+'Audit.dropA6' does not depend on any axioms
+Audit.dropA10 :
+  A6 Basis ∧
+    ¬A10 Audit.economy ∧
+      possible Audit.economy Basis theft ∧
+        Universal.UPB (comparison Audit.economy) (code Audit.economy) ∧
+          code Audit.economy (Audit.scene Audit.bike) true true
+'Audit.dropA10' does not depend on any axioms
+Audit.realized : AllFive fun a => ∃ f, f.act = a
+'Audit.realized' does not depend on any axioms
+
+CheckAppendix.lean
+UPBPaper.P4Standard.ban_iff {g : Universal.Arena} {R : Type} {d : P4Standard.Data g R} (m : Universal.Matched g)
+  (live : Universal.Live (P4Standard.safe d)) (s : g.Case) (a : g.Question) :
+  P4Standard.necessaryBan d s a ↔ ∀ (p : g.Plan s), g.occurs s a p → ¬P4Standard.safe d s p
+'UPBPaper.P4Standard.ban_iff' does not depend on any axioms
+UPBPaper.P4Standard.prefer_abstaining {g : Universal.Arena} {R : Type} {d : P4Standard.Data g R}
+  (m : Universal.Matched g) (live : Universal.Live (P4Standard.safe d)) {s : g.Case} {a : g.Question}
+  (n : P4Standard.necessaryBan d s a) :
+  ∃ q,
+    P4Standard.safe d s q ∧
+      ¬g.occurs s a q ∧ ∀ (p : g.Plan s), g.occurs s a p → Universal.Step (P4Standard.better d) s q p
+'UPBPaper.P4Standard.prefer_abstaining' does not depend on any axioms
+UPBPaper.P4Standard.negative_upb {g : Universal.Arena} {R : Type} {d : P4Standard.Data g R} (m : Universal.Matched g)
+  (live : Universal.Live (P4Standard.safe d)) : Universal.UPB (P4Standard.better d) (P4Standard.prohibitions d)
+'UPBPaper.P4Standard.negative_upb' does not depend on any axioms
+UPBPaper.Enforcement.liberty {g : Universal.Arena} {R : Type} {d : P4Standard.Data g R} {J : Universal.Standard g}
+  {E : Enforcement.Response g} (p4 : P4Standard.respects d J) (enf : Enforcement.enforceable E J) {s : g.Case}
+  {a : g.Question} (total : Universal.May J s a ∨ ¬Universal.May J s a) {p : g.Plan s} (act : g.occurs s a p)
+  (plain : Enforcement.protectedFrom d E s a p) : Universal.May J s a
+'UPBPaper.Enforcement.liberty' does not depend on any axioms
+UPBPaper.Exchange.negatives (s : Bool) :
+  (∀ (i : Exchange.Intrusion), Exchange.banned s (Exchange.Act.invade i)) ∧
+    ∀ (c : Exchange.Choice), Exchange.banned s (Exchange.Act.free c).stop
+'UPBPaper.Exchange.negatives' does not depend on any axioms
+UPBPaper.Exchange.negative_rule :
+  Universal.Live Exchange.good ∧ Universal.UPB (P4Standard.better Exchange.data) (P4Standard.prohibitions Exchange.data)
+'UPBPaper.Exchange.negative_rule' does not depend on any axioms
+UPBPaper.Exchange.exact_cost {J : Universal.Standard Exchange.g} (p4 : P4Standard.respects Exchange.data J)
+  (total : Universal.Complete (P4Standard.report J)) :
+  Enforcement.enforceable Exchange.block J ↔ P4Standard.maximal Exchange.data J
+'UPBPaper.Exchange.exact_cost' does not depend on any axioms
+UPBPaper.Exchange.narrow_test :
+  P4Standard.eligible Exchange.data Exchange.narrow ∧
+    Universal.Complete (P4Standard.report Exchange.narrow) ∧
+      (∀ (s : Exchange.g.Case),
+          Exchange.narrow s (Exchange.Act.free Exchange.Choice.gift) ∧
+            Exchange.narrow s (Exchange.Act.free Exchange.Choice.decline) ∧
+              ¬Exchange.narrow s (Exchange.Act.free Exchange.Choice.trade) ∧
+                ¬Exchange.narrow s (Exchange.Act.invade Exchange.Intrusion.attack).stop) ∧
+        ¬Enforcement.enforceable Exchange.block Exchange.narrow ∧
+          ¬Universal.UPB (P4Standard.better Exchange.data) (P4Standard.report Exchange.narrow)
+'UPBPaper.Exchange.narrow_test' does not depend on any axioms
+UPBPaper.Synthesis.with_enforcement {J : Universal.Standard Exchange.g} (p4 : P4Standard.respects Exchange.data J)
+  (total : Universal.Complete (P4Standard.report J)) (enf : Enforcement.enforceable Exchange.block J) (s : Bool) :
+  Universal.UPB (P4Standard.better Exchange.data) (P4Standard.report J) ∧
+    (∀ (c : Exchange.Choice), Criteria.Optional (J s) (Exchange.Act.free c)) ∧
+      (∀ (i : Exchange.Intrusion),
+          ¬J s (Exchange.Act.invade i) ∧ Criteria.Optional (J !s) (Exchange.Act.invade i).stop) ∧
+        (∀ (c : Exchange.Choice), ¬J (!s) (Exchange.Act.free c).stop) ∧
+          ∀ (i : Exchange.Intrusion), ¬J s (Exchange.Act.invade i).stop.stop
+'UPBPaper.Synthesis.with_enforcement' does not depend on any axioms
+UPBPaper.Synthesis.witness :
+  P4Standard.eligible Exchange.data Exchange.good ∧
+    Universal.Complete (P4Standard.report Exchange.good) ∧ Enforcement.enforceable Exchange.block Exchange.good
+'UPBPaper.Synthesis.witness' does not depend on any axioms
