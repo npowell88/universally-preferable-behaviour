@@ -58,67 +58,136 @@ We can also run the argument backwards. Does a proposed principle explain a proh
 
 ## What we assume
 
-Alice wants to ride Bob’s bicycle tonight. A *case* tells us what she proposes and the circumstances. A *standard* tells us which plans are morally permissible. Here the plans are to take the ride or to refrain. “May Alice ride?” asks what the standard permits, not whether the bicycle is unlocked.
+Alice wants to ride Bob’s bicycle tonight. The bicycle is unlocked and ready to ride. Bob has asked her to leave it where it is. You can already answer two questions: *Is Alice physically able to ride away?* Yes. *Does Bob want her to take it?* No. The question for the proof is a third one: **May Alice take it?**
+
+A *case* tells us what Alice proposes and the circumstances. A *plan* is one of the choices we’re considering. Here there are two: ride away on the bicycle or refrain from taking that ride. A *standard* tells us which plans are morally permissible. We can keep the case exactly the same and try out different standards.
 
 A1–A7 are our labels. Some describe how we reason, some specify facts we supply, and some put conditions on a moral standard. The links show where each enters the formalization.
 
 ### A1. Consistency
 
-**A statement and its negation cannot both be true in the same respect in the same case.** This is a rule of reasoning. “Alice may ride tonight” contradicts “Alice may not ride tonight.” It does not contradict “Alice may leave the bicycle where it is.”
+**A statement and its negation cannot both be true in the same respect in the same case.**
 
-Someone could write both a permission and a prohibition in a rulebook. But no single standard could [honor both entries](proof/Frame.lean#L77-L88): the permission requires a permitted plan in which she rides, and the prohibition rules out every such plan. A blank entry says neither.
+A1 is a rule of reasoning. Suppose a rulebook says, “Alice may ride tonight.” Compare two possible entries on the next page:
+
+- “Alice is forbidden to ride tonight.” This contradicts the first entry. One says yes and the other says no to **the same question**.
+- “Alice may leave the bicycle where it is tonight.” This answers **a different question**. A standard can allow Alice to choose either plan, even though she can’t carry out both.
+
+Why can’t a standard [honor both the permission and the prohibition](proof/Frame.lean#L77-L88)? To honor the permission, it must allow at least one plan in which Alice rides. To honor the prohibition, it must rule out every such plan. No standard can do both. If the second page is blank, it adds neither a permission nor a prohibition.
 
 ### A2. Universality
 
-**For any two cases with the same relevant facts, a plan is permitted in one if and only if the corresponding plan is permitted in the other.** Lean calls this [uniformity](proof/Frame.lean#L90-L91). Compare riding with riding, or refraining with refraining.
+**For any two cases with the same relevant facts, a plan is permitted in one if and only if the corresponding plan is permitted in the other.**
 
-What counts as the [same facts](proof/Frame.lean#L132-L139)? We keep the act description, each role’s decision, whether the act saves resources and whether it stops a current attack. The model records names, group labels, a wish and an allegation separately. Changing those alone cannot change the verdict. If Bob wants to ride Alice’s bicycle under otherwise identical circumstances, he gets the same answer. A2 doesn’t tell us which answer.
+Lean calls this [uniformity](proof/Frame.lean#L90-L91). Imagine two descriptions of a proposed ride. In the first, Alice wants to ride Bob’s bicycle and Bob has refused. In the second, Bob wants to ride Alice’s bicycle and Alice has refused. The names have changed places, but in both cases the person proposing the ride faces the same answer from the owner.
+
+Which [facts must match](proof/Frame.lean#L132-L139) for A2 to apply?
+
+- **The act:** what someone proposes to do, in what circumstances, and any conditions the description puts on the parties or on consent.
+- **Each person’s decision, by role:** compare rider with rider and owner with owner. For each, keep the same answers about agreement, freedom, information and capacity (A7).
+- **Two further facts:** whether the act saves resources and whether it stops a current attack.
+
+The model records names, group labels, a wish and an allegation separately. Changing those alone cannot change the verdict. Changing the owner’s answer from no to yes is different: now A2 no longer requires the two verdicts to match. It doesn’t require them to differ either.
+
+Compare riding with riding, then refraining with refraining. A standard that permits the ride in both otherwise identical cases gives a uniform answer about riding. So does one that forbids it in both. **A2 tells us when the answers must match. It doesn’t tell us which answer to give.**
 
 ### A3. Could both people will this very act?
 
 **Suppose someone initiates an act that removes an option from a person who has a say over it. If the standard permits that act, it must be possible for both people to will that very act together, without changing the affected person’s position if they’ve already made up their mind.**
 
+To *will* the act here means to be willing for it to happen. Put the same question to both people:
+
+> Are you willing for Alice to ride away on Bob’s bicycle at eight tonight?
+
+Bob might be quite willing for *someone* to use the bicycle tonight. He might even be willing for Alice to use it tomorrow. Neither answer settles the question about Alice’s ride at eight.
+
 Here is the [Lean premise, `Test`](slim/Imposition.lean#L42-L43):
 
 > `∀ x, Scope (f x) → p x true → Share (f x)`
 
-Read `∀ x` as “for every case.” The expression `f x` gives the facts of that case. The arrows mean that **if** the first two conditions hold, **then** the third must hold.
+Read `∀ x` as “for every case.” The expression `f x` gives the facts of that case. The arrows mean that **if** the first two conditions hold, **then** the third must hold. Here’s how to check one case.
 
-1. **Which acts count?** [`Scope`](slim/Imposition.lean#L13-L16) asks whether Alice starts the intervention and whether Bob loses an option. Compare the same moment, 8:05, with and without her act. Bob could use the bicycle if Alice left it there. He couldn’t if she rode away with it. Merely asking leaves the bicycle available.
-2. **What does the standard permit?** `p x true` means it permits Alice to perform this act. Here `true` selects *perform* and `false` selects *refrain*. Permission to leave the bicycle alone tells us nothing about permission to ride it away.
-3. **What does “could both will it” mean?** [`Share`](slim/Imposition.lean#L17-L22) asks whether both answers to one question can be yes: “Are you willing for Alice to ride Bob’s bicycle tonight?” We may choose a yes for Alice, the prospective rider. For Bob we must keep any answer he has settled on. We need both yeses together, for this ride. Bob’s willingness to ride Alice’s bicycle would answer a different question.
+**1. Does the act fall within the test?** [`Scope`](slim/Imposition.lean#L13-L16) asks whether Alice starts the intervention and whether it costs Bob an option he has a say over. To see what counts as losing an option, compare the same moment in two versions of the evening:
 
-Bob’s position is a fact we supply, whether or not he has spoken. There are three possibilities:
+- Alice leaves the bicycle where it is. At 8:05 Bob can use it.
+- Alice rides away at eight. At 8:05 the bicycle is gone and Bob can’t use it.
 
-- **In favour:** keep his yes. Both answers can be yes.
-- **Undecided:** either answer is still open. A yes is possible, but Bob hasn’t consented.
-- **Opposed:** keep his no. Both answers cannot be yes unless we change the case.
+We don’t need to know whether Bob planned to go for a ride at 8:05. What changed is whether he *could*. If Alice merely asks to borrow the bicycle and leaves it there, it’s available either way. That request falls outside this test.
 
-**Where does the moral claim enter?** So far we’ve only asked which answers fit the facts. A3 adds that the standard may permit this ride *only if* two yeses are possible. It does not say that two possible yeses give Alice permission. Section 1.3 [checks how strong this premise is](slim/Imposition.lean#L70-L74).
+**2. Does the standard permit the ride?** `p x true` says that the standard permits Alice to ride away. Here `true` selects the plan *perform the act*. The other choice, `false`, means *refrain*. A standard might permit Alice to leave the bicycle alone. We still have to check separately whether it permits her to ride away. If it does, and the ride falls within scope, the standard must meet the next condition.
+
+**3. Could both answers be yes?** [`Share`](slim/Imposition.lean#L17-L22) asks whether we can give Alice and Bob a pair of answers that fit the case and are both yes. We may put down yes for Alice, the prospective rider. Bob’s position is a fact we supply. For Bob we must keep any answer he has settled on, whether or not he has spoken.
+
+- **In favour:** Bob has settled on yes. Keep his yes and we have two yeses.
+- **Undecided:** Bob hasn’t settled on either answer. A yes still fits the case, so two yeses are possible. Bob hasn’t actually agreed.
+- **Opposed:** Bob has settled on no. We have to keep it. To get two yeses we’d have to change the case.
+
+**Where does the moral claim enter?** We can work out which answers fit the facts without making a moral judgment. A3 says the standard may permit an act in scope *only if* two yeses are possible. If Bob is opposed, a standard permitting the ride fails A3. If Bob is in favour, a standard forbidding the ride can still satisfy A3. Two possible yeses do not by themselves give Alice permission.
+
+Section 1.3 [checks how strong this premise is](slim/Imposition.lean#L70-L74).
 
 ### A4. A way to comply
 
-**In every case, the standard must permit at least one plan.** This is [`Live`](slim/Prohibitions.lean#L55-L56). A standard can permit just one plan or both. It cannot reject both. If we rule out riding, A4 guarantees that refraining is permitted. With no third plan, refraining is then the only permitted choice. That is what the proof means by a *duty to refrain*.
+**In every case, the standard must permit at least one plan.**
+
+Lean calls this [`Live`](slim/Prohibitions.lean#L55-L56). Imagine a standard that says, “Alice mustn’t ride away.” You might expect that leaving the bicycle alone is allowed. But what if the standard also rules that out?
+
+A1 and A4 catch different problems. Forbidding both plans gives the same answer, “no,” to two different questions. There’s no contradiction of the kind in A1. The problem is that Alice has no way to comply.
+
+A4 allows a standard to permit just one plan or both. It doesn’t tell us which plan to choose. To see how it helps establish a duty, suppose we’ve already proved that the standard cannot permit the ride:
+
+1. At least one plan must be permitted (A4).
+2. Riding is ruled out, and there’s no third plan.
+3. Refraining is permitted and is the only permitted plan.
+
+That last line is what the proof means by a *duty to refrain*.
 
 ### A5. Standing
 
-**We take the affected person to have a say about their own body and their legitimately held property.** This is how we [choose whose position to record](slim/Imposition.lean#L1-L10). We supply that fact before testing a permission. Lean doesn’t decide who owns a disputed bicycle.
+**We take the affected person to have a say about their own body and their legitimately held property.**
 
-Bob’s answer matters here because the bicycle is his. Standing doesn’t give him the only say: even if Bob offers the bicycle, Alice can decline. A5 identifies whose answer counts. A3 asks what a permission must respect about that answer.
+*Standing* answers the question [“Whose position do we record?”](slim/Imposition.lean#L1-L10) Suppose Bob and Carol are both at the bicycle rack. Bob owns the bicycle. Carol would like Alice to ride it. Which person’s answer do we use in A3?
+
+We record Bob’s answer because it’s his bicycle. If we change just one fact and the bicycle belongs to Carol instead, we record Carol’s answer. If ownership itself is in dispute, we need to settle that question before we can apply this example. Lean doesn’t decide it for us.
+
+Having a say is different from deciding for both people. Bob can offer Alice the bicycle and Alice can decline. A5 identifies whose position matters on the owner’s side. A3 asks what a permission must respect about that position.
 
 ### A6. Initiation, defense and emergency
 
-**Each case specifies whether the act starts an intervention, qualifies as a defense or occurs in an emergency.** We supply the [classification](proof/Frame.lean#L12-L21). The tests in A3 and A7 apply only to the first category.
+**Each case specifies whether the act starts an intervention, qualifies as a defense or occurs in an emergency.**
 
-Alice riding away and Bob stopping her from taking his bicycle are different acts. If Bob’s response qualifies as a defense, these tests neither forbid it nor give him permission or a duty to act. Calling it a defense doesn’t establish that it qualifies.
+We supply the [classification](proof/Frame.lean#L12-L21) for **each act**, even when several acts belong to one encounter. Consider two questions:
+
+- May Alice ride away with Bob’s bicycle?
+- May Bob stop Alice from taking it?
+
+The proposed ride is an initiation. We have to classify Bob’s response separately. If it qualifies as a defense, the tests in A3 and A7 do not apply to that response. That leaves the second question open. Neither test forbids Bob to intervene, gives him permission to intervene or requires him to do so.
+
+The same limit applies to an act classified as an emergency. Only initiations come under these tests, and A3 also requires a lost option. Calling an act a defense or an emergency doesn’t establish that it qualifies.
 
 ### A7. Could both people validly authorize this act?
 
-**For every initiated intervention, if the standard permits it, there must be at least one way for both parties to validly authorize that very intervention while preserving the affected person’s actual decision.** This is [`Covers`](proof/Direct.lean#L49-L52). Unlike A3, it does not require a separate finding that someone lost an option.
+**For every initiated intervention, if the standard permits it, there must be at least one way for both parties to validly authorize that very intervention while preserving the affected person’s actual decision.**
 
-A [valid decision](proof/Frame.lean#L23-L30) requires four yeses: Did the person agree? Were they free to refuse? Did they have the relevant information? Did they have the capacity to decide? In this model all four together suffice for validity. Validity alone doesn’t grant permission.
+Lean calls this [`Covers`](proof/Direct.lean#L49-L52). A7 applies to initiated interventions whether or not we’ve separately shown a loss of an option. It also asks more about the decision than A3 does. What would we need to know about Bob’s agreement to the ride?
 
-[Only the prospective actor’s decision may vary](proof/Direct.lean#L9-L15). We can give Alice four yeses. We must keep all four of Bob’s actual answers. Suppose he’s still considering the loan and hasn’t agreed. A3 leaves room for a yes. A7 requires actual assent from Bob, so the same proposed ride fails its test.
+A [valid decision](proof/Frame.lean#L23-L30) requires a yes to each of four questions:
+
+1. **Assent:** Did Bob agree to this ride?
+2. **Freedom:** Was he free to refuse?
+3. **Information:** Did he have the relevant information when he decided?
+4. **Capacity:** Was he able to understand and make this decision?
+
+All four together suffice for validity in this model. One missing yes is enough for the decision to fall short. For example, if Bob agreed but wasn’t free to refuse, we can acknowledge that he said yes to the ride while answering no to the second question.
+
+**What can we vary?** We need one way for both people to meet all four conditions for the same ride. [Only the prospective actor’s decision may vary](proof/Direct.lean#L9-L15). We can give Alice four yeses. We must keep all four of Bob’s actual answers. Even if he could decide differently tomorrow, that wouldn’t change his decision tonight.
+
+**How does this differ from A3?** Go back to the version of the case where Bob is undecided. At eight he says, “I haven’t decided yet.” He’s free to refuse, has the relevant information and has capacity. Consider a standard that permits Alice to take the bicycle now, removing Bob’s option to use it.
+
+- **A3 asks:** Could Bob be willing without reversing a settled answer? Yes. He hasn’t settled on an answer. A3 doesn’t rule out this permission.
+- **A7 asks:** Has Bob actually agreed, freely, with the relevant information and capacity? No. He hasn’t agreed. The proposed permission fails A7.
+
+Now suppose that at eight Bob instead agrees freely, with the relevant information and capacity. His decision in that version of the case is valid. Even then, A7 doesn’t require the standard to permit the ride. It tells us what must be true *if* the standard permits it.
 
 **Which assumptions does each proof use?** Section 1 uses A3 to test an opposed taking or an opposed premeditated killing. The option lost is use of the bicycle in one case and continued life in the other. Section 4 uses A7 to cover all five descriptions, including cases where consent is invalid without a settled refusal. Both arguments use A4 to move from excluding the act to a duty to refrain.
 
