@@ -120,23 +120,21 @@ The tuner hands you a report: “Middle C is in tune. Middle C is not in tune.�
 
 Alice submits a four-minute recording. The audition panel says it’s too long. You change just the name on the file to Bob’s. Now it fits. “How do you work out the time limit?” you ask. “Three minutes for Alice. Five for Bob.”
 
-### A3. May Alice take Bob’s turn anyway?<a id="a3-did-they-agree"></a><a id="a3-which-night-did-they-agree-on"></a><a id="a3-is-an-equal-chance-to-impose-enough"></a>
+### A3. Which take?<a id="a3-may-alice-take-bobs-turn-anyway"></a><a id="a3-did-they-agree"></a><a id="a3-which-night-did-they-agree-on"></a><a id="a3-is-an-equal-chance-to-impose-enough"></a>
 
-Bob has booked the only piano for six. Alice asks, “Can I have your turn?”
+Alice and Bob record their duet twice. Both have a say in which take they enter for the concert. Once Alice submits one, Bob can no longer enter the other.
 
-“No,” says Bob. “It’s my only chance to rehearse before the concert.”
+“Either take works for me,” says Alice.
 
-The organizer tells Alice, “I heard him. You can cancel his booking and take his turn anyway.”
+“I’m happy for you to send the first,” says Bob, “but not the second.”
 
-“You mean the booking page lets me do that?”
+Consider a rule that permits Alice to submit either take. **Is there a take they could both agree to send?** Yes, the first.
 
-“I mean **you’d be doing nothing wrong.**”
+Now check the rule’s other permission. **Could they both agree to Alice sending the second take?** Only if Bob changed his mind.
 
-Ask both players the same question: “Are you willing for Alice to take Bob’s turn at six?” Alice says yes. Bob says no. We can’t get two yeses without changing Bob’s answer.
+A3 asks the question separately for each act the rule permits. Agreement on the first take answers the first question. It can’t answer the second.
 
-**The organizer accepts that the two answers cannot both be yes and still calls the switch permissible.** That’s where the organizer and A3 disagree.
-
-Rejecting A3 means accepting at least one exception, though it needn’t be this booking. Start with an act that meets both conditions in `Scope`: someone initiates it and the other person loses an option they have a say over. Could that act be morally permissible even if the two people cannot both will it on the facts of that case?
+Someone who rejects A3 can accept both answers and still say the rule may allow the second take. The disagreement is about what a rule may permit, not about what Bob meant.
 
 ### A4. How do you submit the form?<a id="a4-what-should-alice-have-done"></a>
 
