@@ -2,6 +2,8 @@
 
 Suppose Alice takes Bob’s bicycle while he sleeps. Which part of the argument changes if it was a loan? Which part changes if we know nothing about Bob’s wishes? These questions separate three things the proof needs: who has standing, what that person wants, and what weight a rule gives their answer.
 
+The [paper’s opening](PAPER.md#what-we-assume) introduces A1–A7 and [tests each one](PAPER.md#what-would-we-have-to-accept-instead). A1 governs reasoning. A2 concerns general rules. The checklist below maps the short argument to A5 (standing), A6 (initiation), A3 (the same act) and A4 (a permitted choice). The wider consent argument uses A7. The numbers below are steps in the argument, not additional assumptions.
+
 ## The short argument · paper §1
 
 1. **Standing sets the scope.** Bob has a say over the use of his bicycle. The example takes his title as given. Similarly, a person has standing concerning their own body. The model neither allocates ownership nor requires that no one else have standing.

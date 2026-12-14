@@ -10,7 +10,7 @@ Bob is asleep. Alice takes his unlocked bicycle against his standing wishes. No 
 
 ## Start here: the unlocked bicycle
 
-Read §§1.1–1.4. [Imposition](slim/Imposition.lean) has no project imports. Read `Loss`, `Share` and `Test`, then `exclude`, `duty` and `price`. Under these definitions the test is exactly the exclusion of opposed initiated losses. For the quick standalone check use Lean 4.12.0:
+Start with [the five duties](PAPER.md#what-the-rules-protect), [the assumptions](PAPER.md#what-we-assume) and [what follows if we reject them](PAPER.md#what-would-we-have-to-accept-instead). For the first proof, read §§1.1–1.4. [Imposition](slim/Imposition.lean) has no project imports. Read `Loss`, `Share` and `Test`, then `exclude`, `duty` and `price`. Under these definitions the test is exactly the exclusion of opposed initiated losses. For the quick standalone check use Lean 4.12.0:
 
 ```sh
 lean -DwarningAsError=true slim/Imposition.lean
