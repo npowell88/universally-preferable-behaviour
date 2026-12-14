@@ -72,9 +72,15 @@ Two neighbors each make a bicycle. Each refuses the other a loan. In otherwise i
 
 ### A3. Is an equal chance to impose enough?
 
-Return to the neighbor’s rule. You said no. The neighbor heard you. The rule still allows the ride and offers you the same liberty next time. You can object, but your objection never prevents a taking under that rule. What you get in exchange for losing the use of your bicycle tonight is permission to do the same thing to someone else.
+At eight o’clock Alice wants to ride away on Bob’s bicycle. Bob needs it to get to work. “No,” he says. “Leave it here.” Alice replies, “But I’d let you take mine.”
 
-This is the central disagreement. **Denying A3 in this model means accepting at least one permitted initiation that removes an option over settled opposition.** It need not be this ride. Someone might make an exception only when taking the bicycle saves resources (§2). Our objection to the neighbor’s version is that a chance to override someone else tomorrow gives your answer no weight tonight. Why should being first to act give either person’s wish that authority?
+Ask them both **the same question at the same time**: “Do you want Alice to ride away on Bob’s bicycle now?” Alice says yes. Bob says no. Whether Bob might want to ride Alice’s bicycle tomorrow answers a different question.
+
+Could we get two yeses? Certainly. Suppose Bob freely agrees to lend Alice the bicycle for the ride. She can wheel the same bicycle out of the same gate at eight o’clock. But now we have a loan. As Molyneux points out, the owner’s opposition is what distinguishes the theft in this example from a voluntary transfer.[5] **We made agreement possible by changing the very fact we were asked to preserve.**
+
+That is where the contradiction arises. Suppose Alice may take the bicycle despite Bob’s settled refusal. Under A3, we must be able to describe one taking in which Bob wills it. To describe the opposed taking at issue, Bob must also oppose it in that very same situation. We need his answer to be both yes and no.
+
+A critic can escape the contradiction by rejecting A3: “I agree that Bob says no. I deny that Alice needs a possible yes.” The critic need not call a loan a theft. What the critic must accept is at least one case in which a rule permits someone to take away another person’s option even though the two cannot will that act together. What justifies giving Alice’s wish priority over Bob’s refusal here? Offering Bob a turn tomorrow leaves that question unanswered.
 
 ### A4. What should Alice have done?
 
