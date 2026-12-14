@@ -132,9 +132,9 @@ Consider a rule that permits Alice to submit either take. **Is there a take they
 
 Now check the rule’s other permission. **Could they both agree to Alice sending the second take?** Only if Bob changed his mind.
 
-A3 asks the question separately for each act the rule permits. Agreement on the first take answers the first question. It can’t answer the second.
+Both submissions fall within A3’s scope: Alice makes the entry, and Bob loses the option of entering the other take. So for **each** take the rule permits Alice to send, A3 asks, “Could they both be willing for her to send **this one**?”
 
-Someone who rejects A3 can accept both answers and still say the rule may allow the second take. The disagreement is about what a rule may permit, not about what Bob meant.
+A critic could agree that the answer is no for the second take and still allow Alice to send it. That would be an exception to A3.
 
 ### A4. How do you submit the form?<a id="a4-what-should-alice-have-done"></a>
 
