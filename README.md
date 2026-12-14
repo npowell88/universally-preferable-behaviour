@@ -1,8 +1,8 @@
-# Universally Preferable Behaviour
+# A Formal Proof of Universal Preferable Behavior
 
 **[Read the paper](PAPER.md)** · [Verify the results](#verify-the-results) · [Recorded results](verification.txt) · [Citation and reuse](RIGHTS.md)
 
-*The Unlocked Bicycle* (working paper 0.7) reconstructs part of Stefan Molyneux’s argument for secular ethics. The paper gives the proofs in English. Lean 4 checks what follows from the stated assumptions.
+This working paper (version 0.7) reconstructs part of Stefan Molyneux’s argument for secular ethics. The paper gives the proofs in English. Lean 4 checks what follows from the stated assumptions.
 
 ## Table of contents
 

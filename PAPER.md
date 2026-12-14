@@ -1,4 +1,4 @@
-# Universally Preferable Behaviour: The Unlocked Bicycle
+# A Formal Proof of Universal Preferable Behavior<a id="universally-preferable-behaviour-the-unlocked-bicycle"></a>
 
 **npowell88 · Working paper 0.7 · A reconstruction in Lean 4**
 
