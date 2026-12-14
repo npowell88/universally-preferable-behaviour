@@ -65,7 +65,7 @@ with tempfile.TemporaryDirectory() as temp:
             # Acyclic local imports must leave at least one buildable module.
             if all(any(m in pending for m in re.findall(r'^import (\w+)', p.read_text(), re.M)) for p in pending.values()):
                 raise SystemExit('Cyclic dependencies: ' + ', '.join(pending))
-if counts['proof'] != 27 or (not args.core and (counts['experiments'] != 230 or counts['checks'] != 86)):
+if counts['proof'] != 27 or (not args.core and (counts['experiments'] != 230 or counts['checks'] != 90)):
     raise SystemExit('Unexpected audit counts: ' + repr(counts))
 summary = f'PASS: {len(paths)} Lean files; {sum(counts.values())} axiom checks; no axiom dependencies.'
 print(summary)

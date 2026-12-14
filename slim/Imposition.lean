@@ -32,6 +32,10 @@ theorem share_iff (e : Event) : Share e ↔ e.stance ≠ some false := by
     | false => exact False.elim (h eq)
     | true => rfl
 
+-- Intermediate result only. No rule, loss or moral judgment is involved.
+theorem no_share {e : Event} (no : e.stance = some false) : ¬ Share e :=
+  fun together => (share_iff e).mp together no
+
 variable {X : Type} {F : X → Event} {P : X → Bool → Prop}
 -- The moral premise. A permission must cover that particular exercise;
 -- being able to refrain cannot be its witness. Not a test of all wishes.
@@ -40,18 +44,28 @@ def Test (f : X → Event) (p : X → Bool → Prop) :=
 
 def Opposed (e : Event) := Scope e ∧ e.stance = some false
 
-theorem exclude (test : Test F P) (x : X) (facts : Opposed (F x)) : ¬ P x true :=
-  fun grant => (share_iff _).mp (test x facts.1 grant) facts.2
+-- A3 concerns each permitted initiation in scope, not every disappointment.
+theorem exclude_of_no_share (test : Test F P) (x : X)
+    (scope : Scope (F x)) (blocked : ¬ Share (F x)) : ¬ P x true :=
+  fun grant => blocked (test x scope grant)
 
-theorem duty (test : Test F P) (x : X) (facts : Opposed (F x))
+theorem exclude (test : Test F P) (x : X) (facts : Opposed (F x)) : ¬ P x true :=
+  exclude_of_no_share test x facts.1 (no_share facts.2)
+
+-- A4 enters only here. On this two-plan menu it rules out an empty verdict.
+theorem duty_of_exclusion (x : X) (excluded : ¬ P x true)
     (live : ∃ b, P x b) : P x false ∧ ∀ b, P x b → b = false := by
   have only : ∀ b, P x b → b = false := by
     intro b h
     cases b with
     | false => rfl
-    | true => exact False.elim (exclude test x facts h)
+    | true => exact False.elim (excluded h)
   obtain ⟨b,h⟩ := live
   exact ⟨(only b h) ▸ h,only⟩
+
+theorem duty (test : Test F P) (x : X) (facts : Opposed (F x))
+    (live : ∃ b, P x b) : P x false ∧ ∀ b, P x b → b = false :=
+  duty_of_exclusion x (exclude test x facts) live
 
 -- Converse for the entire domain, not just the bicycle example.
 theorem price (f : X → Event) (p : X → Bool → Prop) :

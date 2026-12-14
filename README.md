@@ -10,13 +10,13 @@ Bob is asleep. Alice takes his unlocked bicycle against his standing wishes. No 
 
 ## Start here: the unlocked bicycle
 
-Start with [the five duties](PAPER.md#what-the-rules-protect), [the assumptions](PAPER.md#what-we-assume) and [what follows if we reject them](PAPER.md#what-would-we-have-to-accept-instead). For the first proof, read §§1.1–1.4. [Imposition](slim/Imposition.lean) has no project imports. Read `Loss`, `Share` and `Test`, then `exclude`, `duty` and `price`. Under these definitions the test is exactly the exclusion of opposed initiated losses. For the quick standalone check use Lean 4.12.0:
+Start with [the five duties](PAPER.md#what-the-rules-protect), [the assumptions](PAPER.md#what-we-assume) and [what follows if we reject them](PAPER.md#what-would-we-have-to-accept-instead). For the first proof, read §§1.1–1.4. [Imposition](slim/Imposition.lean) has no project imports. Read `no_share` for the intermediate result, `exclude_of_no_share` for the use of `Test`, and `duty_of_exclusion` for the role of a permitted alternative. `exclude` and `duty` combine these steps. `price` checks the converse. Under these definitions the test is exactly the exclusion of opposed initiated losses. For the quick standalone check use Lean 4.12.0:
 
 ```sh
 lean -DwarningAsError=true slim/Imposition.lean
 ```
 
-[ImpositionAudit](checks/ImpositionAudit.lean) tests sleep, asking, physical access, an agreed loan, an unsettled position, opposed killing and optional defense. `reciprocal` rejects B under the new premise, while `rival_case` shows why removing the actor’s wish is insufficient. `both` returns duties on the original scenes. [ImpositionChecks](checks/ImpositionChecks.lean) prints all new theorem types and axiom reports. Run the full verifier below to check the applications.
+[ImpositionAudit](checks/ImpositionAudit.lean) tests sleep, asking, physical access, an agreed loan, an unsettled position, opposed killing and optional defense. `same_ride` compares the two rules at eight o’clock. `reciprocal` rejects B under the new premise, while `rival_case` shows why removing the actor’s wish is insufficient. `both` returns duties on the original scenes. [ImpositionChecks](checks/ImpositionChecks.lean) prints all new theorem types and axiom reports. Run the full verifier below to check the applications.
 
 The [five duties](proof/Direct.lean#L79) still use the stronger [valid authorization test](proof/Audit.lean#L27), which includes capacity and information. All 0.6 Lean sources are retained. The classification and enforcement studies below are comparisons, not prerequisites of the short proof.
 
@@ -61,7 +61,7 @@ python3 verify.py --log replay.txt
 diff -u verification.txt replay.txt
 ```
 
-For compatibility, `--core` checks the four original working files. The full run checks **63 Lean files and 343 axiom reports**: 27 original checks, 230 experimental checks, 17 in [PublicationChecks](checks/PublicationChecks.lean), 17 in [BookChecks](checks/BookChecks.lean), 20 in [EnforcementChecks](checks/EnforcementChecks.lean), 16 in [DemandChecks](checks/DemandChecks.lean) and 16 in [ImpositionChecks](checks/ImpositionChecks.lean). It compiles two archived sources for the comparison. The final command compares your log to the recorded run. Counts refer to audit commands, not independent discoveries. An empty list of logical axioms does not erase theorem hypotheses.
+For compatibility, `--core` checks the four original working files. The full run checks **63 Lean files and 347 axiom reports**: 27 original checks, 230 experimental checks, 17 in [PublicationChecks](checks/PublicationChecks.lean), 17 in [BookChecks](checks/BookChecks.lean), 20 in [EnforcementChecks](checks/EnforcementChecks.lean), 16 in [DemandChecks](checks/DemandChecks.lean) and 20 in [ImpositionChecks](checks/ImpositionChecks.lean). It compiles two archived sources for the comparison. The final command compares your log to the recorded run. Counts refer to audit commands, not independent discoveries. An empty list of logical axioms does not erase theorem hypotheses.
 
 The checker matches the source bytes to [the manifest](sources.sha256), builds in a fresh temporary directory, treats warnings as errors and checks the audit output. For a modified research fork, review the diff and regenerate the manifest intentionally; a source mismatch is not a Lean proof failure.
 

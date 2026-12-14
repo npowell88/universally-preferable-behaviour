@@ -2,8 +2,14 @@ import ImpositionAudit
 
 #check Imposition.share_iff
 #print axioms Imposition.share_iff
+#check Imposition.no_share
+#print axioms Imposition.no_share
+#check Imposition.exclude_of_no_share
+#print axioms Imposition.exclude_of_no_share
 #check Imposition.exclude
 #print axioms Imposition.exclude
+#check Imposition.duty_of_exclusion
+#print axioms Imposition.duty_of_exclusion
 #check Imposition.duty
 #print axioms Imposition.duty
 #check Imposition.price
@@ -30,5 +36,7 @@ import ImpositionAudit
 #print axioms Imposition.Audit.limits
 #check Imposition.Audit.rival_case
 #print axioms Imposition.Audit.rival_case
+#check Imposition.Audit.same_ride
+#print axioms Imposition.Audit.same_ride
 #check Imposition.Audit.reciprocal
 #print axioms Imposition.Audit.reciprocal

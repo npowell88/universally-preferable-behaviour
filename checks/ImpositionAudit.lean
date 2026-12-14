@@ -165,4 +165,26 @@ theorem reciprocal (i : Bool) : UPB (rank .reciprocal) (code .reciprocal) ∧
   have h := reciprocal_case i
   exact ⟨(passes _).1,h.1,h.2.2.1,h.2.2.2.1,h.2.2.1.1,
     fun t => unlocked t night rfl h.2.2.1.1⟩
+-- One encounter, two rules. Fix even the first choices: neither outcome
+-- gives both parties their first choice. This is distinct from Share.
+def eight : Visit := ⟨false,false,true,true,false⟩
+def ride := opposedBike eight
+
+theorem same_ride (i : Bool) :
+    (¬ ∃ b : Bool, b = true ∧ (event ride).stance = some b) ∧
+    Scope (event ride) ∧ ¬ Imposition.Share (event ride) ∧
+    menu .reciprocal i eight true ∧ menu .reciprocal i eight false ∧
+    ¬ Test (fun v => event (opposedBike v)) (menu .reciprocal i) ∧
+    Checks standard ∧ ¬ readPolicy standard ride true ∧ readPolicy standard ride false := by
+  have facts : Opposed (event ride) := loss eight (.inl rfl)
+  have blocked := no_share facts.2
+  have t := witness.1
+  have ban := exclude_of_no_share t ride facts.1 blocked
+  have grant := (reciprocal i).2.2.1
+  refine ⟨?_, facts.1, blocked, grant.1, grant.2, ?_, t, ban,
+    (duty_of_exclusion ride ban (live ride.s)).1⟩
+  · rintro ⟨_, rfl, h⟩
+    exact Bool.false_ne_true (Option.some.inj (facts.2.symm.trans h))
+  · exact fun test => exclude_of_no_share test eight facts.1 blocked grant.1
+
 end Imposition.Audit

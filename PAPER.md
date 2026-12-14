@@ -78,9 +78,11 @@ Ask them both **the same question at the same time**: “Do you want Alice to ri
 
 Could we get two yeses? Certainly. Suppose Bob freely agrees to lend Alice the bicycle for the ride. She can wheel the same bicycle out of the same gate at eight o’clock. But now we have a loan. As Molyneux points out, the owner’s opposition is what distinguishes the theft in this example from a voluntary transfer.[5] **We made agreement possible by changing the very fact we were asked to preserve.**
 
-That is where the contradiction arises. Suppose Alice may take the bicycle despite Bob’s settled refusal. Under A3, we must be able to describe one taking in which Bob wills it. To describe the opposed taking at issue, Bob must also oppose it in that very same situation. We need his answer to be both yes and no.
+Now turn the question around. If Alice leaves the bicycle alone, does everyone get what they want? No. Alice still wants the ride. **A conflict of preferences tells us that someone will be disappointed either way. It does not tell us who ought to yield.**
 
-A critic can escape the contradiction by rejecting A3: “I agree that Bob says no. I deny that Alice needs a possible yes.” The critic need not call a loan a theft. What the critic must accept is at least one case in which a rule permits someone to take away another person’s option even though the two cannot will that act together. What justifies giving Alice’s wish priority over Bob’s refusal here? Offering Bob a turn tomorrow leaves that question unanswered.
+A3 asks a narrower question. If Alice walks away, she misses a ride she wanted. If she takes the bicycle, she removes Bob’s option of riding it to work. Bob has standing over its use. A3 therefore tests permission for the taking. It does not require Alice to like the alternative.
+
+A critic can accept the whole description and still reject A3: “I agree that Bob says no. I deny that Alice needs a possible yes.” The critic need not call a loan a theft. What the critic must accept is at least one case in which a rule permits someone to take away another person’s option even though the two cannot will that act together. What justifies giving Alice’s wish priority over Bob’s refusal here? Offering Bob a turn tomorrow leaves that question unanswered.
 
 ### A4. What should Alice have done?
 
@@ -141,18 +143,24 @@ A critic might reply that anyone may take an unlocked bicycle and anyone may sto
 
 Why hold Bob’s position fixed? If the only defense of Monday’s taking is that Bob could agree on Tuesday, the defense establishes at most the possibility of a loan. The act we need to justify is taking the bicycle while his objection stands. Why restrict the premise to initiations? Applied to every frustrated wish, it would give an aggressor a veto over a defense. Whether the act is an initiation and whose option is at stake are facts the application must supply.
 
-1. Suppose Alice may take the bicycle in the case described. She initiates the removal and it costs Bob the option of using it there.
-2. By `Test`, there must be one possible exercise in which both parties will the taking. Bob therefore wills this taking in that exercise.
-3. Yet every exercise preserving the facts of this case preserves Bob’s objection. In that same exercise he does not will the taking. This contradicts step 2.
-4. Thus Alice has no permission to take it. If the only plans are to take or refrain, and the rule leaves at least one permitted plan, Alice must refrain.
+**What can we prove before choosing a moral rule?** At eight o’clock Alice wants to ride and Bob wants the bicycle left where it is. There is no outcome that gives both their first choice. Nor could they both will *this taking* while Bob’s refusal stands. These are different claims. The first compares two people’s present wishes. The second asks whether even a possible agreement to the taking could preserve Bob’s answer. Neither claim yet says what Alice may do.
 
-The [short proof](slim/Imposition.lean) separates steps 2–3 (`exclude`) from step 4 (`duty`). It needs no obligation for Bob to surrender, no obligation for Alice to exercise a permission and no premise about preserving agency or practical means. It does not even ask whether Bob made an effort to retain the bicycle.
+Here is the [proof in four steps](slim/Imposition.lean):
+
+1. **Establish the intermediate result.** Keep Bob’s settled no fixed. If both parties willed this taking, Bob would will it. His answer to the same question would have to be both yes and no. So they cannot jointly will this taking (`no_share`). This step mentions no moral rule.
+2. **Identify the act to which A3 applies.** Bob owns the bicycle and has standing over its use (A5). Alice initiates the taking (A6). At five past eight, Bob could use the bicycle if Alice left it there and could not if she rode away with it. The taking removes an option. Alice merely asking would not.
+3. **Test permission.** Suppose Alice may take it. A3 (`Test`) then requires precisely the possibility of joint willing that step 1 ruled out. So the rule cannot permit the taking (`exclude_of_no_share`). This is the first moral verdict in the proof.
+4. **Establish the duty.** A4 requires at least one permitted choice. Since the choices are taking and refraining, only refraining remains, and it must be permitted (`duty_of_exclusion`).
+
+**Could someone accept step 1 and still permit the ride?** Yes. The [same-ride check](checks/ImpositionAudit.lean) (`same_ride`) holds the encounter fixed and compares two rules. The reciprocal rule of §6.8 lets Alice take the bicycle or leave it. It fails A3. The rule of §5 satisfies A3 and permits only leaving it. The disagreement is about what a permission must respect, not about whether Bob said no.
+
+The combined results (`exclude` and `duty`) require no obligation for Bob to surrender, no obligation for Alice to exercise a permission and no premise about preserving agency or practical means. Bob need not resist.
 
 ### 1.3. What does this settle?
 
 Consider the objection **B**: “I may take your bicycle although you owe me nothing.” The answer under `Test` is no. Keeping Bob’s duties out of the claim does not change the exercise of Alice’s permission. [The audit](checks/ImpositionAudit.lean) checks the completed taking under the reciprocal rule of §6.8, where both keeping and taking are optional. That rule fails `Test` (`reciprocal`). The proof does not presume it requires Bob’s cooperation.
 
-The reverse direction matters. The model lets the prospective actor choose to act. The other person can be in favour, opposed, or unsettled. Only settled opposition prevents a shared willing profile (`share_iff`). Consequently, requiring `Test` is **equivalent** to forbidding all initiated losses of the specified kind over settled opposition (`price`). The contradiction in step 3 is logical. The decision to require shared willing in step 2 is moral. Calling the latter a test of universality does not establish its authority.
+The reverse direction matters. The model lets the prospective actor choose to act. The other person can be in favour, opposed, or unsettled. Only settled opposition prevents a shared willing profile (`share_iff`). Consequently, requiring `Test` is **equivalent** to forbidding all initiated losses of the specified kind over settled opposition (`price`). The contradiction in step 1 establishes an impossibility. A3 gives that impossibility its moral significance in step 3. Calling the latter a test of universality does not establish its authority.
 
 A weaker claim says that Alice’s wish alone cannot create permission. Remove the wish and keep the rest of the facts fixed. If a rule already allowed the taking for another reason, it can still pass that weaker test. Section 2 supplies a concrete example (`rival_case`).
 
@@ -350,7 +358,7 @@ The open question is **why a rule permitting an initiated loss must answer to th
 
 ## Reproduction
 
-For §1 see [Imposition](slim/Imposition.lean), [the cases and counterexamples](checks/ImpositionAudit.lean) and [all 16 checks](checks/ImpositionChecks.lean). `from_consent` and `strictly_weaker` compare the two tests on original policies extended to records where settled opposition excludes assent. Those policies cannot read extra facts beyond their original scene. `limits` uses an event-sensitive rule instead.
+For §1 see [Imposition](slim/Imposition.lean), [the cases and counterexamples](checks/ImpositionAudit.lean) and [all 20 checks](checks/ImpositionChecks.lean). `from_consent` and `strictly_weaker` compare the two tests on original policies extended to records where settled opposition excludes assent. Those policies cannot read extra facts beyond their original scene. `limits` uses an event-sensitive rule instead.
 
 For §6.9 see [Demand](slim/Demand.lean), [DemandAudit](checks/DemandAudit.lean) and [DemandChecks](checks/DemandChecks.lean). For §§6.7–6.8 see [Enforcement](slim/Enforcement.lean), [the four rules](checks/EnforcementAudit.lean) and [the checks](checks/EnforcementChecks.lean). For §§6.1–6.6 read [Book](slim/Book.lean), [BookAudit](checks/BookAudit.lean) and [BookChecks](checks/BookChecks.lean). Run `python3 verify.py --log replay.txt` from the project root. The `--core` shortcut checks only the earlier argument.
 
