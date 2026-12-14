@@ -1,0 +1,8 @@
+cff-version: 1.2.0
+message: "Please cite the working paper and identify the Git revision you checked."
+title: "Universally Preferable Behaviour: The Unlocked Bicycle"
+authors:
+  - name: npowell88
+version: "0.7"
+repository-code: "https://github.com/npowell88/universally-preferable-behaviour"
+type: software

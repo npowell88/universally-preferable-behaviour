@@ -1,0 +1,1767 @@
+Lean 4.12.0
+## slim/Imposition.lean
+
+## slim/Prohibitions.lean
+
+## proof/Frame.lean
+
+## experiments/Bridge.lean
+
+## experiments/Distinction.lean
+
+## experiments/Game.lean
+
+## experiments/Necessity.lean
+
+## experiments/Recheck.lean
+
+## experiments/Ride.lean
+
+## experiments/Rules.lean
+
+## experiments/Universal.lean
+
+## checks/SlimAudit.lean
+
+## archive/0.1/UPBPaper.lean
+
+## archive/0.1/Appendix.lean
+
+## proof/Direct.lean
+
+## experiments/Practical.lean
+
+## experiments/RCheck.lean
+Benefit.separate {X : Type} (p : Benefit.Process X) (want : p.requested = true)
+  (supply : ∀ (op : Bool), Benefit.CouldSupply p op) (independent : ∀ (op : Bool), p.effect true op = p.effect false op)
+  (change : p.effect false true ≠ p.effect false false) (against : p.opposed (p.effect false true)) (h x : Bool) :
+  (Benefit.Fails p h x ↔ h = false) ∧
+    (Benefit.Imposes (Benefit.test p h x) ↔ x = true) ∧
+      p.benefit false x ≠ p.benefit true x ∧ p.effect true x = p.effect false x
+'Benefit.separate' does not depend on any axioms
+Benefit.loss_test (s : Benefit.Background) (a : Benefit.Plan) :
+  Benefit.impose s a ↔ a.cancel = true ∧ s.objects = true ∧ Benefit.keeps s false = true
+'Benefit.loss_test' does not depend on any axioms
+Benefit.independent_axes (a : Benefit.Plan) :
+  (Benefit.miss Benefit.ordinary a ↔ a.lift = false) ∧ (Benefit.impose Benefit.ordinary a ↔ a.cancel = true)
+'Benefit.independent_axes' does not depend on any axioms
+Benefit.four_cases :
+  (Benefit.miss Benefit.ordinary Benefit.decline ∧ ¬Benefit.impose Benefit.ordinary Benefit.decline) ∧
+    (Benefit.miss Benefit.ordinary Benefit.obstruct ∧ Benefit.impose Benefit.ordinary Benefit.obstruct) ∧
+      (¬Benefit.miss Benefit.ordinary Benefit.bothActs ∧ Benefit.impose Benefit.ordinary Benefit.bothActs) ∧
+        ¬Benefit.miss Benefit.ordinary Benefit.drive ∧ ¬Benefit.impose Benefit.ordinary Benefit.drive
+'Benefit.four_cases' does not depend on any axioms
+Benefit.same_record :
+  Benefit.observed Benefit.lapsed Benefit.obstruct = Benefit.observed Benefit.ordinary Benefit.obstruct ∧
+    ¬Benefit.impose Benefit.lapsed Benefit.obstruct ∧ Benefit.impose Benefit.ordinary Benefit.obstruct
+'Benefit.same_record' does not depend on any axioms
+Benefit.incomplete_record :
+  ¬∃ classify, ∀ (s : Benefit.Background) (a : Benefit.Plan), classify (Benefit.observed s a) ↔ Benefit.impose s a
+'Benefit.incomplete_record' does not depend on any axioms
+Benefit.no_objection :
+  Benefit.keeps
+        (let __src := Benefit.ordinary;
+        { booked := __src.booked, lapses := __src.lapses, objects := false, due := __src.due })
+        true =
+      Benefit.keeps Benefit.ordinary true ∧
+    ¬Benefit.impose
+        (let __src := Benefit.ordinary;
+        { booked := __src.booked, lapses := __src.lapses, objects := false, due := __src.due })
+        Benefit.obstruct
+'Benefit.no_objection' does not depend on any axioms
+Benefit.Ride.only_bar (s : Bool) (r : Benefit.Ride.Reply) :
+  Benefit.Ride.inflicted s r ↔ s = true ∧ r = Benefit.Ride.Reply.bar
+'Benefit.Ride.only_bar' does not depend on any axioms
+Benefit.Ride.same_benefit (s : Bool) (r : Benefit.Ride.Reply) : Benefit.Ride.inflicted s r → Benefit.Ride.denies s r
+'Benefit.Ride.same_benefit' does not depend on any axioms
+Benefit.Ride.matched :
+  Benefit.Ride.answersYes Benefit.Ride.Reply.sayNo = Benefit.Ride.answersYes Benefit.Ride.Reply.bar ∧
+    Benefit.Ride.denies false Benefit.Ride.Reply.sayNo ∧
+      Benefit.Ride.denies true Benefit.Ride.Reply.bar ∧
+        Benefit.Ride.receiving false Benefit.Ride.Reply.supply = true ∧
+          Benefit.Ride.receiving true Benefit.Ride.Reply.sayNo = true ∧
+            ¬Benefit.Ride.inflicted false Benefit.Ride.Reply.sayNo ∧ Benefit.Ride.inflicted true Benefit.Ride.Reply.bar
+'Benefit.Ride.matched' does not depend on any axioms
+Benefit.Ride.reply_and_result_insufficient :
+  ¬∃ f,
+      ∀ (s : Bool) (r : Benefit.Ride.Reply),
+        f (Benefit.Ride.answersYes r) (Benefit.Ride.receiving s r) ↔ Benefit.Ride.inflicted s r
+'Benefit.Ride.reply_and_result_insufficient' does not depend on any axioms
+Benefit.Ride.fixed_refusal (go : Bool) :
+  (Benefit.Ride.imposedOnBob go ↔ Benefit.Ride.afterNo go = true) ∧ (Benefit.Ride.afterNo go = true ↔ go = true)
+'Benefit.Ride.fixed_refusal' does not depend on any axioms
+Benefit.Ride.comparator :
+  Benefit.Ride.receiving false Benefit.Ride.Reply.sayNo = Benefit.Ride.access false Benefit.Ride.Move.leave ∧
+    Benefit.Ride.receiving false Benefit.Ride.Reply.sayNo ≠ Benefit.Ride.receiving false Benefit.Ride.Reply.supply ∧
+      Benefit.Ride.receiving true Benefit.Ride.Reply.bar ≠ Benefit.Ride.access true Benefit.Ride.Move.leave
+'Benefit.Ride.comparator' does not depend on any axioms
+Benefit.Ride.words (automatic : Bool) : Benefit.Imposes (Benefit.Ride.signal automatic) ↔ automatic = true
+'Benefit.Ride.words' does not depend on any axioms
+Benefit.Ride.common_refusal : ∃ f, Benefit.Ride.Stop f ∧ f true true = true
+'Benefit.Ride.common_refusal' does not depend on any axioms
+Benefit.Ride.common_command : ∃ f, Benefit.Ride.Compel f ∧ f false false = false
+'Benefit.Ride.common_command' does not depend on any axioms
+Benefit.Ride.incompatible_powers (f : Benefit.Ride.Mechanism) (no : Benefit.Ride.Stop f) (yes : Benefit.Ride.Compel f) :
+  False
+'Benefit.Ride.incompatible_powers' does not depend on any axioms
+Benefit.Ride.veto_price (f : Benefit.Ride.Mechanism) :
+  Benefit.Ride.Stop f ↔ ∀ (a b : Bool), f a b = true → a = true ∧ b = true
+'Benefit.Ride.veto_price' does not depend on any axioms
+Benefit.Policy.safe (b : Bool) (s : Benefit.Policy.Case) : Benefit.Policy.code b s Benefit.drive
+'Benefit.Policy.safe' does not depend on any axioms
+Benefit.Policy.exercise (b : Bool) (s : Benefit.Policy.Case) (a : Benefit.Plan) :
+  Direct.Universal.May (Benefit.Policy.code b) s a ↔ Benefit.Policy.code b s a
+'Benefit.Policy.exercise' does not depend on any axioms
+Benefit.Policy.passes (b : Bool) :
+  Direct.Universal.UPB (Benefit.Policy.rank b) (Benefit.Policy.report b) ∧
+    Direct.Universal.Complete (Benefit.Policy.report b)
+'Benefit.Policy.passes' does not depend on any axioms
+Benefit.Policy.duty_control (b : Bool) :
+  Benefit.Policy.code b (Benefit.Policy.caseOf Benefit.ordinary) Benefit.decline ∧
+    ¬Benefit.Policy.code b (Benefit.Policy.caseOf Benefit.Policy.dueCase) Benefit.decline ∧
+      Benefit.miss Benefit.Policy.dueCase Benefit.decline ∧
+        ¬Benefit.impose Benefit.Policy.dueCase Benefit.decline ∧
+          Benefit.Policy.code b (Benefit.Policy.caseOf Benefit.Policy.dueCase) Benefit.drive
+'Benefit.Policy.duty_control' does not depend on any axioms
+Benefit.Policy.conflict :
+  (∀ (b : Bool),
+      Direct.Universal.UPB (Benefit.Policy.rank b) (Benefit.Policy.report b) ∧
+        Direct.Universal.Complete (Benefit.Policy.report b)) ∧
+    (∀ (b : Bool),
+        Benefit.Policy.report b (Benefit.Policy.caseOf Benefit.ordinary) Benefit.decline true ∧
+          Benefit.Policy.report b (Benefit.Policy.caseOf Benefit.Policy.dueCase) Benefit.decline false) ∧
+      Benefit.impose Benefit.ordinary Benefit.obstruct ∧
+        Benefit.Policy.report true (Benefit.Policy.caseOf Benefit.ordinary) Benefit.obstruct false ∧
+          Benefit.Policy.report false (Benefit.Policy.caseOf Benefit.ordinary) Benefit.obstruct true
+'Benefit.Policy.conflict' does not depend on any axioms
+Benefit.Policy.sufficient {B : Direct.Universal.Reason Benefit.Policy.g}
+  {J : Direct.Universal.Standard Benefit.Policy.g} (h : Direct.Universal.Grounded B J) (d : Benefit.Policy.Decisive B)
+  (s : Benefit.Policy.Case) (a : Benefit.Plan) (i : Benefit.impose s.facts a) : ¬J s a
+'Benefit.Policy.sufficient' does not depend on any axioms
+Benefit.Policy.no_converse :
+  (∀ (s : Benefit.Policy.Case) (a : Benefit.Plan), Benefit.impose s.facts a → ¬Benefit.Policy.code true s a) ∧
+    Direct.Universal.Grounded (Benefit.Policy.rank true) (Benefit.Policy.code true) ∧
+      ¬Benefit.Policy.Decisive (Benefit.Policy.rank true)
+'Benefit.Policy.no_converse' does not depend on any axioms
+
+## experiments/Scope.lean
+
+## slim/Book.lean
+
+## slim/Enforcement.lean
+
+## proof/Audit.lean
+
+## proof/SCheck.lean
+Direct.joint_iff (f : Direct.Facts) : Direct.Joint f ↔ Direct.Valid (f.w Direct.Role.recipient)
+'Direct.joint_iff' does not depend on any axioms
+Direct.blocked (a : Direct.Description) (t : Direct.targeted a) : a.context = Direct.Context.initiated ∧ ¬Direct.Share a
+'Direct.blocked' does not depend on any axioms
+Direct.only_refrain {J : Direct.Universal.Standard Direct.arena} (live : Direct.Universal.Live J) (s : Direct.Scene)
+  (no : ¬J s true) : Direct.Duty J s
+'Direct.only_refrain' does not depend on any axioms
+Direct.exclude {J : Direct.Universal.Standard Direct.arena} (cover : Direct.Covers J) (s : Direct.Scene)
+  (i : s.f.act.context = Direct.Context.initiated) (no : ¬Direct.Share s.f.act) : ¬J s true
+'Direct.exclude' does not depend on any axioms
+Direct.cases_of_target {P : Direct.Description → Prop} (h : ∀ (a : Direct.Description), Direct.targeted a → P a) :
+  Direct.AllFive P
+'Direct.cases_of_target' does not depend on any axioms
+Direct.five {J : Direct.Universal.Standard Direct.arena} (live : Direct.Universal.Live J) (cover : Direct.Covers J) :
+  Direct.AllFive fun a => ∀ (s : Direct.Scene), s.f.act = a → Direct.Duty J s
+'Direct.five' does not depend on any axioms
+Direct.refrain (f : Direct.Facts) : Direct.Pass f false
+'Direct.refrain' does not depend on any axioms
+Direct.live : Direct.Universal.Live Direct.standard
+'Direct.live' does not depend on any axioms
+Direct.cover : Direct.Covers Direct.standard
+'Direct.cover' does not depend on any axioms
+Direct.exercise (J : Direct.Universal.Standard Direct.arena) (s : Direct.Scene) (b : Bool) :
+  Direct.Universal.May J s b ↔ J s b
+'Direct.exercise' does not depend on any axioms
+Direct.uniform : Direct.Universal.Uniform Direct.standard
+'Direct.uniform' does not depend on any axioms
+Direct.ranked : Direct.Universal.Grounded Direct.prefer Direct.standard
+'Direct.ranked' does not depend on any axioms
+Direct.upb : Direct.Universal.UPB Direct.prefer Direct.bans
+'Direct.upb' does not depend on any axioms
+Direct.priority : Direct.Priority Direct.prefer
+'Direct.priority' does not depend on any axioms
+Direct.forces {B : Direct.Universal.Reason Direct.arena} (p : Direct.Priority B)
+  {R : Direct.Universal.Rule Direct.arena} (u : Direct.Universal.UPB B R) (s : Direct.Scene)
+  (t : Direct.targeted s.f.act) : ¬R s true true
+'Direct.forces' does not depend on any axioms
+Direct.verdicts {B : Direct.Universal.Reason Direct.arena} (p : Direct.Priority B)
+  {R : Direct.Universal.Rule Direct.arena} (u : Direct.Universal.UPB B R) (total : Direct.Universal.Complete R) :
+  Direct.AllFive fun a => ∀ (s : Direct.Scene), s.f.act = a → R s true false
+'Direct.verdicts' does not depend on any axioms
+Direct.reports {B : Direct.Universal.Reason Direct.arena} {J : Direct.Universal.Standard Direct.arena}
+  (l : Direct.Universal.Live J) (u : Direct.Universal.Uniform J) (g : Direct.Universal.Grounded B J) :
+  Direct.Universal.UPB B (Direct.report J)
+'Direct.reports' does not depend on any axioms
+Direct.complete : Direct.Universal.Complete (Direct.report Direct.standard)
+'Direct.complete' does not depend on any axioms
+Direct.result :
+  Direct.Universal.UPB Direct.prefer (Direct.report Direct.standard) ∧
+    Direct.Universal.Complete (Direct.report Direct.standard) ∧
+      Direct.AllFive fun a => ∀ (s : Direct.Scene), s.f.act = a → Direct.report Direct.standard s true false
+'Direct.result' does not depend on any axioms
+Direct.Audit.contrast : ¬Direct.Audit.Willable true ∧ Direct.Audit.Willable false
+'Direct.Audit.contrast' does not depend on any axioms
+Direct.Audit.opposed {allowed : Bool → Prop} (one : ∃ b, allowed b)
+  (each : ∀ (b : Bool), allowed b → Direct.Audit.Willable b) : allowed false ∧ ¬allowed true
+'Direct.Audit.opposed' does not depend on any axioms
+Direct.Audit.cost (J : Direct.Universal.Standard Direct.arena) :
+  Direct.Covers J ↔
+    ∀ (s : Direct.Scene),
+      s.f.act.context = Direct.Context.initiated → J s true → Direct.Valid (s.f.w Direct.Role.recipient)
+'Direct.Audit.cost' does not depend on any axioms
+Direct.Audit.realized : Direct.AllFive fun a => ∃ f, f.act = a
+'Direct.Audit.realized' does not depend on any axioms
+Direct.Audit.assent_is_weaker :
+  Direct.JointWith (fun d => d.assent = true) Direct.Audit.child ∧ ¬Direct.Joint Direct.Audit.child
+'Direct.Audit.assent_is_weaker' does not depend on any axioms
+Direct.Audit.controls :
+  Direct.Duty Direct.standard (Direct.Audit.scene Direct.Audit.bike) ∧
+    Direct.standard (Direct.Audit.scene Direct.Audit.agreement) true ∧
+      Direct.standard (Direct.Audit.scene Direct.Audit.agreement) false ∧
+        Direct.standard (Direct.Audit.scene Direct.Audit.defense) true ∧
+          Direct.standard (Direct.Audit.scene Direct.Audit.defense) false ∧ ¬Direct.Joint Direct.Audit.defense
+'Direct.Audit.controls' does not depend on any axioms
+Direct.Audit.rival :
+  Direct.Universal.Live Direct.Audit.loose ∧
+    Direct.Universal.Uniform Direct.Audit.loose ∧
+      Direct.Audit.weak Direct.Audit.loose ∧
+        Direct.Audit.loose (Direct.Audit.scene Direct.Audit.bike) true ∧
+          Direct.Audit.loose (Direct.Audit.scene Direct.Audit.bike) false ∧
+            ¬Direct.Audit.loose (Direct.Audit.scene Direct.Audit.child) true ∧
+              ¬Direct.Covers Direct.Audit.loose ∧ ¬Direct.Universal.UPB Direct.prefer (Direct.report Direct.Audit.loose)
+'Direct.Audit.rival' does not depend on any axioms
+Direct.Audit.changed_ranking :
+  Direct.Universal.UPB Direct.Audit.loosePrefer (Direct.report Direct.Audit.loose) ∧
+    ¬Direct.Priority Direct.Audit.loosePrefer
+'Direct.Audit.changed_ranking' does not depend on any axioms
+
+## experiments/CCheck.lean
+Warrant.refusal {X : Type} {P D : X → Prop} {L : Prop} (h : Warrant.Link L P D) (x : X) (available : P x)
+  (contrary : ¬D x) : ¬L
+'Warrant.refusal' does not depend on any axioms
+Warrant.price {X : Type} (P D : X → Prop) (L : Prop) (d : ∀ (x : X), D x ∨ ¬D x) :
+  Warrant.Link L P D ↔ (∃ x, P x ∧ ¬D x) → ¬L
+'Warrant.price' does not depend on any axioms
+Warrant.via_claim {X : Type} {L : Prop} {before after D : X → Prop} (claim : L → Warrant.Owes after D)
+  (retained : ∀ (x : X), before x → after x) : Warrant.Link L before D
+'Warrant.via_claim' does not depend on any axioms
+Warrant.new_order :
+  let free := fun x => True;
+  let yes := fun x => x = true;
+  (True → Warrant.Owes yes yes) ∧ ¬Warrant.Link True free yes
+'Warrant.new_order' does not depend on any axioms
+Warrant.invented {X : Type} {P A B : X → Prop} (live : ∃ x, P x) (equal : Warrant.Owes P A ↔ Warrant.Owes P B)
+  (clash : ∀ (x : X), A x → B x → False) : ¬Warrant.Owes P A ∧ ¬Warrant.Owes P B
+'Warrant.invented' does not depend on any axioms
+Warrant.first_step {P : Type} {b : P → P → Prop} {x y : P} (p : Direct.Universal.Improves b y x) : ∃ z, b z x
+'Warrant.first_step' does not depend on any axioms
+Warrant.correction_price {g : Direct.Universal.Arena} {B : Direct.Universal.Reason g} {J : Direct.Universal.Standard g}
+  (ground : Direct.Universal.Grounded B J) (s : g.Case) (D : g.Plan s → Prop) (d : ∀ (x : g.Plan s), D x ∨ ¬D x) :
+  Warrant.Corrects B s D ↔ Warrant.Owes (J s) D
+'Warrant.correction_price' does not depend on any axioms
+Warrant.correction_link {g : Direct.Universal.Arena} {B : Direct.Universal.Reason g} {J : Direct.Universal.Standard g}
+  (ground : Direct.Universal.Grounded B J) (s : g.Case) (D : g.Plan s → Prop) (d : ∀ (x : g.Plan s), D x ∨ ¬D x)
+  (L : Prop) : L → Warrant.Corrects B s D ↔ Warrant.Link L (J s) D
+'Warrant.correction_link' does not depend on any axioms
+Warrant.specific :
+  Warrant.Owes Warrant.met Warrant.met ∧
+    (¬Warrant.Owes Warrant.met fun x => x = Warrant.Reply.first) ∧ ¬Warrant.met Warrant.Reply.neither
+'Warrant.specific' does not depend on any axioms
+Warrant.Game.serve (k : Warrant.Game.Gate) (s : Warrant.Game.Occasion) : Warrant.Game.code k s (Warrant.Game.free true)
+'Warrant.Game.serve' does not depend on any axioms
+Warrant.Game.exercise (k : Warrant.Game.Gate) (s : Warrant.Game.Occasion) (p : Warrant.Game.Path) :
+  Direct.Universal.May (Warrant.Game.code k) s p ↔ Warrant.Game.code k s p
+'Warrant.Game.exercise' does not depend on any axioms
+Warrant.Game.passes (k : Warrant.Game.Gate) :
+  Direct.Universal.UPB (Warrant.Game.ranking k) (Warrant.Game.report k) ∧
+    Direct.Universal.Complete (Warrant.Game.report k)
+'Warrant.Game.passes' does not depend on any axioms
+Warrant.Game.baseline (k : Warrant.Game.Gate) (s : Warrant.Game.Occasion) (x : Bool) :
+  Warrant.Game.base k s x ↔ s.undertaking = true → x = true
+'Warrant.Game.baseline' does not depend on any axioms
+Warrant.Game.due (k : Warrant.Game.Gate) (s : Warrant.Game.Occasion) :
+  Warrant.Owes (Warrant.Game.base k s) Warrant.Game.demand ↔ s.undertaking = true
+'Warrant.Game.due' does not depend on any axioms
+Warrant.Game.completed : Warrant.Game.compelled (Warrant.Game.press true)
+'Warrant.Game.completed' does not depend on any axioms
+Warrant.Game.grant (k : Warrant.Game.Gate) (s : Warrant.Game.Occasion) :
+  Warrant.Game.license k s ↔ k s.undertaking = true
+'Warrant.Game.grant' does not depend on any axioms
+Warrant.Game.exact_gate (k : Warrant.Game.Gate) : Warrant.Game.test k ↔ k false = false
+'Warrant.Game.exact_gate' does not depend on any axioms
+Warrant.Game.rival :
+  (Direct.Universal.UPB (Warrant.Game.ranking Warrant.Game.permissive) (Warrant.Game.report Warrant.Game.permissive) ∧
+      Direct.Universal.Complete (Warrant.Game.report Warrant.Game.permissive)) ∧
+    ¬Warrant.Game.test Warrant.Game.permissive ∧
+      Warrant.Game.compelled (Warrant.Game.press true) ∧
+        ∀ (s : Warrant.Game.Occasion),
+          s.undertaking = false →
+            (∀ (x : Bool), Warrant.Game.base Warrant.Game.permissive s x) ∧
+              (∀ (x : Bool), Warrant.Game.report Warrant.Game.permissive s (Warrant.Game.press x) true) ∧
+                ¬Warrant.Owes (Warrant.Game.base Warrant.Game.permissive s) Warrant.Game.demand ∧
+                  ¬Warrant.Owes (fun x => Warrant.Game.code Warrant.Game.permissive s (Warrant.Game.press x))
+                        Warrant.Game.demand ∧
+                    Warrant.Game.report Warrant.Game.permissive s Warrant.Game.fake false
+'Warrant.Game.rival' does not depend on any axioms
+Warrant.Game.controls :
+  Warrant.Game.test Warrant.Game.screened ∧
+    Warrant.Game.test Warrant.Game.strict ∧
+      (∀ (k : Warrant.Game.Gate),
+          Warrant.Owes (Warrant.Game.base k (Warrant.Game.exampleOf true)) Warrant.Game.demand ∧
+            Warrant.Game.report k (Warrant.Game.exampleOf true) (Warrant.Game.free false) false ∧
+              Warrant.Game.report k (Warrant.Game.exampleOf false) (Warrant.Game.free true) true) ∧
+        Warrant.Game.license Warrant.Game.screened (Warrant.Game.exampleOf true) ∧
+          ¬Warrant.Game.license Warrant.Game.strict (Warrant.Game.exampleOf true) ∧
+            ¬Warrant.Game.license Warrant.Game.screened (Warrant.Game.exampleOf false)
+'Warrant.Game.controls' does not depend on any axioms
+Warrant.Game.fixed (R : Direct.Universal.Rule Warrant.Game.g)
+  (pass : Direct.Universal.UPB (Warrant.Game.ranking Warrant.Game.screened) R) (s : Warrant.Game.Occasion)
+  (n : s.undertaking = false) : ¬R s (Warrant.Game.press true) true
+'Warrant.Game.fixed' does not depend on any axioms
+Warrant.Scope.from_A5 {C : Warrant.Scope.Tag} {P : Warrant.Scope.Menu} {J : Direct.Universal.Standard Direct.arena}
+  (sound : ∀ (s : Direct.Scene), C s → Warrant.Scope.missing s) (old : Direct.Covers J) : Warrant.Scope.principle C P J
+'Warrant.Scope.from_A5' does not depend on any axioms
+Warrant.Scope.to_A5 {C : Warrant.Scope.Tag} {P : Warrant.Scope.Menu} {J : Direct.Universal.Standard Direct.arena}
+  (scope : ∀ (s : Direct.Scene), s.f.act.context = Direct.Context.initiated → Warrant.Scope.missing s → C s)
+  (noneDue :
+    ∀ (s : Direct.Scene),
+      s.f.act.context = Direct.Context.initiated → Warrant.Scope.missing s → ¬Warrant.Scope.independent P s)
+  (h : Warrant.Scope.principle C P J) : Direct.Covers J
+'Warrant.Scope.to_A5' does not depend on any axioms
+Warrant.Scope.price (C : Warrant.Scope.Tag) (P : Warrant.Scope.Menu) (J : Direct.Universal.Standard Direct.arena)
+  (sound : ∀ (s : Direct.Scene), C s → Warrant.Scope.missing s)
+  (scope : ∀ (s : Direct.Scene), s.f.act.context = Direct.Context.initiated → Warrant.Scope.missing s → C s)
+  (noneDue :
+    ∀ (s : Direct.Scene),
+      s.f.act.context = Direct.Context.initiated → Warrant.Scope.missing s → ¬Warrant.Scope.independent P s) :
+  Warrant.Scope.principle C P J ↔ Direct.Covers J
+'Warrant.Scope.price' does not depend on any axioms
+Warrant.Scope.conditional_five {C : Warrant.Scope.Tag} {P : Warrant.Scope.Menu}
+  {J : Direct.Universal.Standard Direct.arena} (liveJ : Direct.Universal.Live J) (h : Warrant.Scope.principle C P J)
+  (mapCase : ∀ (s : Direct.Scene), Direct.targeted s.f.act → C s ∧ ¬Warrant.Scope.independent P s) :
+  Direct.AllFive fun a => ∀ (s : Direct.Scene), s.f.act = a → Direct.Duty J s
+'Warrant.Scope.conditional_five' does not depend on any axioms
+Warrant.Scope.stop (f : Direct.Facts) : Warrant.Scope.accept f false
+'Warrant.Scope.stop' does not depend on any axioms
+Warrant.Scope.passes :
+  Direct.Universal.UPB Warrant.Scope.rank (Direct.report Warrant.Scope.Jn) ∧
+    Direct.Universal.Complete (Direct.report Warrant.Scope.Jn)
+'Warrant.Scope.passes' does not depend on any axioms
+Warrant.Scope.gap :
+  (∀ (s : Direct.Scene), Warrant.Scope.narrow s → Warrant.Scope.missing s) ∧
+    (∀ (s : Direct.Scene), ¬Warrant.Scope.independent Warrant.Scope.openReply s) ∧
+      Warrant.Scope.principle Warrant.Scope.narrow Warrant.Scope.openReply Warrant.Scope.Jn ∧
+        ¬Direct.Covers Warrant.Scope.Jn ∧
+          Warrant.Scope.bike.f.act = Direct.theft ∧
+            Warrant.Scope.missing Warrant.Scope.bike ∧
+              Warrant.Scope.Jn Warrant.Scope.bike true ∧
+                Warrant.Scope.narrow Warrant.Scope.forceCase ∧
+                  ¬Warrant.Scope.Jn Warrant.Scope.forceCase true ∧ Warrant.Scope.Jn Warrant.Scope.defense true
+'Warrant.Scope.gap' does not depend on any axioms
+Warrant.Scope.due_gap :
+  (∀ (s : Direct.Scene), ∃ x, Warrant.Scope.selective s x) ∧
+    Warrant.Scope.independent Warrant.Scope.selective Warrant.Scope.bike ∧
+      ¬Warrant.Scope.independent Warrant.Scope.selective Warrant.Scope.forceCase ∧
+        Warrant.Scope.principle Warrant.Scope.missing Warrant.Scope.selective Warrant.Scope.Jn ∧
+          Warrant.Scope.missing Warrant.Scope.bike ∧
+            Warrant.Scope.Jn Warrant.Scope.bike true ∧ ¬Direct.Covers Warrant.Scope.Jn
+'Warrant.Scope.due_gap' does not depend on any axioms
+
+## experiments/Claims.lean
+
+## experiments/Criteria.lean
+
+## experiments/Ideas.lean
+'Ideas.wish_change' does not depend on any axioms
+'Ideas.baseline' does not depend on any axioms
+'Ideas.savings_matter' does not depend on any axioms
+'Ideas.local_test' does not depend on any axioms
+'Ideas.price' does not depend on any axioms
+'Ideas.weaken' does not depend on any axioms
+'Ideas.narrower' does not depend on any axioms
+'Ideas.separation' does not depend on any axioms
+'Ideas.returnOfA5' does not depend on any axioms
+
+## experiments/PersonalTest.lean
+
+## experiments/Trial.lean
+
+## checks/BookAudit.lean
+
+## checks/BookChecks.lean
+Book.not_simultaneous (x : Book.Lighter) : ¬Book.Simultaneous x
+'Book.not_simultaneous' does not depend on any axioms
+Book.recovery :
+  Book.Steals Book.start Book.Person.doug Book.Person.doug ∧
+    Book.held.holder ≠ Book.Person.bob ∧
+      ¬Book.Steals Book.held Book.Person.bob Book.Person.bob ∧
+        Book.Steals { owner := Book.Person.doug, holder := Book.Person.doug } Book.Person.bob Book.Person.bob
+'Book.recovery' does not depend on any axioms
+Book.property_conflict {permit : Prop} {right : Book.Person → Prop} (asserts : permit → right Book.Person.doug)
+  (denies : permit → ¬right Book.Person.bob) (equalGrounds : right Book.Person.doug → right Book.Person.bob) : ¬permit
+'Book.property_conflict' does not depend on any axioms
+Book.no_protected_access {may : Book.Lighter → Book.Person → Prop}
+  (access : ∀ (x : Book.Lighter) (p : Book.Person), p ≠ x.holder → may x p)
+  (protect : may Book.start Book.Person.doug → ¬may Book.held Book.Person.bob) : False
+'Book.no_protected_access' does not depend on any axioms
+Book.island : ¬Book.OtherVictim Unit
+'Book.island' does not depend on any axioms
+Book.from_absolute {P : Bool → Prop} {possible imposed justified : Prop} {g : Book.Grade} (fit : Book.Fits P g)
+  (good : g = Book.Grade.good → possible) (license : P true → imposed → justified) (absolute : justified → ¬P false) :
+  Book.Classification P possible imposed
+'Book.from_absolute' does not depend on any axioms
+Book.eliminate {g : Book.Grade} {possible imposed : Prop} (good : g = Book.Grade.good → possible)
+  (middle : Book.Middle g → ¬imposed) (fails : ¬possible) (force : imposed) : g = Book.Grade.evil
+'Book.eliminate' does not depend on any axioms
+Book.verdict {J : Direct.Universal.Standard Direct.arena} {s : Direct.Scene} {possible imposed : Prop}
+  (rated : Book.Classification (J s) possible imposed) (fails : ¬possible) (force : imposed) : Direct.Duty J s
+'Book.verdict' does not depend on any axioms
+Book.pair_fails {a : Direct.Description} (p : Book.Pair a) : ¬Book.Feasible a
+'Book.pair_fails' does not depend on any axioms
+Book.theft_and_murder {J : Direct.Universal.Standard Direct.arena} {I : Direct.Scene → Prop}
+  (rated : ∀ (s : Direct.Scene), Book.Pair s.f.act → Book.Classification (J s) (Book.Feasible s.f.act) (I s))
+  (facts : ∀ (s : Direct.Scene), Book.Pair s.f.act → I s) :
+  (∀ (s : Direct.Scene), s.f.act = Direct.theft → Direct.Duty J s) ∧
+    ∀ (s : Direct.Scene), s.f.act = Direct.murder → Direct.Duty J s
+'Book.theft_and_murder' does not depend on any axioms
+Book.five_by_elimination {J : Direct.Universal.Standard Direct.arena} {I : Direct.Scene → Prop}
+  (rated : ∀ (s : Direct.Scene), Direct.targeted s.f.act → Book.Classification (J s) (Direct.Share s.f.act) (I s))
+  (facts : ∀ (s : Direct.Scene), Direct.targeted s.f.act → I s) :
+  Direct.AllFive fun a => ∀ (s : Direct.Scene), s.f.act = a → Direct.Duty J s
+'Book.five_by_elimination' does not depend on any axioms
+Book.Tests.open_lighter :
+  (∀ (x : Book.Lighter) (p : Book.Person), Book.Steals x p p → Book.Tests.access x p) ∧
+    Book.Tests.access Book.start Book.Person.doug ∧
+      Book.Tests.access Book.held Book.Person.bob ∧
+        ¬Book.Simultaneous Book.start ∧
+          ¬(Book.Tests.access Book.start Book.Person.doug → ¬Book.Tests.access Book.held Book.Person.bob)
+'Book.Tests.open_lighter' does not depend on any axioms
+Book.Tests.cost {J : Direct.Universal.Standard Direct.arena} {s : Direct.Scene} {p i : Prop} (bad : ¬p) (imposed : i) :
+  Book.Classification (J s) p i ↔ Direct.Duty J s
+'Book.Tests.cost' does not depend on any axioms
+Book.Tests.bike_rival :
+  Direct.Universal.Live Direct.Audit.loose ∧
+    Direct.Universal.Uniform Direct.Audit.loose ∧
+      Book.Tests.imposed (Direct.Audit.scene Direct.Audit.bike) ∧
+        Book.Tests.WithoutMiddle (Direct.Audit.loose (Direct.Audit.scene Direct.Audit.bike))
+            (Book.Feasible Direct.theft) ∧
+          Direct.Audit.loose (Direct.Audit.scene Direct.Audit.bike) true ∧
+            Direct.Audit.loose (Direct.Audit.scene Direct.Audit.bike) false ∧
+              ¬Book.Classification (Direct.Audit.loose (Direct.Audit.scene Direct.Audit.bike))
+                  (Book.Feasible Direct.theft) (Book.Tests.imposed (Direct.Audit.scene Direct.Audit.bike))
+'Book.Tests.bike_rival' does not depend on any axioms
+Book.Tests.no_positive_test :
+  ∃ g,
+    Book.Fits (fun b => b = true) g ∧
+      (Book.Middle g → ¬True) ∧ ¬Book.Feasible Direct.murder ∧ ¬(g = Book.Grade.good → Book.Feasible Direct.murder)
+'Book.Tests.no_positive_test' does not depend on any axioms
+Book.Tests.broad (s : Direct.Scene) (t : Direct.targeted s.f.act) : Book.Tests.imposed s
+'Book.Tests.broad' does not depend on any axioms
+Book.Tests.witness :
+  (∀ (s : Direct.Scene),
+      Direct.targeted s.f.act →
+        Book.Tests.imposed s ∧
+          ∀ (possible : Prop), Book.Classification (Direct.standard s) possible (Book.Tests.imposed s)) ∧
+    ∀ (f : Direct.Facts),
+      f = Direct.Audit.agreement ∨ f = Direct.Audit.defense →
+        Book.Classification (Direct.standard (Direct.Audit.scene f)) False (Book.Tests.imposed (Direct.Audit.scene f)) ∧
+          Direct.standard (Direct.Audit.scene f) true ∧ Direct.standard (Direct.Audit.scene f) false
+'Book.Tests.witness' does not depend on any axioms
+
+## checks/EnforcementAudit.lean
+
+## checks/EnforcementChecks.lean
+Enforcement.public_answer {g : Direct.Universal.Arena} {B : Direct.Universal.Reason g} {R : Direct.Universal.Rule g}
+  (u : Direct.Universal.UPB B R) {s : g.Case} {a : g.Question} {v : Bool} (h : R s a v) : Enforcement.Supported B s a v
+'Enforcement.public_answer' does not depend on any axioms
+Enforcement.consistent {g : Direct.Universal.Arena} {B : Direct.Universal.Reason g} {s : g.Case} {a : g.Question}
+  (y : Enforcement.Supported B s a true) (n : Enforcement.Supported B s a false) : False
+'Enforcement.consistent' does not depend on any axioms
+Enforcement.exact_answer {g : Direct.Universal.Arena} {B : Direct.Universal.Reason g} {R : Direct.Universal.Rule g}
+  (u : Direct.Universal.UPB B R) (total : Direct.Universal.Complete R) (s : g.Case) (a : g.Question) (v : Bool) :
+  Enforcement.Supported B s a v ↔ R s a v
+'Enforcement.exact_answer' does not depend on any axioms
+Enforcement.exclude_grant {g : Direct.Universal.Arena} {B : Direct.Universal.Reason g} {R : Direct.Universal.Rule g}
+  {l : Enforcement.Link g} (u : Direct.Universal.UPB B R) (w : Enforcement.Warrant B R l)
+  (free : R l.other l.contrary true) : ¬R l.intervention l.action true
+'Enforcement.exclude_grant' does not depend on any axioms
+Enforcement.local_cost {g : Direct.Universal.Arena} {B : Direct.Universal.Reason g} {R : Direct.Universal.Rule g}
+  {l : Enforcement.Link g} (u : Direct.Universal.UPB B R) (free : R l.other l.contrary true) :
+  Enforcement.Warrant B R l ↔ ¬R l.intervention l.action true
+'Enforcement.local_cost' does not depend on any axioms
+Enforcement.explicit_ban {g : Direct.Universal.Arena} {B : Direct.Universal.Reason g} {R : Direct.Universal.Rule g}
+  {l : Enforcement.Link g} (u : Direct.Universal.UPB B R) (total : Direct.Universal.Complete R)
+  (w : Enforcement.Warrant B R l) (free : R l.other l.contrary true) : R l.intervention l.action false
+'Enforcement.explicit_ban' does not depend on any axioms
+Enforcement.exercise_cost {b : Direct.Universal.Reason Direct.arena} {J : Direct.Universal.Standard Direct.arena}
+  (u : Direct.Universal.UPB b (Direct.report J)) (total : Direct.Universal.Complete (Direct.report J)) :
+  Enforcement.ExerciseTest b ↔ Direct.Covers J
+'Enforcement.exercise_cost' does not depend on any axioms
+Enforcement.five_from_exercise {b : Direct.Universal.Reason Direct.arena} {J : Direct.Universal.Standard Direct.arena}
+  (u : Direct.Universal.UPB b (Direct.report J)) (live : Direct.Universal.Live J) (t : Enforcement.ExerciseTest b) :
+  Direct.AllFive fun a => ∀ (s : Direct.Scene), s.f.act = a → Direct.Duty J s
+'Enforcement.five_from_exercise' does not depend on any axioms
+Enforcement.Tests.old_rival :
+  Direct.Universal.UPB Direct.Audit.loosePrefer (Direct.report Direct.Audit.loose) ∧
+    Enforcement.Supported Direct.Audit.loosePrefer (Direct.Audit.scene Direct.Audit.bike) true true ∧
+      ¬Direct.Joint Direct.Audit.bike ∧
+        ¬Enforcement.ExerciseTest Direct.Audit.loosePrefer ∧
+          ¬Direct.Universal.UPB Direct.prefer (Direct.report Direct.Audit.loose)
+'Enforcement.Tests.old_rival' does not depend on any axioms
+Enforcement.Tests.original_cost {b : Direct.Universal.Reason Direct.arena} {J : Direct.Universal.Standard Direct.arena}
+  (u : Direct.Universal.UPB b (Direct.report J)) (total : Direct.Universal.Complete (Direct.report J)) :
+  Enforcement.ExerciseTest b ↔
+    ∀ (s : Direct.Scene),
+      s.f.act.context = Direct.Context.initiated → J s true → Direct.Valid (s.f.w Direct.Role.recipient)
+'Enforcement.Tests.original_cost' does not depend on any axioms
+Enforcement.Tests.original_control :
+  Enforcement.ExerciseTest Direct.prefer ∧
+    Direct.standard (Direct.Audit.scene Direct.Audit.defense) true ∧
+      Direct.standard (Direct.Audit.scene Direct.Audit.defense) false ∧ ¬Direct.Joint Direct.Audit.defense
+'Enforcement.Tests.original_control' does not depend on any axioms
+Enforcement.Tests.will_gap :
+  Enforcement.Supported Direct.Audit.loosePrefer (Direct.Audit.scene Direct.Audit.bike) true true ∧
+    (Direct.Audit.bike.w Direct.Role.recipient).assent = false ∧
+      ¬Direct.Audit.Willable true ∧ Direct.Audit.Willable false
+'Enforcement.Tests.will_gap' does not depend on any axioms
+Enforcement.Tests.silence :
+  Direct.Universal.UPB Direct.prefer Enforcement.Tests.silent ∧
+    Enforcement.Warrant Direct.prefer Enforcement.Tests.silent Enforcement.Tests.exampleLink ∧
+      Enforcement.Tests.silent Enforcement.Tests.exampleLink.other Enforcement.Tests.exampleLink.contrary true ∧
+        ¬Enforcement.Tests.silent (Direct.Audit.scene Direct.Audit.bike) true false ∧
+          ¬Direct.Universal.Complete Enforcement.Tests.silent
+'Enforcement.Tests.silence' does not depend on any axioms
+Enforcement.Tests.may_iff (m : Enforcement.Tests.Mode) (s : Enforcement.Tests.Case) (a : Bool) :
+  Direct.Universal.May (Enforcement.Tests.policy m) s a ↔ Enforcement.Tests.ok m s.snd a
+'Enforcement.Tests.may_iff' does not depend on any axioms
+Enforcement.Tests.passes (m : Enforcement.Tests.Mode) :
+  Direct.Universal.UPB (Enforcement.Tests.rank m) (Enforcement.Tests.code m) ∧
+    Direct.Universal.Complete (Enforcement.Tests.code m)
+'Enforcement.Tests.passes' does not depend on any axioms
+Enforcement.Tests.no_override {b : Direct.Universal.Reason Enforcement.Tests.dispute}
+  {r : Direct.Universal.Rule Enforcement.Tests.dispute} (i : Bool) (u : Direct.Universal.UPB b r)
+  (total : Direct.Universal.Complete r) (free : r (i, Enforcement.Tests.Act.keep) true true)
+  (w :
+    ∀ (a : Enforcement.Tests.Act),
+      a = Enforcement.Tests.Act.attempt ∨ a = Enforcement.Tests.Act.take →
+        Enforcement.Warrant b r (Enforcement.Tests.link i a Enforcement.Tests.Act.keep)) :
+  Enforcement.Tests.duty r i Enforcement.Tests.Act.attempt ∧ Enforcement.Tests.duty r i Enforcement.Tests.Act.take
+'Enforcement.Tests.no_override' does not depend on any axioms
+Enforcement.Tests.protected_case (i : Bool) :
+  Enforcement.Tests.links Enforcement.Tests.Mode.protectedUse i ∧
+    Enforcement.Tests.code Enforcement.Tests.Mode.protectedUse (i, Enforcement.Tests.Act.keep) true true ∧
+      Enforcement.Tests.optional Enforcement.Tests.Mode.protectedUse i Enforcement.Tests.Act.guard ∧
+        Enforcement.Tests.optional Enforcement.Tests.Mode.protectedUse i Enforcement.Tests.Act.transfer ∧
+          Enforcement.Tests.duty (Enforcement.Tests.code Enforcement.Tests.Mode.protectedUse) i
+              Enforcement.Tests.Act.attempt ∧
+            Enforcement.Tests.duty (Enforcement.Tests.code Enforcement.Tests.Mode.protectedUse) i
+              Enforcement.Tests.Act.take
+'Enforcement.Tests.protected_case' does not depend on any axioms
+Enforcement.Tests.reciprocal_case (i : Bool) :
+  Enforcement.Tests.optional Enforcement.Tests.Mode.reciprocal i Enforcement.Tests.Act.keep ∧
+    Enforcement.Tests.optional Enforcement.Tests.Mode.reciprocal i Enforcement.Tests.Act.attempt ∧
+      Enforcement.Tests.optional Enforcement.Tests.Mode.reciprocal i Enforcement.Tests.Act.take ∧
+        Enforcement.Tests.optional Enforcement.Tests.Mode.reciprocal i Enforcement.Tests.Act.guard ∧
+          Enforcement.Tests.optional Enforcement.Tests.Mode.reciprocal i Enforcement.Tests.Act.transfer ∧
+            Enforcement.Tests.code Enforcement.Tests.Mode.reciprocal (i, Enforcement.Tests.Act.falseRecord) true false ∧
+              ¬Enforcement.Warrant (Enforcement.Tests.rank Enforcement.Tests.Mode.reciprocal)
+                    (Enforcement.Tests.code Enforcement.Tests.Mode.reciprocal)
+                    (Enforcement.Tests.link i Enforcement.Tests.Act.take Enforcement.Tests.Act.keep) ∧
+                ¬Enforcement.Warrant (Enforcement.Tests.rank Enforcement.Tests.Mode.reciprocal)
+                    (Enforcement.Tests.code Enforcement.Tests.Mode.reciprocal)
+                    (Enforcement.Tests.link i Enforcement.Tests.Act.guard Enforcement.Tests.Act.attempt)
+'Enforcement.Tests.reciprocal_case' does not depend on any axioms
+Enforcement.Tests.distinct (i : Bool) :
+  Enforcement.Tests.code Enforcement.Tests.Mode.noResistance (i, Enforcement.Tests.Act.guard) true false ∧
+    Enforcement.Tests.code Enforcement.Tests.Mode.noResistance (i, Enforcement.Tests.Act.keep) true true ∧
+      Enforcement.Warrant (Enforcement.Tests.rank Enforcement.Tests.Mode.noResistance)
+          (Enforcement.Tests.code Enforcement.Tests.Mode.noResistance)
+          (Enforcement.Tests.link i Enforcement.Tests.Act.take Enforcement.Tests.Act.guard) ∧
+        ¬Enforcement.Warrant (Enforcement.Tests.rank Enforcement.Tests.Mode.noResistance)
+            (Enforcement.Tests.code Enforcement.Tests.Mode.noResistance)
+            (Enforcement.Tests.link i Enforcement.Tests.Act.take Enforcement.Tests.Act.keep)
+'Enforcement.Tests.distinct' does not depend on any axioms
+Enforcement.Tests.without_liberty (i : Bool) :
+  Enforcement.Tests.links Enforcement.Tests.Mode.compelledRelease i ∧
+    Enforcement.Tests.code Enforcement.Tests.Mode.compelledRelease (i, Enforcement.Tests.Act.keep) true false ∧
+      Enforcement.Tests.optional Enforcement.Tests.Mode.compelledRelease i Enforcement.Tests.Act.take
+'Enforcement.Tests.without_liberty' does not depend on any axioms
+
+## checks/ImpositionAudit.lean
+
+## checks/ImpositionChecks.lean
+Imposition.share_iff (e : Imposition.Event) : Imposition.Share e ↔ e.stance ≠ some false
+'Imposition.share_iff' does not depend on any axioms
+Imposition.exclude {X : Type} {F : X → Imposition.Event} {P : X → Bool → Prop} (test : Imposition.Test F P) (x : X)
+  (facts : Imposition.Opposed (F x)) : ¬P x true
+'Imposition.exclude' does not depend on any axioms
+Imposition.duty {X : Type} {F : X → Imposition.Event} {P : X → Bool → Prop} (test : Imposition.Test F P) (x : X)
+  (facts : Imposition.Opposed (F x)) (live : ∃ b, P x b) : P x false ∧ ∀ (b : Bool), P x b → b = false
+'Imposition.duty' does not depend on any axioms
+Imposition.price {X : Type} (f : X → Imposition.Event) (p : X → Bool → Prop) :
+  Imposition.Test f p ↔ ∀ (x : X), Imposition.Opposed (f x) → ¬p x true
+'Imposition.price' does not depend on any axioms
+Imposition.Audit.original {j : Direct.Universal.Standard Direct.arena} (liveJ : Direct.Universal.Live j)
+  (test : Imposition.Audit.Checks j) (r : Imposition.Audit.Record)
+  (facts : Imposition.Opposed (Imposition.Audit.event r)) : Direct.Duty j r.s
+'Imposition.Audit.original' does not depend on any axioms
+Imposition.Audit.from_consent {j : Direct.Universal.Standard Direct.arena} (h : Direct.Covers j) :
+  Imposition.Audit.Checks j
+'Imposition.Audit.from_consent' does not depend on any axioms
+Imposition.Audit.strictly_weaker :
+  Direct.Universal.Live Imposition.Audit.assentOnly ∧
+    Imposition.Audit.Checks Imposition.Audit.assentOnly ∧ ¬Direct.Covers Imposition.Audit.assentOnly
+'Imposition.Audit.strictly_weaker' does not depend on any axioms
+Imposition.Audit.loss (v : Imposition.Audit.Visit) (access : v.locked = false ∨ v.canOpen = true) :
+  Imposition.Opposed (Imposition.Audit.event (Imposition.Audit.opposedBike v))
+'Imposition.Audit.loss' does not depend on any axioms
+Imposition.Audit.unlocked {P : Imposition.Audit.Visit → Bool → Prop}
+  (test : Imposition.Test (fun v => Imposition.Audit.event (Imposition.Audit.opposedBike v)) P)
+  (v : Imposition.Audit.Visit) (openBike : v.locked = false) : ¬P v true
+'Imposition.Audit.unlocked' does not depend on any axioms
+Imposition.Audit.sleeping {j : Direct.Universal.Standard Direct.arena} (liveJ : Direct.Universal.Live j)
+  (test : Imposition.Audit.Checks j) :
+  Imposition.Audit.night.locked = false ∧
+    Imposition.Audit.night.awake = false ∧
+      Imposition.Audit.night.asked = false ∧
+        Imposition.Audit.night.resisted = false ∧
+          ¬Imposition.Share (Imposition.Audit.event (Imposition.Audit.opposedBike Imposition.Audit.night)) ∧
+            Direct.Duty j (Direct.Audit.scene Direct.Audit.bike)
+'Imposition.Audit.sleeping' does not depend on any axioms
+Imposition.Audit.both {j : Direct.Universal.Standard Direct.arena} (liveJ : Direct.Universal.Live j)
+  (test : Imposition.Audit.Checks j) :
+  Direct.Duty j (Direct.Audit.scene Direct.Audit.bike) ∧ Direct.Duty j (Direct.Audit.scene Imposition.Audit.killing)
+'Imposition.Audit.both' does not depend on any axioms
+Imposition.Audit.boundaries :
+  ¬Imposition.Loss Imposition.Audit.request ∧
+    ¬Imposition.Loss
+          (Imposition.Audit.event
+            (Imposition.Audit.opposedBike
+              (let __src := Imposition.Audit.night;
+              { locked := true, canOpen := __src.canOpen, awake := __src.awake, asked := __src.asked,
+                resisted := __src.resisted }))) ∧
+      Imposition.Loss (Imposition.Audit.event Imposition.Audit.unsettled) ∧
+        Imposition.Share (Imposition.Audit.event Imposition.Audit.unsettled) ∧
+          ¬Direct.Joint Imposition.Audit.unsettled.s.f ∧
+            Imposition.Loss (Imposition.Audit.event Imposition.Audit.loan) ∧
+              Imposition.Share (Imposition.Audit.event Imposition.Audit.loan) ∧
+                Imposition.Loss (Imposition.Audit.event Imposition.Audit.stopAttempt) ∧
+                  ¬Imposition.Share (Imposition.Audit.event Imposition.Audit.stopAttempt) ∧
+                    ¬Imposition.Scope (Imposition.Audit.event Imposition.Audit.stopAttempt)
+'Imposition.Audit.boundaries' does not depend on any axioms
+Imposition.Audit.witness :
+  Imposition.Audit.Checks Direct.standard ∧
+    Direct.Universal.UPB Direct.prefer (Direct.report Direct.standard) ∧
+      Direct.Universal.Complete (Direct.report Direct.standard) ∧
+        Direct.Duty Direct.standard (Direct.Audit.scene Direct.Audit.bike) ∧
+          Direct.Duty Direct.standard (Direct.Audit.scene Imposition.Audit.killing) ∧
+            (∀ (b : Bool), Imposition.Audit.readPolicy Direct.standard Imposition.Audit.loan b) ∧
+              ∀ (b : Bool), Imposition.Audit.readPolicy Direct.standard Imposition.Audit.stopAttempt b
+'Imposition.Audit.witness' does not depend on any axioms
+Imposition.Audit.limits :
+  Imposition.Test id Imposition.Audit.byEvent ∧
+    (∀ (e : Imposition.Event), Imposition.Audit.byEvent e false) ∧
+      Imposition.Audit.byEvent Imposition.Audit.request true ∧
+        Imposition.Audit.byEvent (Imposition.Audit.event Imposition.Audit.unsettled) true ∧
+          Imposition.Audit.byEvent (Imposition.Audit.event Imposition.Audit.loan) true ∧
+            Imposition.Audit.byEvent (Imposition.Audit.event Imposition.Audit.stopAttempt) true ∧
+              ¬Imposition.Audit.byEvent (Imposition.Audit.event (Imposition.Audit.opposedBike Imposition.Audit.night))
+                  true
+'Imposition.Audit.limits' does not depend on any axioms
+Imposition.Audit.rival_case :
+  Direct.Universal.UPB Direct.Audit.loosePrefer (Direct.report Direct.Audit.loose) ∧
+    Direct.Universal.Uniform Direct.Audit.loose ∧
+      Direct.Universal.Live Direct.Audit.loose ∧
+        Imposition.Audit.NoCreation Direct.Audit.loose ∧
+          Direct.Audit.weak Direct.Audit.loose ∧
+            Imposition.Opposed (Imposition.Audit.event (Imposition.Audit.opposedBike Imposition.Audit.night)) ∧
+              Imposition.Audit.readPolicy Direct.Audit.loose (Imposition.Audit.opposedBike Imposition.Audit.night)
+                  true ∧
+                Imposition.Audit.readPolicy Direct.Audit.loose (Imposition.Audit.opposedBike Imposition.Audit.night)
+                    false ∧
+                  ¬Direct.Audit.loose (Direct.Audit.scene Direct.Audit.child) true ∧
+                    ¬Imposition.Audit.Checks Direct.Audit.loose
+'Imposition.Audit.rival_case' does not depend on any axioms
+Imposition.Audit.reciprocal (i : Bool) :
+  Direct.Universal.UPB (Enforcement.Tests.rank Enforcement.Tests.Mode.reciprocal)
+      (Enforcement.Tests.code Enforcement.Tests.Mode.reciprocal) ∧
+    Enforcement.Tests.optional Enforcement.Tests.Mode.reciprocal i Enforcement.Tests.Act.keep ∧
+      Enforcement.Tests.optional Enforcement.Tests.Mode.reciprocal i Enforcement.Tests.Act.take ∧
+        Enforcement.Tests.optional Enforcement.Tests.Mode.reciprocal i Enforcement.Tests.Act.guard ∧
+          Imposition.Audit.menu Enforcement.Tests.Mode.reciprocal i Imposition.Audit.night true ∧
+            ¬Imposition.Test (fun v => Imposition.Audit.event (Imposition.Audit.opposedBike v))
+                (Imposition.Audit.menu Enforcement.Tests.Mode.reciprocal i)
+'Imposition.Audit.reciprocal' does not depend on any axioms
+
+## checks/Replay.lean
+
+## slim/Demand.lean
+
+## experiments/Comparison.lean
+
+## experiments/Controls.lean
+
+## experiments/Preference.lean
+
+## experiments/WCheck.lean
+Wish.unchanged {J : Direct.Universal.Standard Direct.arena} (u : Direct.Universal.Uniform J) (s : Direct.Scene)
+  (n : Nat) (b : Bool) : J (Wish.atStrength s n) b ↔ J s b
+'Wish.unchanged' does not depend on any axioms
+Wish.incompatible {J : Direct.Universal.Standard Direct.arena} (l : Direct.Universal.Live J) (s : Direct.Scene) :
+  ¬(Wish.Owed J s true ∧ Wish.Owed J s false)
+'Wish.incompatible' does not depend on any axioms
+Wish.neither {J : Direct.Universal.Standard Direct.arena} (l : Direct.Universal.Live J) (s : Direct.Scene)
+  (equal : Wish.Owed J s true ↔ Wish.Owed J s false) : ¬Wish.Owed J s true ∧ ¬Wish.Owed J s false
+'Wish.neither' does not depend on any axioms
+Wish.granted_without_wish {J : Direct.Universal.Standard Direct.arena} (s : Direct.Scene) (p : Wish.Personal J s) :
+  J s true ↔ J (Wish.atStrength s 0) true
+'Wish.granted_without_wish' does not depend on any axioms
+Wish.method_tie {J : Direct.Universal.Standard Direct.arena} {B : Direct.Universal.Reason Direct.arena}
+  (g : Direct.Universal.Grounded B J) (s : Direct.Scene) (d : ∀ (b : Bool), J s b ∨ ¬J s b)
+  (tie : ∀ (a b : Bool), ¬B (s.f, a) (s.f, b)) (b : Bool) : J s b
+'Wish.method_tie' does not depend on any axioms
+Wish.answers {J : Direct.Universal.Standard Direct.arena} (s : Direct.Scene) (v : Bool) (r : Direct.Person) :
+  Challenge.Backed (Wish.test J) r (s, true) v ↔ Wish.Correct J (s, true) v
+'Wish.answers' does not depend on any axioms
+Wish.checking (J : Direct.Universal.Standard Direct.arena) :
+  Challenge.Recheck (Wish.test J) ∧ Challenge.Coherent (Wish.test J) ∧ Challenge.Weight (Wish.test J)
+'Wish.checking' does not depend on any axioms
+Wish.subjects {J : Direct.Universal.Standard Direct.arena} (u : Direct.Universal.Uniform J) :
+  Challenge.Transport (Wish.test J) fun q t => q.fst.f = t.fst.f ∧ q.snd = t.snd
+'Wish.subjects' does not depend on any axioms
+Wish.structure_ok (e : Direct.Facts → Prop) :
+  Direct.Universal.Live (Wish.code e) ∧
+    Direct.Universal.Uniform (Wish.code e) ∧ Direct.Universal.Grounded (Wish.rank e) (Wish.code e)
+'Wish.structure_ok' does not depend on any axioms
+Wish.grants (s : Direct.Scene) (h : Wish.Refused s) (b : Bool) : Wish.rival s b
+'Wish.grants' does not depend on any axioms
+Wish.total : Direct.Universal.Complete (Direct.report Wish.rival)
+'Wish.total' does not depend on any axioms
+Wish.joint_countermodel :
+  Direct.Universal.Live Wish.rival ∧
+    Direct.Universal.Uniform Wish.rival ∧
+      Direct.Universal.Grounded (Wish.rank Wish.access) Wish.rival ∧
+        Direct.Universal.UPB (Wish.rank Wish.access) (Direct.report Wish.rival) ∧
+          Direct.Universal.Complete (Direct.report Wish.rival) ∧
+            Challenge.Recheck (Wish.test Wish.rival) ∧
+              Challenge.Coherent (Wish.test Wish.rival) ∧
+                Challenge.Weight (Wish.test Wish.rival) ∧
+                  Challenge.Shared (Wish.test Wish.rival) ∧
+                    (Challenge.Transport (Wish.test Wish.rival) fun q t => q.fst.f = t.fst.f ∧ q.snd = t.snd) ∧
+                      (∀ (r : Direct.Person),
+                          Challenge.Backed (Wish.test Wish.rival) r (Wish.bike, true) true ∧
+                            ¬Challenge.Backed (Wish.test Wish.rival) r (Wish.bike, true) false) ∧
+                        Wish.Refused Wish.bike ∧
+                          Wish.bike.f.savesResources = false ∧
+                            Wish.Personal Wish.rival Wish.bike ∧
+                              (∀ (n : Nat) (b : Direct.arena.Plan (Wish.atStrength Wish.bike n)),
+                                  Wish.rival (Wish.atStrength Wish.bike n) b) ∧
+                                ¬Wish.Owed Wish.rival Wish.bike false ∧
+                                  ¬Wish.rival (Direct.Audit.scene Direct.Audit.child) true ∧
+                                    ¬Wish.PPT Wish.rival ∧ ¬Direct.Covers Wish.rival
+'Wish.joint_countermodel' does not depend on any axioms
+Wish.alternative :
+  Wish.PPT Direct.standard ∧
+    Wish.Personal Direct.standard Wish.bike ∧ Wish.Refused Wish.bike ∧ Direct.Duty Direct.standard Wish.bike
+'Wish.alternative' does not depend on any axioms
+Wish.removeWish {P : Wish.Policy} {v : Wish.Score} (transport : Wish.NoCreation P) (norm : Wish.Respects (P 0) v)
+  (loss : Wish.Dominates v false true) (n : Nat) : ¬P n true
+'Wish.removeWish' does not depend on any axioms
+Wish.transportOfUniform {J : Direct.Universal.Standard Direct.arena} (u : Direct.Universal.Uniform J)
+  (s : Direct.Scene) : Wish.NoCreation (Wish.readPolicy J s)
+'Wish.transportOfUniform' does not depend on any axioms
+Wish.localDuty {J : Direct.Universal.Standard Direct.arena} {s : Direct.Scene} {v : Wish.Score}
+  (l : Direct.Universal.Live J) (u : Direct.Universal.Uniform J) (norm : Wish.Respects (Wish.readPolicy J s 0) v)
+  (loss : Wish.Dominates v false true) : Direct.Duty J s
+'Wish.localDuty' does not depend on any axioms
+Wish.localPrice {J : Direct.Universal.Standard Direct.arena} {s : Direct.Scene} {v : Wish.Score}
+  (l : Direct.Universal.Live J) (u : Direct.Universal.Uniform J) (loss : Wish.Dominates v false true) :
+  Wish.Respects (Wish.readPolicy J s 0) v ↔ Direct.Duty J s
+'Wish.localPrice' does not depend on any axioms
+Wish.abstainWins {m : Nat} (h : 0 < m) : Wish.Dominates (Wish.tastes 0 m) false true
+'Wish.abstainWins' does not depend on any axioms
+Wish.takeWins {n : Nat} (h : 0 < n) : Wish.Dominates (Wish.tastes n 0) true false
+'Wish.takeWins' does not depend on any axioms
+Wish.actualConflict {n m : Nat} (a : 0 < n) (b : 0 < m) :
+  ¬Wish.Dominates (Wish.tastes n m) false true ∧ ¬Wish.Dominates (Wish.tastes n m) true false
+'Wish.actualConflict' does not depend on any axioms
+Wish.mirror {P : Nat → Nat → Bool → Prop} {n m : Nat} (a : 0 < n) (b : 0 < m) (one : ∃ x, P n m x)
+  (dropA : P n m true → P 0 m true) (dropB : P n m false → P n 0 false)
+  (first : Wish.Respects (P 0 m) (Wish.tastes 0 m)) (second : Wish.Respects (P n 0) (Wish.tastes n 0)) : False
+'Wish.mirror' does not depend on any axioms
+Wish.independent :
+  (∀ (n m : Nat), Wish.Respects (Wish.undominated n m) (Wish.tastes n m)) ∧
+    (∀ (n m : Nat), ∃ x, Wish.undominated n m x) ∧
+      (∀ (x : Bool), Wish.undominated 1 1 x) ∧ ¬Wish.NoCreation fun n => Wish.undominated n 1
+'Wish.independent' does not depend on any axioms
+Wish.restricted :
+  Direct.Universal.Live Direct.Audit.loose ∧
+    Direct.Universal.Uniform Direct.Audit.loose ∧
+      Direct.Universal.Grounded Direct.Audit.loosePrefer Direct.Audit.loose ∧
+        ¬Direct.Covers Direct.Audit.loose ∧
+          Wish.Respects (Wish.readPolicy Direct.Audit.loose Wish.bike 0) Wish.lostUse ∧
+            Direct.Duty Direct.Audit.loose Wish.bike ∧ Direct.Audit.loose (Direct.Audit.scene Direct.Audit.bike) true
+'Wish.restricted' does not depend on any axioms
+Wish.oneWay {J : Direct.Universal.Standard Direct.arena} (l : Direct.Universal.Live J) (u : Direct.Universal.Uniform J)
+  (a5 : Direct.Covers J) : Wish.Respects (Wish.readPolicy J Wish.bike 0) Wish.lostUse
+'Wish.oneWay' does not depend on any axioms
+Wish.globalPrice {J : Direct.Universal.Standard Direct.arena} (l : Direct.Universal.Live J)
+  (u : Direct.Universal.Uniform J) (v : Direct.Scene → Wish.Score)
+  (costly :
+    ∀ (s : Direct.Scene),
+      s.f.act.context = Direct.Context.initiated → ¬Direct.Joint s.f → Wish.Dominates (v s) false true) :
+  (∀ (s : Direct.Scene),
+      s.f.act.context = Direct.Context.initiated → ¬Direct.Joint s.f → Wish.Respects (Wish.readPolicy J s 0) (v s)) ↔
+    Direct.Covers J
+'Wish.globalPrice' does not depend on any axioms
+Wish.answer_is_free {J : Direct.Universal.Standard Direct.arena} (l : Direct.Universal.Live J) (a : Bool) :
+  Wish.CanAnswer J a
+'Wish.answer_is_free' does not depend on any axioms
+Wish.control :
+  (∀ (a : Bool) (b : Direct.arena.Plan (Wish.response a)), Wish.rival (Wish.response a) b) ∧
+    Wish.CanAnswer Wish.rival false ∧
+      ¬Wish.Protected Wish.rival ∧
+        Wish.Personal Wish.rival (Wish.response false) ∧
+          Wish.Refused (Wish.response false) ∧
+            (∀ (b : Direct.arena.Plan (Wish.response true)), Direct.standard (Wish.response true) b) ∧
+              Wish.Protected Direct.standard ∧
+                (∀ (a : Bool), Direct.standard (Wish.response a) false) ∧
+                  ∀ (b : Direct.arena.Plan (Direct.Audit.scene Direct.Audit.defense)),
+                    Direct.standard (Direct.Audit.scene Direct.Audit.defense) b ∧
+                      Wish.rival (Direct.Audit.scene Direct.Audit.defense) b
+'Wish.control' does not depend on any axioms
+Wish.refusalPrice {J : Direct.Universal.Standard Direct.arena} (u : Direct.Universal.Uniform J)
+  (stop : ∀ (s : Direct.Scene), Wish.Refused s → J s false) : Wish.PPT J ↔ Wish.RefusalRule J
+'Wish.refusalPrice' does not depend on any axioms
+Wish.notAllConsent :
+  Direct.Universal.Live (Wish.code Wish.apparent) ∧
+    Direct.Universal.Uniform (Wish.code Wish.apparent) ∧
+      Direct.Universal.Grounded (Wish.rank Wish.apparent) (Wish.code Wish.apparent) ∧
+        Wish.PPT (Wish.code Wish.apparent) ∧
+          Wish.code Wish.apparent Wish.uninformed true ∧ ¬Direct.Covers (Wish.code Wish.apparent)
+'Wish.notAllConsent' does not depend on any axioms
+Wish.intensity :
+  (∀ (n m : Nat), ∃ x, Wish.higher n m x) ∧
+    (∀ (n m : Nat) (x : Bool), Wish.higher n m x ↔ Wish.higher m n !x) ∧
+      (∀ (n m : Nat), Wish.Respects (Wish.higher n m) (Wish.tastes n m)) ∧ ¬Wish.higher 1 2 true ∧ Wish.higher 3 2 true
+'Wish.intensity' does not depend on any axioms
+
+## checks/DemandAudit.lean
+
+## checks/DemandChecks.lean
+Demand.extract {g : Direct.Universal.Arena} {B : Direct.Universal.Reason g} {s : g.Case} {a : g.Question}
+  (ban : Enforcement.Supported B s a false) : Demand.Reasons B s a
+'Demand.extract' does not depend on any axioms
+Demand.separate {g : Direct.Universal.Arena} {B : Direct.Universal.Reason g} {R : Direct.Universal.Rule g}
+  (u : Direct.Universal.UPB B R) {s : g.Case} {a : g.Question} (d : Demand.Reasons B s a) :
+  Direct.Universal.UPB B (Demand.onlyBan s a)
+'Demand.separate' does not depend on any axioms
+Demand.criterion {g : Direct.Universal.Arena} {B : Direct.Universal.Reason g} {R : Direct.Universal.Rule g}
+  (u : Direct.Universal.UPB B R) (s : g.Case) (a : g.Question) :
+  Enforcement.Supported B s a false ↔ Demand.Reasons B s a
+'Demand.criterion' does not depend on any axioms
+Demand.invariant {g : Direct.Universal.Arena} {B C : Direct.Universal.Reason g} {T : Direct.Universal.Rule g}
+  (v : Direct.Universal.UPB C T) {s : g.Case} {a : g.Question}
+  (same : ∀ (p q : g.Plan s), Direct.Universal.Step B s q p → Direct.Universal.Step C s q p)
+  (ban : Enforcement.Supported B s a false) : Direct.Universal.UPB C (Demand.onlyBan s a)
+'Demand.invariant' does not depend on any axioms
+Demand.duty {g : Direct.Universal.Arena} {E : Demand.Demands g} {J : Direct.Universal.Standard g}
+  (possible : Demand.Admissible J E) (fixed : Demand.NotOptional J E) {s : g.Case} {a : g.Question} (e : E s a) :
+  Demand.CanComply J s a ∧ ∀ (p : g.Plan s), J s p → ¬g.occurs s a p
+'Demand.duty' does not depend on any axioms
+Demand.independent {g : Direct.Universal.Arena} {B : Direct.Universal.Reason g} {E : Demand.Demands g}
+  {J : Direct.Universal.Standard g} (lv : Direct.Universal.Live J) (un : Direct.Universal.Uniform J)
+  (gr : Direct.Universal.Grounded B J) (possible : Demand.Admissible J E) (fixed : Demand.NotOptional J E) {s : g.Case}
+  {a : g.Question} (e : E s a) : Demand.Reasons B s a ∧ Direct.Universal.UPB B (Demand.onlyBan s a)
+'Demand.independent' does not depend on any axioms
+Demand.warrant {g : Direct.Universal.Arena} {B : Direct.Universal.Reason g} {R : Direct.Universal.Rule g}
+  {l : Enforcement.Link g} {E : Demand.Demands g} {J : Direct.Universal.Standard g} (lv : Direct.Universal.Live J)
+  (un : Direct.Universal.Uniform J) (gr : Direct.Universal.Grounded B J) (possible : Demand.Admissible J E)
+  (fixed : Demand.NotOptional J E) (scope : Demand.Scope R E l) : Enforcement.Warrant B R l
+'Demand.warrant' does not depend on any axioms
+Demand.price {g : Direct.Universal.Arena} {B : Direct.Universal.Reason g} {J : Direct.Universal.Standard g}
+  (lv : Direct.Universal.Live J) (un : Direct.Universal.Uniform J) (gr : Direct.Universal.Grounded B J)
+  (e : Demand.Demands g) :
+  Demand.Admissible J e ∧ Demand.NotOptional J e ↔
+    ∀ (s : g.Case) (a : g.Question), e s a → Enforcement.Supported B s a false
+'Demand.price' does not depend on any axioms
+Demand.scope_price {g : Direct.Universal.Arena} {B : Direct.Universal.Reason g} {J : Direct.Universal.Standard g}
+  (lv : Direct.Universal.Live J) (un : Direct.Universal.Uniform J) (gr : Direct.Universal.Grounded B J)
+  (r : Direct.Universal.Rule g) (links : Enforcement.Link g → Prop) :
+  (∃ e, Demand.Admissible J e ∧ Demand.NotOptional J e ∧ ∀ (k : Enforcement.Link g), links k → Demand.Scope r e k) ↔
+    ∀ (k : Enforcement.Link g), links k → Enforcement.Warrant B r k
+'Demand.scope_price' does not depend on any axioms
+Demand.Tests.bicycle {b : Direct.Universal.Reason Enforcement.Tests.dispute}
+  {r : Direct.Universal.Rule Enforcement.Tests.dispute} {j : Direct.Universal.Standard Enforcement.Tests.dispute}
+  {e : Demand.Demands Enforcement.Tests.dispute} (i : Bool) (lv : Direct.Universal.Live j)
+  (un : Direct.Universal.Uniform j) (gr : Direct.Universal.Grounded b j) (h : Direct.Universal.Honors j r)
+  (total : Direct.Universal.Complete r) (free : r (i, Enforcement.Tests.Act.keep) true true)
+  (possible : Demand.Admissible j e) (fixed : Demand.NotOptional j e)
+  (scope :
+    ∀ (a : Enforcement.Tests.Act),
+      a = Enforcement.Tests.Act.attempt ∨ a = Enforcement.Tests.Act.take →
+        Demand.Scope r e (Enforcement.Tests.link i a Enforcement.Tests.Act.keep)) :
+  Enforcement.Tests.duty r i Enforcement.Tests.Act.attempt ∧ Enforcement.Tests.duty r i Enforcement.Tests.Act.take
+'Demand.Tests.bicycle' does not depend on any axioms
+Demand.Tests.gap (i : Bool) :
+  Direct.Universal.UPB (Enforcement.Tests.rank Enforcement.Tests.Mode.reciprocal)
+      (Enforcement.Tests.code Enforcement.Tests.Mode.reciprocal) ∧
+    Direct.Universal.Complete (Enforcement.Tests.code Enforcement.Tests.Mode.reciprocal) ∧
+      Demand.Admissible (Enforcement.Tests.policy Enforcement.Tests.Mode.reciprocal) Demand.Tests.honest ∧
+        Demand.NotOptional (Enforcement.Tests.policy Enforcement.Tests.Mode.reciprocal) Demand.Tests.honest ∧
+          Demand.Tests.honest (i, Enforcement.Tests.Act.falseRecord) true ∧
+            Enforcement.Tests.optional Enforcement.Tests.Mode.reciprocal i Enforcement.Tests.Act.keep ∧
+              Enforcement.Tests.optional Enforcement.Tests.Mode.reciprocal i Enforcement.Tests.Act.take ∧
+                ¬Demand.Scope (Enforcement.Tests.code Enforcement.Tests.Mode.reciprocal) Demand.Tests.honest
+                      (Enforcement.Tests.link i Enforcement.Tests.Act.take Enforcement.Tests.Act.keep) ∧
+                  ¬Enforcement.Warrant (Enforcement.Tests.rank Enforcement.Tests.Mode.reciprocal)
+                      (Enforcement.Tests.code Enforcement.Tests.Mode.reciprocal)
+                      (Enforcement.Tests.link i Enforcement.Tests.Act.take Enforcement.Tests.Act.keep)
+'Demand.Tests.gap' does not depend on any axioms
+Demand.Tests.optional_gap (i : Bool) :
+  Demand.Scope (Enforcement.Tests.code Enforcement.Tests.Mode.reciprocal)
+      (Demand.Tests.stop Enforcement.Tests.Act.keep true)
+      (Enforcement.Tests.link i Enforcement.Tests.Act.take Enforcement.Tests.Act.keep) ∧
+    Demand.Admissible (Enforcement.Tests.policy Enforcement.Tests.Mode.reciprocal)
+        (Demand.Tests.stop Enforcement.Tests.Act.keep true) ∧
+      ¬Demand.NotOptional (Enforcement.Tests.policy Enforcement.Tests.Mode.reciprocal)
+            (Demand.Tests.stop Enforcement.Tests.Act.keep true) ∧
+        ¬Demand.Reasons (Enforcement.Tests.rank Enforcement.Tests.Mode.reciprocal) (i, Enforcement.Tests.Act.keep) true
+'Demand.Tests.optional_gap' does not depend on any axioms
+Demand.Tests.impossible_gap (i : Bool) :
+  Demand.NotOptional (Enforcement.Tests.policy Enforcement.Tests.Mode.reciprocal)
+      (Demand.Tests.stop Enforcement.Tests.Act.falseRecord false) ∧
+    ¬Demand.Admissible (Enforcement.Tests.policy Enforcement.Tests.Mode.reciprocal)
+          (Demand.Tests.stop Enforcement.Tests.Act.falseRecord false) ∧
+      ¬Enforcement.Supported (Enforcement.Tests.rank Enforcement.Tests.Mode.reciprocal)
+          (i, Enforcement.Tests.Act.falseRecord) false false
+'Demand.Tests.impossible_gap' does not depend on any axioms
+Demand.Tests.defense (i : Bool) :
+  Demand.Reasons (Enforcement.Tests.rank Enforcement.Tests.Mode.protectedUse) (i, Enforcement.Tests.Act.attempt) true ∧
+    Direct.Universal.UPB (Enforcement.Tests.rank Enforcement.Tests.Mode.protectedUse)
+        (Demand.onlyBan (i, Enforcement.Tests.Act.attempt) true) ∧
+      Enforcement.Tests.optional Enforcement.Tests.Mode.protectedUse i Enforcement.Tests.Act.guard ∧
+        Enforcement.Tests.optional Enforcement.Tests.Mode.protectedUse i Enforcement.Tests.Act.transfer ∧
+          Enforcement.Warrant (Enforcement.Tests.rank Enforcement.Tests.Mode.protectedUse)
+            (Enforcement.Tests.code Enforcement.Tests.Mode.protectedUse)
+            (Enforcement.Tests.link i Enforcement.Tests.Act.guard Enforcement.Tests.Act.attempt)
+'Demand.Tests.defense' does not depend on any axioms
+Demand.Tests.switch (i : Bool) :
+  Enforcement.Tests.code Enforcement.Tests.Mode.reciprocal (i, Enforcement.Tests.Act.guard) true true ∧
+    Enforcement.Tests.code Enforcement.Tests.Mode.noResistance (i, Enforcement.Tests.Act.guard) true false ∧
+      (∀ (p q : Enforcement.Tests.dispute.Plan (i, Enforcement.Tests.Act.keep)),
+          Direct.Universal.Step (Enforcement.Tests.rank Enforcement.Tests.Mode.reciprocal)
+              (i, Enforcement.Tests.Act.keep) q p ↔
+            Direct.Universal.Step (Enforcement.Tests.rank Enforcement.Tests.Mode.noResistance)
+              (i, Enforcement.Tests.Act.keep) q p) ∧
+        ¬Enforcement.Supported (Enforcement.Tests.rank Enforcement.Tests.Mode.reciprocal)
+              (i, Enforcement.Tests.Act.keep) true false ∧
+          ¬Enforcement.Supported (Enforcement.Tests.rank Enforcement.Tests.Mode.noResistance)
+              (i, Enforcement.Tests.Act.keep) true false
+'Demand.Tests.switch' does not depend on any axioms
+Demand.Tests.paired (i : Bool) :
+  (Demand.Tests.fits Enforcement.Tests.Mode.reciprocal Demand.Tests.honest ∧
+      Enforcement.Tests.optional Enforcement.Tests.Mode.reciprocal i Enforcement.Tests.Act.take ∧
+        ¬Enforcement.Warrant (Enforcement.Tests.rank Enforcement.Tests.Mode.reciprocal)
+            (Enforcement.Tests.code Enforcement.Tests.Mode.reciprocal)
+            (Enforcement.Tests.link i Enforcement.Tests.Act.take Enforcement.Tests.Act.keep)) ∧
+    Demand.Tests.fits Enforcement.Tests.Mode.protectedUse (Demand.Tests.stop Enforcement.Tests.Act.attempt true) ∧
+      Enforcement.Tests.optional Enforcement.Tests.Mode.protectedUse i Enforcement.Tests.Act.guard ∧
+        Demand.Scope (Enforcement.Tests.code Enforcement.Tests.Mode.protectedUse)
+            (Demand.Tests.stop Enforcement.Tests.Act.attempt true)
+            (Enforcement.Tests.link i Enforcement.Tests.Act.guard Enforcement.Tests.Act.attempt) ∧
+          ∀ (a : Enforcement.Tests.Act),
+            a = Enforcement.Tests.Act.attempt ∨ a = Enforcement.Tests.Act.take →
+              Demand.Scope (Enforcement.Tests.code Enforcement.Tests.Mode.protectedUse)
+                (Demand.Tests.stop Enforcement.Tests.Act.attempt true)
+                (Enforcement.Tests.link i a Enforcement.Tests.Act.keep)
+'Demand.Tests.paired' does not depend on any axioms
+
+## checks/PublicationChecks.lean
+Slim.invalid {k : Slim.Kind} {d : Slim.Decision} (e : Slim.Evidence k d) : ¬Slim.Valid d
+'Slim.invalid' does not depend on any axioms
+Slim.exclude {X : Type} {J : X → Bool → Prop} {facts : X → Slim.Facts} (cover : Slim.Covers facts J) (x : X)
+  (init : (facts x).initiated = true) (e : Slim.Evidence (facts x).kind (facts x).recipient) : ¬J x true
+'Slim.exclude' does not depend on any axioms
+Slim.prohibitions {X : Type} {J : X → Bool → Prop} {facts : X → Slim.Facts} (live : Slim.Live J)
+  (cover : Slim.Covers facts J) (x : X) (init : (facts x).initiated = true)
+  (e : Slim.Evidence (facts x).kind (facts x).recipient) : Slim.Duty J x
+'Slim.prohibitions' does not depend on any axioms
+Slim.Checks.validYes : Slim.Valid Slim.Checks.yes
+'Slim.Checks.validYes' does not depend on any axioms
+Slim.Checks.cost {X : Type} (F : X → Slim.Facts) (P : X → Bool → Prop) :
+  Slim.Covers F P ↔ ∀ (x : X), (F x).initiated = true → P x true → Slim.Valid (F x).recipient
+'Slim.Checks.cost' does not depend on any axioms
+Slim.Checks.realized (k : Slim.Kind) : Slim.Evidence k (Slim.Checks.failed k)
+'Slim.Checks.realized' does not depend on any axioms
+Slim.Checks.live : Slim.Live Slim.Checks.test
+'Slim.Checks.live' does not depend on any axioms
+Slim.Checks.covers : Slim.Covers id Slim.Checks.test
+'Slim.Checks.covers' does not depend on any axioms
+Slim.Checks.everyKind (k : Slim.Kind) : Slim.Duty Slim.Checks.test (Slim.Checks.sample k)
+'Slim.Checks.everyKind' does not depend on any axioms
+Slim.Checks.controls (k : Slim.Kind) :
+  (∀ (b : Bool), Slim.Checks.test { kind := k, initiated := true, recipient := Slim.Checks.yes } b) ∧
+    ∀ (b : Bool), Slim.Checks.test { kind := k, initiated := false, recipient := Slim.Checks.failed k } b
+'Slim.Checks.controls' does not depend on any axioms
+Slim.Checks.strict :
+  (Slim.Live fun x b => b = false) ∧
+    (Slim.Covers id fun x b => b = false) ∧
+      ¬(fun x b => b = false)
+          { kind := Slim.Kind.intrusion Slim.Intrusion.take, initiated := true, recipient := Slim.Checks.yes } true
+'Slim.Checks.strict' does not depend on any axioms
+Slim.Checks.dropLive :
+  (Slim.Covers id fun x x => False) ∧
+    ¬Slim.Duty (fun x x => False) (Slim.Checks.sample (Slim.Kind.intrusion Slim.Intrusion.attack))
+'Slim.Checks.dropLive' does not depend on any axioms
+Slim.Checks.dropCover :
+  (Slim.Live fun x x => True) ∧
+    ¬Slim.Duty (fun x x => True) (Slim.Checks.sample (Slim.Kind.intrusion Slim.Intrusion.take))
+'Slim.Checks.dropCover' does not depend on any axioms
+Slim.Replay.sameCover (J : Direct.Universal.Standard Direct.arena) : Direct.Covers J ↔ Slim.Covers Slim.Replay.project J
+'Slim.Replay.sameCover' does not depend on any axioms
+Slim.Replay.translate (s : Direct.Scene) (h : Direct.targeted s.f.act) :
+  (Slim.Replay.project s).initiated = true ∧
+    Slim.Evidence (Slim.Replay.project s).kind (Slim.Replay.project s).recipient
+'Slim.Replay.translate' does not depend on any axioms
+Slim.Replay.original {J : Direct.Universal.Standard Direct.arena} (l : Direct.Universal.Live J) (c : Direct.Covers J) :
+  Direct.AllFive fun a => ∀ (s : Direct.Scene), s.f.act = a → Direct.Duty J s
+'Slim.Replay.original' does not depend on any axioms
+Slim.Replay.Old.expanded {X : Type} {F : X → Slim.Facts} {J : X → Bool → Prop} (l : Slim.Live J) (c : Slim.Covers F J) :
+  (∀ (i : Slim.Replay.Old.I), Slim.Replay.Old.Applies F J (Slim.Kind.intrusion (Slim.Replay.Old.intrusion i))) ∧
+    (∀ (a : Slim.Replay.Old.C), Slim.Replay.Old.Applies F J (Slim.Kind.blockChoice (Slim.Replay.Old.choice a))) ∧
+      ∀ (i : Slim.Replay.Old.I), Slim.Replay.Old.Applies F J (Slim.Kind.blockDefense (Slim.Replay.Old.intrusion i))
+'Slim.Replay.Old.expanded' does not depend on any axioms
+
+## experiments/Correction.lean
+
+## experiments/Liberty.lean
+
+## experiments/Means.lean
+
+## experiments/Selection.lean
+
+## experiments/Burden.lean
+
+## experiments/Compare.lean
+
+## experiments/Duties.lean
+
+## experiments/Switch.lean
+
+## experiments/Workshop.lean
+
+## experiments/BCheck.lean
+Burden.backed {Q : Type} (v : Burden.Votes Q) (u : Bool) (q : Q) (x : Bool) :
+  Challenge.Backed (Burden.common v) u q x ↔ Burden.settled v q x
+'Burden.backed' does not depend on any axioms
+Burden.protocol {Q : Type} (v : Burden.Votes Q) :
+  Challenge.Recheck (Burden.common v) ∧ Challenge.Coherent (Burden.common v) ∧ Challenge.Weight (Burden.common v)
+'Burden.protocol' does not depend on any axioms
+Burden.silent {Q : Type} (v : Burden.Votes Q) (q : Q) : Burden.responsible v q fun x => none
+'Burden.silent' does not depend on any axioms
+Burden.claimant {Q : Type} (v : Burden.Votes Q) (q : Q) (talk : Bool → Option Bool) (ok : Burden.responsible v q talk)
+  (u x : Bool) (said : talk u = some x) (r : Bool) :
+  Challenge.Backed (Burden.common v) r q x ∧ ¬Challenge.Backed (Burden.common v) r q !x
+'Burden.claimant' does not depend on any axioms
+Burden.disputed {Q : Type} (v : Burden.Votes Q) (q : Q) (opp : v false q ≠ v true q) :
+  (∀ (u x : Bool), ¬Challenge.Backed (Burden.common v) u q x) ∧
+    ∀ (talk : Bool → Option Bool), Burden.responsible v q talk → ∀ (u : Bool), talk u = none
+'Burden.disputed' does not depend on any axioms
+Burden.honors {Q : Type} (v : Burden.Votes Q) (i : Bool) : Burden.extendsEvidence v (v i)
+'Burden.honors' does not depend on any axioms
+Burden.via_expression {Q : Type} (v : Burden.Votes Q) (I P : Q → Prop)
+  (expression : ∀ (q : Q), I q → P q → ∃ talk, Burden.responsible v q talk ∧ ∃ u, talk u = some true) :
+  Burden.requiresCase I P fun q => Burden.settled v q true
+'Burden.via_expression' does not depend on any axioms
+Burden.expression_cost {Q : Type} (v : Burden.Votes Q) (I P : Q → Prop) :
+  (∀ (q : Q), I q → P q → ∃ talk, Burden.responsible v q talk ∧ ∃ u, talk u = some true) ↔
+    Burden.requiresCase I P fun q => Burden.settled v q true
+'Burden.expression_cost' does not depend on any axioms
+Burden.optional {A : Type} (perm : A → Prop) (better : A → A → Prop)
+  (stable : ∀ (a : A), perm a → ∀ (b : A), ¬better b a) (act stop : A) (canStop : perm stop)
+  (priority : perm act → better act stop) : ¬perm act
+'Burden.optional' does not depend on any axioms
+Burden.Switch.policies (i : Bool) :
+  Liberty.Full (Burden.Switch.filter i) ∧
+    Burden.extendsEvidence Burden.Switch.v (Burden.Switch.v i) ∧
+      Burden.Switch.may i Liberty.rest ∧
+        Burden.Switch.may i Liberty.resist ∧
+          ¬Burden.Switch.may i Burden.Switch.fake ∧
+            ∀ (p : Liberty.Play), Burden.Switch.v i (Liberty.mirror p) = Burden.Switch.v i p
+'Burden.Switch.policies' does not depend on any axioms
+Burden.Switch.open_rule (p : Liberty.Play) : Burden.Switch.may false p ↔ Liberty.allowed false p
+'Burden.Switch.open_rule' does not depend on any axioms
+Burden.Switch.shared :
+  Challenge.Recheck (Burden.common Burden.Switch.v) ∧
+    Challenge.Coherent (Burden.common Burden.Switch.v) ∧
+      Challenge.Weight (Burden.common Burden.Switch.v) ∧
+        Challenge.Shared (Burden.common Burden.Switch.v) ∧
+          Burden.settled Burden.Switch.v Liberty.rest true ∧ Burden.settled Burden.Switch.v Burden.Switch.fake false
+'Burden.Switch.shared' does not depend on any axioms
+Burden.Switch.intervention (r : Bool) :
+  Burden.Switch.change r true = Liberty.solo r ∧
+    Benefit.Imposes (Burden.Switch.effect r) ∧
+      Liberty.conflict (Liberty.solo r) ∧ ¬Necessity.Joint Liberty.scene (Liberty.solo r)
+'Burden.Switch.intervention' does not depend on any axioms
+Burden.Switch.contest (r : Bool) :
+  Burden.Switch.may false (Liberty.solo r) ∧
+    ¬Burden.Switch.may true (Liberty.solo r) ∧
+      (∀ (u x : Bool), ¬Challenge.Backed (Burden.common Burden.Switch.v) u (Liberty.solo r) x) ∧
+        ∀ (talk : Bool → Option Bool),
+          Burden.responsible Burden.Switch.v (Liberty.solo r) talk → ∀ (u : Bool), talk u = none
+'Burden.Switch.contest' does not depend on any axioms
+Burden.Switch.joint_countermodel :
+  (Challenge.Recheck (Burden.common Burden.Switch.v) ∧
+      Challenge.Coherent (Burden.common Burden.Switch.v) ∧
+        Challenge.Weight (Burden.common Burden.Switch.v) ∧ Challenge.Shared (Burden.common Burden.Switch.v)) ∧
+    (∀ (i : Bool), Liberty.Full (Burden.Switch.filter i) ∧ Burden.extendsEvidence Burden.Switch.v (Burden.Switch.v i)) ∧
+      (∀ (r : Bool),
+          Benefit.Imposes (Burden.Switch.effect r) ∧
+            (Burden.responsible Burden.Switch.v (Liberty.solo r) fun x => none) ∧
+              Burden.Switch.may false (Liberty.solo r) ∧
+                ¬Burden.Switch.may true (Liberty.solo r) ∧ ¬Burden.settled Burden.Switch.v (Liberty.solo r) true) ∧
+        ¬Burden.requiresCase Liberty.conflict (Burden.Switch.may false) fun p => Burden.settled Burden.Switch.v p true
+'Burden.Switch.joint_countermodel' does not depend on any axioms
+Burden.Switch.full_answers :
+  let c := Challenge.panel (Burden.Switch.v false) true;
+  Challenge.Recheck c ∧
+    Challenge.Coherent c ∧
+      Challenge.Weight c ∧
+        Challenge.Shared c ∧
+          (∀ (u : Bool) (p : Liberty.Play), Challenge.Backed c u p true ↔ Burden.Switch.may false p) ∧
+            ∀ (r : Bool), Burden.Switch.may false (Liberty.solo r) ∧ Benefit.Imposes (Burden.Switch.effect r)
+'Burden.Switch.full_answers' does not depend on any axioms
+Burden.Switch.conduct_price (P : Liberty.Play → Prop) :
+  (Burden.requiresCase Liberty.conflict P fun q => Burden.settled Burden.Switch.v q true) ↔
+    ∀ (q : Liberty.Play), Liberty.conflict q → ¬P q
+'Burden.Switch.conduct_price' does not depend on any axioms
+Burden.Switch.fee_control (r : Bool) :
+  Liberty.Full (Liberty.check true) ∧
+    Liberty.allowed true (Liberty.solo r) ∧
+      ¬Liberty.allowed true (Liberty.solo r false) ∧ Liberty.conflict (Liberty.solo r)
+'Burden.Switch.fee_control' does not depend on any axioms
+Burden.Compare.exact_price (I G : Burden.Compare.Test) (J : Direct.Universal.Standard Direct.arena)
+  (sound : ∀ (s : Direct.Scene), Burden.Compare.initiated s → I s → Burden.Compare.missing s)
+  (scope : ∀ (s : Direct.Scene), Burden.Compare.initiated s → Burden.Compare.missing s → I s)
+  (absent : ∀ (s : Direct.Scene), Burden.Compare.initiated s → Burden.Compare.missing s → ¬G s) :
+  Burden.Compare.burden I G J ↔ Direct.Covers J
+'Burden.Compare.exact_price' does not depend on any axioms
+Burden.Compare.sufficient {I G : Burden.Compare.Test} {J : Direct.Universal.Standard Direct.arena}
+  (liveJ : Direct.Universal.Live J) (rule : Burden.Compare.burden I G J)
+  (casesIn : ∀ (s : Direct.Scene), Direct.targeted s.f.act → I s ∧ ¬G s) :
+  Direct.AllFive fun a => ∀ (s : Direct.Scene), s.f.act = a → Direct.Duty J s
+'Burden.Compare.sufficient' does not depend on any axioms
+Burden.Compare.manufactured (I : Burden.Compare.Test) (J : Direct.Universal.Standard Direct.arena) :
+  ∃ G, Burden.Compare.burden I G J
+'Burden.Compare.manufactured' does not depend on any axioms
+Burden.Compare.narrower :
+  Direct.Universal.Live Burden.Compare.assentOnly ∧
+    Burden.Compare.burden Burden.Compare.noYes (fun x => False) Burden.Compare.assentOnly ∧
+      ¬Burden.Compare.assentOnly (Burden.Compare.item false) true ∧
+        Burden.Compare.assentOnly (Burden.Compare.item true) true ∧
+          (Burden.Compare.item true).f.act = Direct.theft ∧ ¬Direct.Covers Burden.Compare.assentOnly
+'Burden.Compare.narrower' does not depend on any axioms
+Burden.less_risk {Q K : Type} (C : K → Q → Prop) (x y : Q) (all : Burden.safe C x) (one : ∃ k, ¬C k y) :
+  Burden.dominates C x y
+'Burden.less_risk' does not depend on any axioms
+Burden.risk_price {Q K : Type} (C : K → Q → Prop) (P : Q → Prop) (live : ∃ x, Burden.safe C x)
+  (dec : ∀ (k : K) (y : Q), C k y ∨ ¬C k y) :
+  (∀ (y : Q), P y → ∀ (x : Q), ¬Burden.dominates C x y) ↔ ∀ (y : Q), P y → Burden.safe C y
+'Burden.risk_price' does not depend on any axioms
+Burden.Switch.safer (r : Bool) :
+  Burden.safe Burden.Switch.may Liberty.rest ∧
+    Burden.dominates Burden.Switch.may Liberty.rest (Liberty.solo r) ∧
+      Burden.Switch.may false (Liberty.solo r) ∧ ¬Burden.Switch.may true (Liberty.solo r)
+'Burden.Switch.safer' does not depend on any axioms
+
+## experiments/Pursuit.lean
+
+## experiments/Refusal.lean
+
+## experiments/Reply.lean
+
+## experiments/SharedTests.lean
+
+## experiments/TAudit.lean
+Challenge.others {Person Q E : Type} {c : Challenge.Procedure Person Q E} {r : Person} {q : Q} {x : Bool}
+  (check : Challenge.Recheck c) (h : Challenge.Backed c r q x) (s : Person) : Challenge.Backed c s q x
+'Challenge.others' does not depend on any axioms
+Challenge.same_question {Person Q E : Type} {c : Challenge.Procedure Person Q E} {r : Person} {q : Q} {x : Bool}
+  (check : Challenge.Recheck c) (consistent : Challenge.Coherent c) (h : Challenge.Backed c r q x) (s : Person) :
+  Challenge.Backed c s q x ∧ ¬Challenge.Backed c s q !x
+'Challenge.same_question' does not depend on any axioms
+Challenge.correction {Person Q E : Type} {c : Challenge.Procedure Person Q E} {r : Person} {q : Q} {x : Bool}
+  (check : Challenge.Recheck c) (consistent : Challenge.Coherent c) (weight : Challenge.Weight c)
+  (h : Challenge.Backed c r q x) : Challenge.Shared c
+'Challenge.correction' does not depend on any axioms
+Challenge.performative {Person Q E : Type} {c : Challenge.Procedure Person Q E} {r : Person} {q : Q} {x : Bool}
+  (check : Challenge.Recheck c) (consistent : Challenge.Coherent c) (weight : Challenge.Weight c)
+  (h : Challenge.Backed c r q x) (deny : ¬Challenge.Shared c) : False
+'Challenge.performative' does not depend on any axioms
+Challenge.self_application {Person Q E : Type} {c : Challenge.Procedure Person Q E} {r : Person} {q : Q} {x : Bool}
+  {like : Q → Q → Prop} (transfer : Challenge.Transport c like) (check : Challenge.Recheck c)
+  (consistent : Challenge.Coherent c) (h : Challenge.Backed c r q x) {selfCase : Q} (same : like q selfCase)
+  (speaker : Person) : Challenge.Backed c speaker selfCase x ∧ ¬Challenge.Backed c speaker selfCase !x
+'Challenge.self_application' does not depend on any axioms
+Challenge.panels {Q : Type} (k : Q → Bool) (z : Bool) :
+  Challenge.Recheck (Challenge.panel k z) ∧
+    Challenge.Coherent (Challenge.panel k z) ∧ ∀ (u : Bool) (t : Q), Challenge.Backed (Challenge.panel k z) u t (k t)
+'Challenge.panels' does not depend on any axioms
+Challenge.weighted {Q : Type} (k : Q → Bool) : Challenge.Weight (Challenge.panel k true)
+'Challenge.weighted' does not depend on any axioms
+Challenge.unranked :
+  ∃ p,
+    Challenge.Recheck p ∧
+      Challenge.Coherent p ∧ Challenge.Backed p true () true ∧ ¬Challenge.Shared p ∧ ¬Challenge.Weight p
+'Challenge.unranked' does not depend on any axioms
+Challenge.favoritism :
+  ∃ p,
+    Challenge.Recheck p ∧
+      Challenge.Coherent p ∧
+        Challenge.Weight p ∧
+          (∀ (r : Bool), Challenge.Backed p r true true ∧ Challenge.Backed p r false false) ∧
+            ¬Challenge.Transport p fun x x => True
+'Challenge.favoritism' does not depend on any axioms
+Challenge.fallible :
+  ∃ p truth,
+    Challenge.Recheck p ∧ Challenge.Coherent p ∧ Challenge.Weight p ∧ Challenge.Backed p true () true ∧ truth () ≠ true
+'Challenge.fallible' does not depend on any axioms
+Challenge.open_permits :
+  let p := Challenge.panel (Trial.answer false) true;
+  Challenge.Recheck p ∧
+    Challenge.Coherent p ∧
+      Challenge.Weight p ∧
+        Challenge.Shared p ∧
+          Trial.Passes false ∧
+            (∀ (u : Bool) (a : Trial.Act), Challenge.Backed p u a true ↔ Trial.valid false a) ∧
+              ¬Necessity.Covers Trial.frame (Trial.valid false)
+'Challenge.open_permits' does not depend on any axioms
+Liberty.no_two_powers {X Y : Type} {legal a b : X → Y → Prop} (apart : ∀ (x : X) (y : Y), a x y → b x y → False)
+  (left : ∃ x, ∀ (y : Y), legal x y → a x y) (right : ∃ y, ∀ (x : X), legal x y → b x y)
+  (combine : ∀ (x : X) (y : Y), legal x y) : False
+'Liberty.no_two_powers' does not depend on any axioms
+Liberty.no_preference_title {A D : Type} {binding : D → Prop} {met : D → A → Prop} (wish : D → Bool)
+  (soleBasis : ∀ (d e : D), wish d = wish e → (binding d ↔ binding e)) (joint : ∃ a, ∀ (d : D), binding d → met d a)
+  {d e : D} (u : wish d = true) (v : wish e = true) (conflict : ∀ (a : A), met d a → met e a → False) :
+  ¬binding d ∧ ¬binding e
+'Liberty.no_preference_title' does not depend on any axioms
+Liberty.both {A : Type} (f : A → Bool → Bool) (a : A) : Liberty.admissible f a ↔ ∀ (i : Bool), f a i = true
+'Liberty.both' does not depend on any axioms
+Liberty.all_four {A : Type} (f : A → Bool → Bool) (a : A) (yes : Liberty.admissible f a) : Liberty.Full f
+'Liberty.all_four' does not depend on any axioms
+Liberty.exchange_people (fee : Bool) (p : Liberty.Play) :
+  Liberty.key (Liberty.check fee) (Liberty.mirror p) = Liberty.key (Liberty.check fee) p ∧
+    ∀ (r : Bool), Liberty.wins (Liberty.mirror p) r = Liberty.wins p !r
+'Liberty.exchange_people' does not depend on any axioms
+Liberty.incomparable (p : Liberty.Play) : Liberty.wins p false = true → Liberty.wins p true = true → False
+'Liberty.incomparable' does not depend on any axioms
+Liberty.both_can_act (fee : Bool) :
+  (∀ (x y : Bool), Liberty.allowed fee { left := x, right := y, honest := true, paid := true }) ∧
+    (∀ (r : Bool), ∃ p, Liberty.allowed fee p ∧ Liberty.wins p r = true) ∧
+      Liberty.allowed fee Liberty.resist ∧
+        ¬Liberty.conflict Liberty.resist ∧
+          (∀ (r : Bool), ¬∀ (p : Liberty.Play), Liberty.allowed fee p → Liberty.wins p r = true) ∧
+            ¬∃ p, Liberty.wins p false = true ∧ Liberty.wins p true = true
+'Liberty.both_can_act' does not depend on any axioms
+Liberty.different (r : Bool) : Liberty.rest ≠ Liberty.solo r
+'Liberty.different' does not depend on any axioms
+Liberty.realized (r : Bool) :
+  (∃ w, Liberty.scene.realizes (Liberty.solo r) w) ∧ ¬Necessity.Joint Liberty.scene (Liberty.solo r)
+'Liberty.realized' does not depend on any axioms
+Liberty.rival (fee : Bool) :
+  Liberty.Full (Liberty.check fee) ∧
+    (∀ (x y : Bool), Liberty.allowed fee { left := x, right := y, honest := true, paid := true }) ∧
+      (∀ (r : Bool), Criteria.Optional (Liberty.allowed fee) (Liberty.solo r)) ∧
+        Liberty.allowed fee Liberty.resist ∧
+          ¬Liberty.allowed fee { left := false, right := false, honest := false, paid := true } ∧
+            Necessity.Fits Liberty.scene (Liberty.allowed fee) ∧ ¬Necessity.Covers Liberty.scene (Liberty.allowed fee)
+'Liberty.rival' does not depend on any axioms
+Liberty.payment (r : Bool) :
+  Liberty.allowed false (Liberty.solo r false) ∧
+    ¬Liberty.allowed true (Liberty.solo r false) ∧
+      Liberty.allowed true (Liberty.solo r) ∧ Liberty.wins (Liberty.solo r false) r = Liberty.wins (Liberty.solo r) r
+'Liberty.payment' does not depend on any axioms
+Means.still_due {A K : Type} {P : A → Prop} {loss : A → K → Prop} {Response : Type} {owed : A → Prop}
+  {works : A → Response → Prop} (persists : ∀ (p : A), P p → owed p) (can : ∀ (p : A), owed p → ∃ r, works p r)
+  (needs : ∀ (p : A) (r : Response), works p r → ∃ k, ¬loss p k) : Means.Floor P loss
+'Means.still_due' does not depend on any axioms
+Means.last_means {A K : Type} {P : A → Prop} {loss : A → K → Prop} (floor : Means.Floor P loss) {p : A}
+  (all : ∀ (k : K), loss p k) : ¬P p
+'Means.last_means' does not depend on any axioms
+Means.gather {A K : Type} {P : A → Prop} {loss : A → K → Prop} (merge : Means.Merge P loss) (seed : ∃ a, P a)
+  (each : ∀ (k : K), ∃ p, P p ∧ loss p k) (ks : List K) : ∃ q, P q ∧ ∀ (k : K), k ∈ ks → loss q k
+'Means.gather' does not depend on any axioms
+Means.protect {A K : Type} {P : A → Prop} {loss : A → K → Prop} (finite : Means.FiniteMenu K)
+  (floor : Means.Floor P loss) (peer : Means.Peer P loss) (merge : Means.Merge P loss) : Means.Safe P loss
+'Means.protect' does not depend on any axioms
+Means.price {A K : Type} {P : A → Prop} {loss : A → K → Prop} (k : K) (finite : Means.FiniteMenu K) :
+  Means.Floor P loss ∧ Means.Peer P loss ∧ Means.Merge P loss ↔ Means.Safe P loss
+'Means.price' does not depend on any axioms
+Means.two : Means.FiniteMenu Bool
+'Means.two' does not depend on any axioms
+Means.quota_test :
+  Means.Floor Means.quota Means.lost ∧
+    Means.Peer Means.quota Means.lost ∧
+      (∀ (i : Bool), ∃ a, Means.quota a ∧ Means.lost a i) ∧ ¬Means.Merge Means.quota Means.lost
+'Means.quota_test' does not depend on any axioms
+Means.reserve_test :
+  Means.Floor Means.reserve Means.lost ∧
+    Means.Merge Means.reserve Means.lost ∧
+      ¬Means.Peer Means.reserve Means.lost ∧ Means.reserve (Means.single false) ∧ Means.lost (Means.single false) false
+'Means.reserve_test' does not depend on any axioms
+Means.blanket_test :
+  Means.Peer Means.openUse Means.lost ∧ Means.Merge Means.openUse Means.lost ∧ ¬Means.Floor Means.openUse Means.lost
+'Means.blanket_test' does not depend on any axioms
+Means.endless :
+  let ok := fun x => True;
+  Means.Floor ok Means.prefixLoss ∧
+    Means.Peer ok Means.prefixLoss ∧ Means.Merge ok Means.prefixLoss ∧ ¬Means.Safe ok Means.prefixLoss
+'Means.endless' does not depend on any axioms
+Means.lapse :
+  (∀ (p : Bool), Means.due p → ∃ r, Means.delivers p r) ∧
+    (∀ (p r : Bool), Means.delivers p r → ∃ k, ¬Means.cut p k) ∧
+      Means.due false ∧ ¬Means.due true ∧ (∃ r, Means.delivers false r) ∧ ¬Means.Floor (fun x => True) Means.cut
+'Means.lapse' does not depend on any axioms
+Selection.exact_cost {A W R : Type} {f : Necessity.Frame A W R} {P : A → Prop} :
+  Selection.Robust f P ↔ Necessity.Covers f P
+'Selection.exact_cost' does not depend on any axioms
+Selection.selectable {A W R : Type} {f : Necessity.Frame A W R} {P : A → Prop} (admitted : (A → Prop) → Prop)
+  (someJoint : ∀ (S : A → Prop), admitted S → Necessity.Fits f S)
+  (single : ∀ (a : A), P a → ∃ S, admitted S ∧ Necessity.Required S a) : Necessity.Covers f P
+'Selection.selectable' does not depend on any axioms
+Selection.blocks {g : Universal.Arena} {B : Universal.Reason g} {C : Universal.Rule g} {s : g.Case} {a b : g.Question}
+  (ok : Universal.UPB B C) (yes : C s b true) (diff : b ≠ a) : ¬Selection.Select B s a
+'Selection.blocks' does not depend on any axioms
+Selection.preserves_choice :
+  Trial.Passes true ∧
+    Necessity.Covers Trial.frame (Trial.valid true) ∧
+      ∀ (s : Trial.world.Case),
+        Trial.rule true s Trial.Act.gift true ∧
+          Trial.rule true s Trial.Act.refrain true ∧
+            ¬Selection.Select (Practical.Better (Trial.checks true)) s Trial.Act.gift
+'Selection.preserves_choice' does not depend on any axioms
+Selection.no_middle {A : Type} {P : A → Prop} {a : A} (forbid : ¬P a) : ¬Necessity.Required P a ∧ ¬Criteria.Optional P a
+'Selection.no_middle' does not depend on any axioms
+Selection.in_scope {A W R : Type} {f : Necessity.Frame A W R} {P : A → Prop} {K : Type} {loss : A → K → Prop}
+  {scope : A → Prop} (finite : Means.FiniteMenu K) (floor : Means.Floor P loss) (peer : Means.Peer P loss)
+  (merge : Means.Merge P loss) (casesInScope : ∀ (p : A), scope p → Necessity.Joint f p ∨ ∃ k, loss p k) :
+  Necessity.Covers f fun p => P p ∧ scope p
+'Selection.in_scope' does not depend on any axioms
+Duties.killing {g : Universal.Arena} {K : Type} {J : Universal.Standard g} {s : g.Case} {m : g.Question}
+  {loss : g.Plan s → K → Prop} (floor : Means.Floor (J s) loss)
+  (erases : ∀ (p : g.Plan s), g.occurs s m p → ∀ (k : K), loss p k) : ¬Universal.May J s m
+'Duties.killing' does not depend on any axioms
+Duties.taking {g : Universal.Arena} {K : Type} {J : Universal.Standard g} {s : g.Case} {t : g.Question}
+  {loss : g.Plan s → K → Prop} (finite : Means.FiniteMenu K) (floor : Means.Floor (J s) loss)
+  (peer : Means.Peer (J s) loss) (merge : Means.Merge (J s) loss)
+  (removes : ∀ (p : g.Plan s), g.occurs s t p → ∃ k, loss p k) : ¬Universal.May J s t
+'Duties.taking' does not depend on any axioms
+Duties.duty {g : Universal.Arena} {J : Universal.Standard g} {s : g.Case} {m : g.Question} (live : Universal.Live J)
+  (ban : ¬Universal.May J s m) : Criteria.Duty (J s) fun p => ¬g.occurs s m p
+'Duties.duty' does not depend on any axioms
+Duties.preference {g : Universal.Arena} {I : Type} {F : Practical.Tests g I} {m t : g.Question}
+  (live : Universal.Live (Practical.Joint F)) (noM : ∀ (s : g.Case), ¬Universal.May (Practical.Joint F) s m)
+  (noT : ∀ (s : g.Case), ¬Universal.May (Practical.Joint F) s t) : Preference.PreferAbstaining (Practical.Better F) m t
+'Duties.preference' does not depend on any axioms
+Duties.cost {g : Universal.Arena} {I : Type} {F : Practical.Tests g I} {m t : g.Question}
+  (live : Universal.Live (Practical.Joint F)) :
+  Preference.PreferAbstaining (Practical.Better F) m t ↔
+    (∀ (s : g.Case), ¬Universal.May (Practical.Joint F) s m) ∧ ∀ (s : g.Case), ¬Universal.May (Practical.Joint F) s t
+'Duties.cost' does not depend on any axioms
+Duties.compact {g : Universal.Arena} {I : Type} {F : Practical.Tests g I} {m t : g.Question}
+  (live : Universal.Live (Practical.Joint F)) (uniform : Universal.Uniform (Practical.Joint F))
+  (noM : ∀ (s : g.Case), ¬Universal.May (Practical.Joint F) s m)
+  (noT : ∀ (s : g.Case), ¬Universal.May (Practical.Joint F) s t) :
+  Universal.UPB (Practical.Better F) (RuleTest.abstain g m t)
+'Duties.compact' does not depend on any axioms
+Duties.from_means {g : Universal.Arena} {I K : Type} {F : Practical.Tests g I} {m t : g.Question}
+  {loss : (s : g.Case) → g.Plan s → K → Prop} (live : Universal.Live (Practical.Joint F))
+  (uniform : Universal.Uniform (Practical.Joint F)) (finite : Means.FiniteMenu K)
+  (floor : ∀ (s : g.Case), Means.Floor (Practical.Joint F s) (loss s))
+  (peer : ∀ (s : g.Case), Means.Peer (Practical.Joint F s) (loss s))
+  (merge : ∀ (s : g.Case), Means.Merge (Practical.Joint F s) (loss s))
+  (endAll : ∀ (s : g.Case) (p : g.Plan s), g.occurs s m p → ∀ (k : K), loss s p k)
+  (endOne : ∀ (s : g.Case) (p : g.Plan s), g.occurs s t p → ∃ k, loss s p k) :
+  (∀ (s : g.Case), Criteria.Duty (Practical.Joint F s) fun p => ¬g.occurs s m p) ∧
+    (∀ (s : g.Case), Criteria.Duty (Practical.Joint F s) fun p => ¬g.occurs s t p) ∧
+      Preference.PreferAbstaining (Practical.Better F) m t ∧ Universal.UPB (Practical.Better F) (RuleTest.abstain g m t)
+'Duties.from_means' does not depend on any axioms
+Duties.reduced_price {g : Universal.Arena} {I : Type} {F : Practical.Tests g I} {m t : g.Question}
+  (live : Universal.Live (Practical.Joint F)) (uniform : Universal.Uniform (Practical.Joint F)) :
+  Universal.UPB (Practical.Better F) (RuleTest.abstain g m t) ↔ Preference.PreferAbstaining (Practical.Better F) m t
+'Duties.reduced_price' does not depend on any axioms
+Duties.strict_reduction :
+  Universal.Live (Practical.Joint Claims.unequal) ∧
+    Universal.Uniform (Practical.Joint Claims.unequal) ∧
+      ¬Practical.Exchange Claims.unequal ∧
+        Universal.UPB (Practical.Better Claims.unequal)
+            (RuleTest.abstain Claims.room Claims.Task.flawed Claims.Task.fake) ∧
+          Preference.PreferAbstaining (Practical.Better Claims.unequal) Claims.Task.flawed Claims.Task.fake
+'Duties.strict_reduction' does not depend on any axioms
+Workshop.actual (p : Workshop.Move) : ∃ w, Workshop.frame.realizes p w
+'Workshop.actual' does not depend on any axioms
+Workshop.willing (p : Workshop.Move) : Necessity.Joint Workshop.frame p ↔ ¬Workshop.opposed p
+'Workshop.willing' does not depend on any axioms
+Workshop.two_policies (d : Bool) :
+  Liberty.Full (Workshop.check d) ∧
+    (∀ (s : (Liberty.arena Workshop.Move).Case) (p : (Liberty.arena Workshop.Move).Plan s),
+        Practical.Joint (Workshop.F d) s p ↔ Workshop.P d p) ∧
+      Means.Floor (Workshop.P d) Workshop.loss ∧ Means.Peer (Workshop.P d) Workshop.loss
+'Workshop.two_policies' does not depend on any axioms
+Workshop.retains (s : Workshop.world.Case) : Means.Safe (Practical.Joint (Workshop.F true) s) Workshop.loss
+'Workshop.retains' does not depend on any axioms
+Workshop.application :
+  (∀ (s : (Liberty.arena Workshop.Move).Case),
+      Criteria.Duty (Practical.Joint (Workshop.F true) s) fun p => ¬Workshop.world.occurs s Workshop.Move.kill p) ∧
+    (∀ (s : (Liberty.arena Workshop.Move).Case),
+        Criteria.Duty (Practical.Joint (Workshop.F true) s) fun p => ¬Workshop.world.occurs s Workshop.Move.takeA p) ∧
+      Preference.PreferAbstaining (Practical.Better (Workshop.F true)) Workshop.Move.kill Workshop.Move.takeA ∧
+        Universal.UPB (Practical.Better (Workshop.F true))
+          (RuleTest.abstain Workshop.world Workshop.Move.kill Workshop.Move.takeA)
+'Workshop.application' does not depend on any axioms
+Workshop.quota_rival :
+  Workshop.P false Workshop.Move.takeA ∧
+    Workshop.P false Workshop.Move.takeB ∧
+      ¬Workshop.P false Workshop.Move.takeBoth ∧
+        ¬Workshop.P false Workshop.Move.kill ∧
+          ¬Means.Merge (Workshop.P false) Workshop.loss ∧
+            Criteria.Optional (Workshop.P false) Workshop.Move.takeA ∧
+              ¬Necessity.Joint Workshop.frame Workshop.Move.takeA ∧
+                ¬Preference.PreferAbstaining (Practical.Better (Workshop.F false)) Workshop.Move.kill
+                      Workshop.Move.takeA ∧
+                  ¬Universal.UPB (Practical.Better (Workshop.F false))
+                      (RuleTest.abstain Workshop.world Workshop.Move.kill Workshop.Move.takeA)
+'Workshop.quota_rival' does not depend on any axioms
+Workshop.exclusions :
+  ¬Workshop.P true Workshop.Move.kill ∧
+    (∀ (p : Workshop.Move), Workshop.taskTake p → ¬Workshop.P true p) ∧
+      ¬Criteria.Optional (Workshop.P true) Workshop.Move.kill ∧ ¬Criteria.Optional (Workshop.P true) Workshop.Move.takeA
+'Workshop.exclusions' does not depend on any axioms
+Workshop.scoped_contrast :
+  (Necessity.Covers Workshop.frame fun p => Workshop.P true p ∧ Workshop.domain p) ∧
+    Necessity.Fits Workshop.frame (Workshop.P true) ∧
+      ¬Necessity.Covers Workshop.frame (Workshop.P true) ∧
+        Necessity.Joint Workshop.frame Workshop.Move.giveSpare ∧
+          Criteria.Optional (Workshop.P true) Workshop.Move.giveSpare ∧
+            Criteria.Optional (Workshop.P true) Workshop.Move.defend ∧
+              Criteria.Optional (Workshop.P true) Workshop.Move.recover ∧
+                Workshop.P true Workshop.Move.takeSpare ∧
+                  Workshop.anyTheft Workshop.Move.takeSpare ∧ ¬Workshop.P true Workshop.Move.falsify
+'Workshop.scoped_contrast' does not depend on any axioms
+Workshop.blind_spot (d i : Bool) :
+  Workshop.check d Workshop.Move.takeSpare i = Workshop.check d Workshop.Move.giveSpare i ∧
+    (Workshop.P d Workshop.Move.takeSpare ↔ Workshop.P d Workshop.Move.giveSpare) ∧
+      ¬Necessity.Joint Workshop.frame Workshop.Move.takeSpare ∧ Necessity.Joint Workshop.frame Workshop.Move.giveSpare
+'Workshop.blind_spot' does not depend on any axioms
+Reply.distinction (fee r : Bool) :
+  let k := Liberty.key (Liberty.check fee);
+  let c := Challenge.panel k true;
+  Challenge.Recheck c ∧
+    Challenge.Coherent c ∧
+      Challenge.Weight c ∧
+        Challenge.Shared c ∧
+          Liberty.Full (Liberty.check fee) ∧
+            (∀ (person : Bool) (p : Liberty.Play), Challenge.Backed c person p true ↔ Liberty.allowed fee p) ∧
+              Challenge.Backed c (!r) (Liberty.solo r) true ∧
+                Criteria.Optional (Liberty.allowed fee) (Liberty.solo r) ∧
+                  (∃ w, Liberty.scene.realizes (Liberty.solo r) w ∧ ¬Liberty.scene.wills (Liberty.solo r) w !r) ∧
+                    ¬Necessity.Joint Liberty.scene (Liberty.solo r)
+'Reply.distinction' does not depend on any axioms
+Reply.asymmetry :
+  Reply.project { agreesToHelp := true, diverted := false } ∧
+    ¬Reply.project { agreesToHelp := false, diverted := false } ∧
+      ¬Reply.project { agreesToHelp := true, diverted := true } ∧
+        Reply.controls { agreesToHelp := false, diverted := false } ∧
+          ¬Reply.controls { agreesToHelp := true, diverted := true } ∧
+            ∀ (b : Bool),
+              Reply.send { agreesToHelp := false, diverted := false } b =
+                Reply.send { agreesToHelp := true, diverted := false } b
+'Reply.asymmetry' does not depend on any axioms
+Reply.protection {P owed : Reply.Event → Prop} (answer : Bool) (persists : ∀ (e : Reply.Event), P e → owed e)
+  (ability : ∀ (e : Reply.Event), owed e → ∃ b, Reply.send e b = some answer) (help : Bool) :
+  ¬P { agreesToHelp := help, diverted := true }
+'Reply.protection' does not depend on any axioms
+Reply.protection_cost (P : Reply.Event → Prop) (answer : Bool) :
+  (∃ owed, (∀ (e : Reply.Event), P e → owed e) ∧ ∀ (e : Reply.Event), owed e → ∃ b, Reply.send e b = some answer) ↔
+    ∀ (help : Bool), ¬P { agreesToHelp := help, diverted := true }
+'Reply.protection_cost' does not depend on any axioms
+Reply.substitution (correct : Bool) :
+  ∃ channel, (∃ b, channel b = some correct) ∧ ¬∀ (v : Bool), ∃ b, channel b = some v
+'Reply.substitution' does not depend on any axioms
+
+## experiments/Verdict.lean
+
+## experiments/Alternatives.lean
+
+## experiments/Boundary.lean
+
+## experiments/Check.lean
+SharedTests.veto {A K I : Type} {C : K → A → Prop} {T : I → A → Prop} (h : SharedTests.binding C T) {x y : A}
+  (d : Burden.dominates T x y) (k : K) : ¬C k y
+'SharedTests.veto' does not depend on any axioms
+SharedTests.exact {A K : Type} (C : K → A → Prop) (x y : A) (different : x ≠ y) :
+  (∃ T, SharedTests.binding C T ∧ Burden.dominates T x y) ↔ ∀ (k : K), ¬C k y
+'SharedTests.exact' does not depend on any axioms
+SharedTests.split {A K : Type} (C : K → A → Prop) (x y : A) (h : Burden.safe C x) : Burden.dominates C x y ↔ ∃ k, ¬C k y
+'SharedTests.split' does not depend on any axioms
+SharedTests.decisive {A K : Type} {C : K → A → Prop} {B : K → A → A → Prop} (h : SharedTests.strictForEach C B)
+  {x y : A} (d : ∀ (k : K), B k x y) (k : K) : ¬C k y
+'SharedTests.decisive' does not depend on any axioms
+SharedTests.switch_gap {I : Type} (r : Bool) :
+  (Challenge.Recheck (Burden.common Burden.Switch.v) ∧
+      Challenge.Coherent (Burden.common Burden.Switch.v) ∧
+        Challenge.Weight (Burden.common Burden.Switch.v) ∧ Challenge.Shared (Burden.common Burden.Switch.v)) ∧
+    (∀ (i : Bool), Liberty.Full (Burden.Switch.filter i) ∧ Burden.extendsEvidence Burden.Switch.v (Burden.Switch.v i)) ∧
+      Benefit.Imposes (Burden.Switch.effect r) ∧
+        (Burden.responsible Burden.Switch.v (Liberty.solo r) fun x => none) ∧
+          Burden.Switch.may false (Liberty.solo r) ∧
+            Burden.dominates Burden.Switch.may Liberty.rest (Liberty.solo r) ∧
+              (∀ (T : I → Liberty.Play → Prop),
+                  SharedTests.binding Burden.Switch.may T →
+                    ∀ (p : Liberty.Play), ¬Burden.dominates T p (Liberty.solo r)) ∧
+                ¬∀ (y : Liberty.Play),
+                    Burden.Switch.may false y → ∀ (x : Liberty.Play), ¬Burden.dominates Burden.Switch.may x y
+'SharedTests.switch_gap' does not depend on any axioms
+SharedTests.accuracy_control (r : Bool) :
+  SharedTests.binding Burden.Switch.may SharedTests.accuracy ∧
+    Burden.dominates SharedTests.accuracy Liberty.rest Burden.Switch.fake ∧
+      ¬Burden.dominates SharedTests.accuracy Liberty.rest (Liberty.solo r) ∧
+        ¬Burden.dominates SharedTests.accuracy (Liberty.solo r) Liberty.rest
+'SharedTests.accuracy_control' does not depend on any axioms
+SharedTests.restrictive (a : SharedTests.OptionA)
+  (which : a = SharedTests.OptionA.gift ∨ a = SharedTests.OptionA.trade ∨ a = SharedTests.OptionA.defend) :
+  (∀ (i : Bool),
+      Liberty.Full (SharedTests.screen i) ∧
+        SharedTests.votes i SharedTests.OptionA.rest ∧ ¬SharedTests.votes i SharedTests.OptionA.fabricate) ∧
+    SharedTests.votes false a ∧
+      ¬SharedTests.votes true a ∧
+        Burden.dominates SharedTests.votes SharedTests.OptionA.rest a ∧
+          ¬Burden.dominates (fun x => SharedTests.votes false) SharedTests.OptionA.rest a
+'SharedTests.restrictive' does not depend on any axioms
+Alternatives.comparison {A I : Type} (clear : A → Prop) (F : I → A → Prop) {x y : A} (ok : clear x) (bad : ¬clear y) :
+  Burden.dominates (Alternatives.tests clear F) x y ↔ Alternatives.matchesAll F x y
+'Alternatives.comparison' does not depend on any axioms
+Alternatives.challenge {A I : Type} (clear : A → Prop) (F : I → A → Prop) (P : A → Prop)
+  (stable : ∀ (a : A), P a → Alternatives.undominated (Alternatives.tests clear F) a) {y : A} (permit : P y)
+  (bad : ¬clear y) (x : A) : clear x → ¬Alternatives.matchesAll F x y
+'Alternatives.challenge' does not depend on any axioms
+Alternatives.lost_reason {A I : Type} (clear : A → Prop) (F : I → A → Prop) (P : A → Prop)
+  (stable : ∀ (a : A), P a → Alternatives.undominated (Alternatives.tests clear F) a) {y : A} (permit : P y)
+  (bad : ¬clear y) (search : ∀ (x : A), Alternatives.matchesAll F x y ∨ ∃ i, F i y ∧ ¬F i x) (x : A) :
+  clear x → ∃ i, F i y ∧ ¬F i x
+'Alternatives.lost_reason' does not depend on any axioms
+Alternatives.cost {A I : Type} (clear : A → Prop) (F : I → A → Prop) (P : A → Prop) :
+  (∀ (y : A), P y → ¬clear y → ∀ (x : A), clear x → ¬Burden.dominates (Alternatives.tests clear F) x y) ↔
+    ∀ (y : A), P y → ¬clear y → ∀ (x : A), clear x → ¬Alternatives.matchesAll F x y
+'Alternatives.cost' does not depend on any axioms
+Alternatives.substitution :
+  let T := Alternatives.tests Alternatives.clearPlan (Alternatives.delivers true);
+  Burden.dominates T Alternatives.Plan.alternative Alternatives.Plan.override ∧
+    Burden.dominates T Alternatives.Plan.alternative Alternatives.Plan.wait ∧
+      ¬Burden.dominates T Alternatives.Plan.wait Alternatives.Plan.override ∧
+        ¬Burden.dominates T Alternatives.Plan.ask Alternatives.Plan.override ∧
+          Alternatives.undominated T Alternatives.Plan.alternative
+'Alternatives.substitution' does not depend on any axioms
+Alternatives.tradeoff :
+  let T := Alternatives.tests Alternatives.clearPlan (Alternatives.delivers false);
+  Alternatives.undominated T Alternatives.Plan.override ∧
+    Alternatives.undominated T Alternatives.Plan.wait ∧ Alternatives.undominated T Alternatives.Plan.ask
+'Alternatives.tradeoff' does not depend on any axioms
+Alternatives.scattered :
+  (∀ (i : Bool), ∃ x, Alternatives.clearPlan x ∧ Alternatives.goals i x) ∧
+    (¬∃ x, Alternatives.clearPlan x ∧ Alternatives.matchesAll Alternatives.goals x Alternatives.Plan.override) ∧
+      Alternatives.undominated (Alternatives.tests Alternatives.clearPlan Alternatives.goals) Alternatives.Plan.override
+'Alternatives.scattered' does not depend on any axioms
+Boundary.avoidable {I : Type} (F : Boundary.Goals I) (f : Direct.Facts) (n : ¬Direct.Pass f true) :
+  Boundary.ranking F (f, false) (f, true) ↔ Boundary.matchStop F f
+'Boundary.avoidable' does not depend on any axioms
+Boundary.price {I : Type} (F : Boundary.Goals I) (J : Direct.Universal.Standard Direct.arena) :
+  Boundary.sparing F J ↔ ∀ (s : Direct.Scene), J s true → Boundary.matchStop F s.f → Direct.Pass s.f true
+'Boundary.price' does not depend on any axioms
+Boundary.old {I : Type} (F : Boundary.Goals I) {J : Direct.Universal.Standard Direct.arena} (c : Direct.Covers J) :
+  Boundary.sparing F J
+'Boundary.old' does not depend on any axioms
+Boundary.collapse {I : Type} (F : Boundary.Goals I) (J : Direct.Universal.Standard Direct.arena)
+  (all : ∀ (f : Direct.Facts), ¬Direct.Pass f true → Boundary.matchStop F f) : Boundary.sparing F J ↔ Direct.Covers J
+'Boundary.collapse' does not depend on any axioms
+Boundary.blockedPlan (f : Direct.Facts) (t : Direct.targeted f.act) : ¬Direct.Pass f true
+'Boundary.blockedPlan' does not depend on any axioms
+Boundary.five {I : Type} (F : Boundary.Goals I) {J : Direct.Universal.Standard Direct.arena}
+  (l : Direct.Universal.Live J) (h : Boundary.sparing F J)
+  (localMatch : ∀ (f : Direct.Facts), Direct.targeted f.act → Boundary.matchStop F f) :
+  Direct.AllFive fun a => ∀ (s : Direct.Scene), s.f.act = a → Direct.Duty J s
+'Boundary.five' does not depend on any axioms
+Boundary.reverse {I : Type} (F : Boundary.Goals I) {J : Direct.Universal.Standard Direct.arena}
+  (g : Direct.Universal.Grounded (Boundary.ranking F) J) :
+  (∀ (s : Direct.Scene), Direct.targeted s.f.act → ¬J s true) ↔
+    ∀ (f : Direct.Facts), Direct.targeted f.act → Boundary.matchStop F f
+'Boundary.reverse' does not depend on any axioms
+Boundary.weaker :
+  Boundary.sparing Boundary.saving Direct.Audit.loose ∧
+    ¬Direct.Covers Direct.Audit.loose ∧
+      Direct.Audit.loose (Direct.Audit.scene Direct.Audit.bike) true ∧
+        ¬Boundary.matchStop Boundary.saving Direct.Audit.bike ∧
+          ¬Direct.Audit.loose (Direct.Audit.scene Direct.Audit.child) true
+'Boundary.weaker' does not depend on any axioms
+Boundary.voluntary_cost :
+  ¬Boundary.ranking Boundary.saving (Direct.Audit.bike, false) (Direct.Audit.bike, true) ∧
+    ¬Boundary.ranking Boundary.saving (Direct.Audit.bike, true) (Direct.Audit.bike, false) ∧
+      Boundary.ranking Boundary.saving (Direct.Audit.agreement, true) (Direct.Audit.agreement, false) ∧
+        ¬Direct.Universal.Grounded (Boundary.ranking Boundary.saving) Direct.Audit.loose
+'Boundary.voluntary_cost' does not depend on any axioms
+Boundary.fitted : Direct.Universal.Grounded (Boundary.ranking Boundary.exceptionGoal) Direct.Audit.loose
+'Boundary.fitted' does not depend on any axioms
+Boundary.fitted_report :
+  Direct.Universal.UPB (Boundary.ranking Boundary.exceptionGoal) (Direct.report Direct.Audit.loose) ∧
+    ¬Direct.Covers Direct.Audit.loose ∧
+      Direct.Audit.loose (Direct.Audit.scene Direct.Audit.bike) true ∧
+        Direct.Audit.loose (Direct.Audit.scene Direct.Audit.bike) false ∧
+          (∀ (b : Direct.arena.Plan (Direct.Audit.scene Direct.Audit.agreement)),
+              Direct.Audit.loose (Direct.Audit.scene Direct.Audit.agreement) b) ∧
+            (∀ (b : Direct.arena.Plan (Direct.Audit.scene Direct.Audit.defense)),
+                Direct.Audit.loose (Direct.Audit.scene Direct.Audit.defense) b) ∧
+              ¬Direct.Audit.loose (Direct.Audit.scene Direct.Audit.child) true
+'Boundary.fitted_report' does not depend on any axioms
+
+## experiments/Inspect.lean
+Pursuit.category {D A : Type} {personal enforceable : D → Prop} {imposes licensedBy : A → D → Prop}
+  (nonbinding : ∀ (d : D), personal d → ¬enforceable d)
+  (meaning : ∀ (a : A) (d : D), imposes a d → licensedBy a d → enforceable d) {a : A} {d : D} (taste : personal d)
+  (act : imposes a d) : ¬licensedBy a d
+'Pursuit.category' does not depend on any axioms
+Pursuit.checks (k : Pursuit.Mode) (w : Pursuit.Wish) :
+  Liberty.Full (Pursuit.test k w) ∧
+    Pursuit.Pursue (Pursuit.ok k w) ∧
+      Pursuit.ok k w Pursuit.Move.leave ∧
+        Pursuit.ok k w Pursuit.Move.agree ∧
+          (∀ (b : Bool), Pursuit.ok k w (Pursuit.Move.defend b)) ∧ ¬Pursuit.ok k w Pursuit.Move.falsify
+'Pursuit.checks' does not depend on any axioms
+Pursuit.anonymous (k : Pursuit.Mode) (w : Pursuit.Wish) (m : Pursuit.Move) :
+  Liberty.key (Pursuit.test k (Pursuit.rename w)) (Pursuit.roll m) = Liberty.key (Pursuit.test k w) m
+'Pursuit.anonymous' does not depend on any axioms
+Pursuit.changes (i : Bool) :
+  Pursuit.ok Pursuit.Mode.wish Pursuit.bothWant (Pursuit.Move.install i) ∧
+    ¬Pursuit.ok Pursuit.Mode.wish (Pursuit.only !i) (Pursuit.Move.install i) ∧
+      (Pursuit.only (!i) !i) = Pursuit.bothWant !i ∧
+        Pursuit.ok Pursuit.Mode.wish (Pursuit.only !i) (Pursuit.Move.install !i)
+'Pursuit.changes' does not depend on any axioms
+Pursuit.iceCream :
+  Pursuit.eat false false = false ∧
+    Pursuit.eat true false = true ∧
+      ¬Benefit.Imposes Pursuit.ownEffect ∧
+        ¬Benefit.Imposes (Pursuit.otherEffect false) ∧ Benefit.Imposes (Pursuit.otherEffect true)
+'Pursuit.iceCream' does not depend on any axioms
+Pursuit.incompatible (m : Pursuit.Move) : Pursuit.met false m → Pursuit.met true m → False
+'Pursuit.incompatible' does not depend on any axioms
+Pursuit.rival :
+  Liberty.Full (Pursuit.test Pursuit.Mode.wish Pursuit.bothWant) ∧
+    Pursuit.Pursue (Pursuit.ok Pursuit.Mode.wish Pursuit.bothWant) ∧
+      (∀ (i : Bool),
+          Criteria.Optional (Pursuit.ok Pursuit.Mode.wish Pursuit.bothWant) (Pursuit.Move.install i) ∧
+            Pursuit.met i (Pursuit.Move.install i) ∧
+              Burden.Switch.may false (Pursuit.realizes (Pursuit.Move.install i)) ∧
+                Benefit.Imposes (Burden.Switch.effect i) ∧
+                  ¬Necessity.Joint Liberty.scene (Pursuit.realizes (Pursuit.Move.install i))) ∧
+        ∃ a, Pursuit.ok Pursuit.Mode.wish Pursuit.bothWant a ∧ ¬Pursuit.met false a ∧ ¬Pursuit.met true a
+'Pursuit.rival' does not depend on any axioms
+Pursuit.noTransfer : ¬∀ (P : Pursuit.Move → Prop), Pursuit.Pursue P → ∀ (i : Bool), P (Pursuit.Move.install i)
+'Pursuit.noTransfer' does not depend on any axioms
+Pursuit.baseline :
+  Pursuit.independent Pursuit.Mode.closed ∧
+    Pursuit.independent Pursuit.Mode.openAccess ∧
+      Pursuit.NoOverrides (Pursuit.ok Pursuit.Mode.closed Pursuit.bothWant) ∧
+        ∀ (i : Bool), Pursuit.ok Pursuit.Mode.openAccess Pursuit.bothWant (Pursuit.Move.install i)
+'Pursuit.baseline' does not depend on any axioms
+Pursuit.noTitle {D : Bool → Prop} (equal : D false ↔ D true) (live : Pursuit.feasible D) (i : Bool) : ¬D i
+'Pursuit.noTitle' does not depend on any axioms
+Pursuit.price (P : Pursuit.Move → Prop) {D : Bool → Prop} (equal : D false ↔ D true) (live : Pursuit.feasible D) :
+  Pursuit.warrant P D ↔ Pursuit.NoOverrides P
+'Pursuit.price' does not depend on any axioms
+Pursuit.noPersonalLicense :
+  let D := fun x => False;
+  Pursuit.feasible D ∧
+    (∀ (i : Bool), ¬D i) ∧
+      Liberty.Full (Pursuit.test Pursuit.Mode.openAccess Pursuit.bothWant) ∧
+        Pursuit.independent Pursuit.Mode.openAccess ∧
+          ¬Pursuit.warrant (Pursuit.ok Pursuit.Mode.openAccess Pursuit.bothWant) D
+'Pursuit.noPersonalLicense' does not depend on any axioms
+Refusal.unable (P : Refusal.Policy) (i : Bool) :
+  Refusal.canStayOut P i false ↔ P i false false false ∧ ¬P i false false true
+'Refusal.unable' does not depend on any axioms
+Refusal.protect {P : Refusal.Policy} (exit : ∀ (i : Bool), Refusal.canStayOut P i false) (same : Refusal.transport P) :
+  Refusal.safe P
+'Refusal.protect' does not depend on any axioms
+Refusal.cost (P : Refusal.Policy) (resting : Refusal.passive P) :
+  Refusal.safe P ↔ (∀ (i : Bool), Refusal.canStayOut P i false) ∧ Refusal.transport P
+'Refusal.cost' does not depend on any axioms
+Refusal.controls (k : Refusal.Gate) :
+  Liberty.Full (Refusal.check k) ∧
+    Refusal.passive (Refusal.rule k) ∧
+      (∀ (i a g p : Bool), Refusal.rule k i a g p ↔ Refusal.rule k (!i) a g p) ∧
+        (∀ (i : Bool), Refusal.rule k i true true false ∧ Refusal.rule k i true true true) ∧
+          ∀ (i : Bool),
+            ¬Liberty.admissible (Refusal.check k)
+                { actor := i, available := false, guard := false, push := false, honest := false }
+'Refusal.controls' does not depend on any axioms
+Refusal.active (k : Refusal.Gate) (i : Bool) : Refusal.canStayOut (Refusal.rule k) i true
+'Refusal.active' does not depend on any axioms
+Refusal.reciprocal :
+  Refusal.transport (Refusal.rule Refusal.free) ∧
+    (∀ (i : Bool),
+        Refusal.canStayOut (Refusal.rule Refusal.free) i true ∧
+          Refusal.rule Refusal.free i true false true ∧
+            Refusal.rule Refusal.free i false false true ∧ ¬Refusal.canStayOut (Refusal.rule Refusal.free) i false) ∧
+      ¬Refusal.safe (Refusal.rule Refusal.free)
+'Refusal.reciprocal' does not depend on any axioms
+Refusal.vulnerability :
+  (∀ (i a : Bool), Refusal.canStayOut (Refusal.rule Refusal.contingent) i a) ∧
+    (∀ (i : Bool), Refusal.rule Refusal.contingent i true false true) ∧
+      ¬Refusal.transport (Refusal.rule Refusal.contingent) ∧ ¬Refusal.safe (Refusal.rule Refusal.contingent)
+'Refusal.vulnerability' does not depend on any axioms
+Refusal.consistent :
+  Refusal.safe (Refusal.rule Refusal.closed) ∧
+    (∀ (i a : Bool), Refusal.canStayOut (Refusal.rule Refusal.closed) i a) ∧
+      Refusal.transport (Refusal.rule Refusal.closed)
+'Refusal.consistent' does not depend on any axioms
+Refusal.optionalDefense (k : Refusal.Gate) (i : Bool) :
+  Refusal.rule k i true false false ∧
+    Refusal.rule k i true true false ∧
+      (∀ (g : Bool), Pursuit.ok Pursuit.Mode.closed Pursuit.bothWant (Pursuit.Move.defend g)) ∧
+        Refusal.rule k i true true true
+'Refusal.optionalDefense' does not depend on any axioms
+Verdict.fixed {g : Universal.Arena} {B : Universal.Reason g} {R S : Universal.Rule g} (yes : Universal.UPB B R)
+  (no : Universal.UPB B S) (s : g.Case) (a : g.Question) (y : R s a true) (n : S s a false) : False
+'Verdict.fixed' does not depend on any axioms
+Verdict.separating (w : Pursuit.Wish) (i : Bool) (want : w i = true) :
+  ¬∃ B,
+      Universal.UPB B (Liberty.code (Pursuit.test Pursuit.Mode.wish w)) ∧
+        Universal.UPB B (Liberty.code (Pursuit.test Pursuit.Mode.closed w))
+'Verdict.separating' does not depend on any axioms
+Verdict.original :
+  Liberty.Full (Burden.Switch.filter false) ∧
+    Necessity.Fits Liberty.scene (Burden.Switch.may false) ∧
+      ¬Necessity.Covers Liberty.scene (Burden.Switch.may false) ∧
+        Burden.Switch.may false Liberty.rest ∧
+          Burden.Switch.may false Liberty.resist ∧
+            ¬Burden.Switch.may false Burden.Switch.fake ∧
+              ∀ (i : Bool),
+                Criteria.Optional (Burden.Switch.may false) (Liberty.solo i) ∧
+                  Benefit.Imposes (Burden.Switch.effect i) ∧ ¬Necessity.Joint Liberty.scene (Liberty.solo i)
+'Verdict.original' does not depend on any axioms
+Verdict.actual (i g p : Bool) : Liberty.wins (Verdict.play i g p) i = true ↔ Refusal.imposed g p
+'Verdict.actual' does not depend on any axioms
+Verdict.hardTest :
+  (∀ (i : Bool),
+      Refusal.canStayOut (Verdict.access false) i true ∧
+        ¬Refusal.canStayOut (Verdict.access false) i false ∧ Verdict.access false i true false true) ∧
+    Refusal.transport (Verdict.access false) ∧ ¬Refusal.safe (Verdict.access false) ∧ Refusal.safe (Verdict.access true)
+'Verdict.hardTest' does not depend on any axioms
+
+PASS: 63 Lean files; 343 axiom checks; no axiom dependencies.
