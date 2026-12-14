@@ -6,6 +6,8 @@ Bob is asleep. Alice takes his unlocked bicycle against his standing wishes. No 
 
 [Assumptions](ASSUMPTIONS.md) · [Counterexamples](COUNTEREXAMPLES.md) · [Citation and reuse](RIGHTS.md)
 
+**Reading edition:** Download [docs/index.html](docs/index.html) and open it in a browser. Its links point to the exact source revision. To regenerate after committing the manuscript and proofs, run `python3 render.py` with Pandoc, Beautiful Soup 4 and full Git history. The reader needs no external assets. Building it does not enable GitHub Pages.
+
 ## Start here: the unlocked bicycle
 
 Read §§1.1–1.4. [Imposition](slim/Imposition.lean) has no project imports. Read `Loss`, `Share` and `Test`, then `exclude`, `duty` and `price`. Under these definitions the test is exactly the exclusion of opposed initiated losses. For the quick standalone check use Lean 4.12.0:
