@@ -60,54 +60,61 @@ The labels A1–A7 are ours. They distinguish the rules of reasoning, the facts 
 
 ## What would we have to accept instead?
 
-Consider each assumption in the argument that uses it. Sometimes the alternative contradicts itself. Sometimes it makes perfectly good logical sense and asks us to live with a striking result. The examples below distinguish what a denial commits us to from one way a rival rule could work.
+Imagine you’re helping put on a school concert. Here are seven things you might hear at rehearsal. What would it take to accept each explanation?
 
-### A1. Can the very same ride be both permitted and forbidden?
+### A1. Is the piano in tune?<a id="a1-can-the-very-same-ride-be-both-permitted-and-forbidden"></a>
 
-At the end of a hearing, the judge says, “Alice had permission to make that trip. Alice did not have permission to make that trip.” You ask whether the loan expired halfway through, or whether the judge is comparing two different rules. Neither, says the judge. One rule, one trip, one verdict. Accepting both answers means accepting a contradiction. A rule that lets Alice choose either riding or staying home says something quite different.
+The tuner hands you a report: “Middle C is in tune. Middle C is not in tune.”
 
-### A2. Would changing the names change the verdict?
+“Before and after the repair?”
 
-Two neighbors each make a bicycle. Each refuses the other a loan. In otherwise identical circumstances Alice may take Bob’s bicycle, but Bob may not take Alice’s. Why? “Because she’s Alice.” Abandon universality and at least one verdict can turn on who gets to be Alice. A prior promise to Alice would be an explanation, but it would also change the example.
+“No, at the same instant, by the same test. Both statements are true.”
 
-### A3. Is an equal chance to impose enough?
+### A2. What’s the time limit?<a id="a2-would-changing-the-names-change-the-verdict"></a>
 
-At eight o’clock Alice wants to ride away on Bob’s bicycle. Bob needs it to get to work. “No,” he says. “Leave it here.” Alice replies, “But I’d let you take mine.”
+Alice submits a four-minute recording. The audition panel says it’s too long. You change just the name on the file to Bob’s. Now it fits. “How do you work out the time limit?” you ask. “Three minutes for Alice. Five for Bob.”
 
-Ask them both **the same question at the same time**: “Do you want Alice to ride away on Bob’s bicycle now?” Alice says yes. Bob says no. Whether Bob might want to ride Alice’s bicycle tomorrow answers a different question.
+### A3. Which night did they agree on?<a id="a3-is-an-equal-chance-to-impose-enough"></a>
 
-Could we get two yeses? Certainly. Suppose Bob freely agrees to lend Alice the bicycle for the ride. She can wheel the same bicycle out of the same gate at eight o’clock. But now we have a loan. As Molyneux points out, the owner’s opposition is what distinguishes the theft in this example from a voluntary transfer.[5] **We made agreement possible by changing the very fact we were asked to preserve.**
+Bob has booked the only piano for six each evening. The organizer asks both players, “Shall we give Bob’s hour to Alice?”
 
-Now turn the question around. If Alice leaves the bicycle alone, does everyone get what they want? No. Alice still wants the ride. **A conflict of preferences tells us that someone will be disappointed either way. It does not tell us who ought to yield.**
+- **Tonight:** Alice says yes. Bob says no.
+- **Tomorrow:** Alice says no. Bob says yes.
 
-A3 asks a narrower question. If Alice walks away, she misses a ride she wanted. If she takes the bicycle, she removes Bob’s option of riding it to work. Bob has standing over its use. A3 therefore tests permission for the taking. It does not require Alice to like the alternative.
+“I have a yes from each of you,” says the organizer, handing Alice the key for tonight.
 
-A critic can accept the whole description and still reject A3: “I agree that Bob says no. I deny that Alice needs a possible yes.” The critic need not call a loan a theft. What the critic must accept is at least one case in which a rule permits someone to take away another person’s option even though the two cannot will that act together. What justifies giving Alice’s wish priority over Bob’s refusal here? Offering Bob a turn tomorrow leaves that question unanswered.
+**Which night got two yeses?** The organizer has borrowed Bob’s yes from tomorrow. Can the two agree on tonight while Bob’s answer for tonight is still no?
 
-### A4. What should Alice have done?
+### A4. How do you submit the form?<a id="a4-what-should-alice-have-done"></a>
 
-“Taking the bicycle was forbidden.” Alice asks, “Then should I have left it alone?” “That too was forbidden.” She suggests asking again, walking home or waiting until morning. All three count as refraining from this taking. If neither taking nor refraining is allowed, even perfect knowledge and good will cannot help her comply. Someone who accepts genuine moral dilemmas might allow such a case. What would make an ordinary decision about borrowing a bicycle such a dilemma?
+The entry form has one box. Tick it and the screen says, “This box must be empty.” Leave it empty and the screen says, “This box must be ticked.” What would a correctly filled-in form look like?
 
 ### A5. Whom did we forget to ask?
 
-A committee votes unanimously to lend Bob’s bicycle. Nobody asks Bob. When he objects, the chair explains, “We didn’t weigh your answer and decide other claims were stronger. We never counted your answer at all.” Now imagine the same committee choosing a volunteer for a medical demonstration and treating the volunteer’s refusal as irrelevant. If the person whose bicycle or body is at stake has no standing, the committee can claim it consulted everyone whose answer counts. Disputing whether Bob actually owns the bicycle is a different objection.
+The orchestra votes to use Bob’s violin as a spare. Bob asks, “Was I outvoted?”
 
-### A6. Can an aggressor veto a defense?
+“No. We counted everyone’s vote except yours.”
 
-Alice grabs Bob’s arm. Bob pulls free. Alice objects that he has deprived her of the option of continuing to hold him. If we count her continued grip as an option protected by A3 and treat pulling free as a new initiation, Alice can use her objection to rule out Bob’s escape. A theory that draws no distinction here needs some other reason why the person who starts the restraint cannot insist that it continue. Distinguishing a defense leaves room for Bob to pull free without requiring him to resist.
+“Whose vote would you leave out if you picked a different violin?”
 
-### A7. When would a yes be enough?
+“The owner’s.”
 
-Imagine a form with a single box marked *Agreed*. What could that box conceal?
+### A6. Who interrupted the song?<a id="a6-can-an-aggressor-veto-a-defense"></a>
 
-- **Assent:** Bob reads the loan terms, understands them and is free to choose. He never agrees. Can Alice fill in the box because he could have said yes?
-- **Freedom:** Bob signs only because Alice threatens him. Does obtaining the signature cure the threat?
-- **Information:** Alice tells Bob he is signing a repair receipt. The document purports to transfer ownership. Did his signature authorize a gift?
-- **Capacity:** An adult appeals to a child’s apparent agreement to sexual contact. Can that appearance supply the capacity the child lacks?
+Halfway through Bob’s song, Alice presses the mute button on his microphone. Bob presses it again so the audience can hear him. The stage manager counts two button presses and reports two interruptions. At what point did Bob interrupt his own song?
 
-Dropping a safeguard leaves the corresponding gap unless we replace it. There is also a deeper objection: someone might keep all four conditions for *consent* but deny that *permission* requires it. Such a rule must allow at least one initiation without valid authorization. It need not allow every example above. The question for that rule is which exception it defends, and why.
+### A7. Who volunteered for the solo?<a id="a7-when-would-a-yes-be-enough"></a>
 
-We can now test the simplest case. Nobody is confused about the owner, nobody claims an emergency, and nobody has to guess what the owner wanted. Does Bob really have to lock his bicycle to keep his no in force?
+The director announces, “We have four volunteers!” You ask how each one signed up.
+
+- **Assent:** “She thought about it. She never gave me an answer.”
+- **Freedom:** “He tried to click no. The form wouldn’t let him finish until he clicked yes.”
+- **Information:** “She said yes. I told her the part was in the chorus.”
+- **Capacity:** “My two-year-old says yes to every question. He can’t understand what I’m asking yet.”
+
+The director can assign a solo without a volunteer. But how many volunteers are on that list?
+
+The tuner asks us to believe a contradiction. The organizer has another way out: “I know Bob said no. Our booking system lets me give his hour to Alice anyway.” That system can work exactly as designed. What it gives up is the requirement that both players could agree to the very change it makes. Now let’s see what that distinction means for the bicycle.
 
 ## 1. The difference between asking and imposing
 
