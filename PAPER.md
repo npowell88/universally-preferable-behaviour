@@ -4,9 +4,27 @@
 
 ## Abstract
 
-**Universally Preferable Behaviour (UPB)** is Stefan Molyneux’s attempt to establish moral rules by reason. In *Universally Preferable Behaviour: A Rational Proof of Secular Ethics*, he uses “universally preferable” to mean “objectively required.” The question is what everyone ought to do, even when someone wants to do the opposite.[1] In *Essential Philosophy*, he gives a simple example. If I put five dollars in your hand because I want you to have it, I cannot then accuse you of stealing it.[5]
+Suppose a country votes to abolish slavery. Overnight, owning another person becomes illegal. **What made it wrong the day before the vote?**
 
-Under the assumptions set out below, this reconstruction of UPB proves five duties: **do not murder, rape, sexually abuse a child, assault or steal.** It also explains why the owner of an unlocked bicycle need not stay awake to keep a refusal in force. Two rules can apply equally to everyone and still disagree about whether someone may ride away with it. The proof identifies the premise that decides between them: must the rule answer to the owner’s refusal even when it grants everyone the same liberty?
+Stefan Molyneux wrote *Universally Preferable Behaviour: A Rational Proof of Secular Ethics* to find a way of answering questions like this by reason, without appealing to the authority of God or the state. He wanted a way to test a moral theory as openly as a scientist tests a theory about the natural world.[1]
+
+This paper reconstructs part of his argument. Under the assumptions stated below, we prove five duties: **do not murder, rape, sexually abuse a child, assault or steal.** We use the Lean 4 proof checker to show how two rules that treat everyone alike can disagree about theft, and to identify the premise that decides between them.
+
+## Why seek a proof of secular ethics?
+
+Imagine trying to make the case for abolition **before** the vote. “It’s against the law” is false. “Most people here oppose it” might be false too. “I wouldn’t want to be a slave” tells us something important about you. How do you get from there to a duty that binds the person who wants to own you?
+
+This is the ambition behind **Universally Preferable Behaviour (UPB)**. In a moral argument, Molyneux uses “universally preferable” to mean “objectively required.” He is asking what each of us ought to do even when we would rather do the opposite.[1]
+
+For Molyneux, the stakes range from how we raise children to how nations justify war. He worries that we teach children to accept our customs as moral truths long before they can question them. And he asks why putting on a uniform can turn an act we would otherwise condemn into one we praise.[1]
+
+**A proof would give the person being told to obey a way to check the rule.** A child who understands why she mustn’t hit her brother can ask, “Doesn’t that reason also apply when you hit me?” Citizens asked to support a war can ask which facts justify the use of force and whether those same facts would justify it if the countries traded places.
+
+A secular proof could travel across borders and generations. People of different faiths, or of none, could examine each step without first agreeing about God. They could pass on the reasoning along with the conclusion, so their children could check it, correct it and apply it to cases their parents never imagined.
+
+That would give us a way to tell moral progress from a change in fashion. If we could show why no one may own another person, we could explain why even a lone dissenter was right before the vote. We could also turn the same test on practices our own generation takes for granted.
+
+To test the method, start with a much smaller question. What distinguishes a gift from a theft? Consider Molyneux’s example in *Essential Philosophy*. If I put five dollars in your hand because I want you to have it, I cannot then accuse you of stealing it.[5] My agreement changes what you may do. What difference does my refusal make?
 
 ## What the rules protect
 
@@ -426,7 +444,7 @@ For the broader consent argument start with [the standalone proof](slim/Prohibit
 
 ## Sources
 
-[1] https://freedomain.com/freedomain_books/universally-preferable-behaviour-a-rational-proof-of-secular-ethics/full-text — Stefan Molyneux. Universally Preferable Behaviour: A Rational Proof of Secular Ethics. See “UPB: Ethics or Aesthetics?”, the phrases “objectively required” and “enforceable subset of UPB”, “Premise 4: Correction Requires Universal Preferences,” the first test §3, the murder test, “Testing ‘Theft’,” and “Self-Defense.”
+[1] https://freedomain.com/freedomain_books/universally-preferable-behaviour-a-rational-proof-of-secular-ethics/full-text — Stefan Molyneux. Universally Preferable Behaviour: A Rational Proof of Secular Ethics. See the Foreword, “The ‘Null Zone’,” “The Future” and “Conclusions” for the aims of the project. For the argument, see “UPB: Ethics or Aesthetics?”, the phrases “objectively required” and “enforceable subset of UPB”, “Premise 4: Correction Requires Universal Preferences,” the first test §3, the murder test, “Testing ‘Theft’,” and “Self-Defense.”
 [2] https://raw.githubusercontent.com/morganthomas/upb-fixed/dcd00d649f7e7ddd7cd003bcc18d3f3f512758f6/Limitations.md — Morgan Thomas. Known Limitations of the Jurisdiction-Route Formalization. Revision dcd00d6.
 [3] https://raw.githubusercontent.com/morganthomas/upb-fixed/dcd00d649f7e7ddd7cd003bcc18d3f3f512758f6/UPBJurisdiction.lean — Morgan Thomas. UPBJurisdiction.lean. Revision dcd00d6, especially JurisdictionUPB and no_take_from_owner.
 [4] https://plato.stanford.edu/entries/rights — Leif Wenar and Rowan Cruft. “Rights.” Stanford Encyclopedia of Philosophy, 2025 revision. See the discussion of privileges and claims.
