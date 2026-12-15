@@ -62,13 +62,13 @@ Alice wants to ride Bob’s bicycle tonight. The bicycle is unlocked and ready t
 
 A *case* tells us what Alice proposes and the circumstances. A *plan* is one of the choices we’re considering. Here there are two: ride away on the bicycle or refrain from taking that ride. A *standard* tells us which plans are morally permissible. We can keep the case exactly the same and try out different standards.
 
-Suppose we agree about everything Bob said but disagree about whether Alice may ride. Where could our arguments part company? We’ll keep the labels A1–A7 so we can follow each idea through the examples. They don’t stand for seven independent moral assumptions.
+Suppose we agree about everything Bob said but disagree about whether Alice may ride. Do we disagree about who has a say, or about what a refusal means for Alice’s choice? To tell the difference, we’ll separate the logic and definitions from the requirements we place on a moral standard.
 
-### A1. Consistency
+### Consistency<a id="a1-consistency"></a>
 
 **A statement and its negation cannot both be true in the same respect in the same case.**
 
-A1 is a rule of reasoning. Suppose a rulebook says, “Alice may ride tonight.” Compare two possible entries on the next page:
+Suppose a rulebook says, “Alice may ride tonight.” Compare two possible entries on the next page:
 
 - “Alice is forbidden to ride tonight.” This contradicts the first entry. One says yes and the other says no to **the same question**.
 - “Alice may leave the bicycle where it is tonight.” This answers **a different question**. A standard can allow Alice to choose either plan, even though she can’t carry out both.
@@ -79,9 +79,9 @@ Why can’t a standard [honor both the permission and the prohibition](proof/Fra
 
 ### Whose answer do we record?
 
-*Standing* means having a say about the option under discussion. It tells us [whose position to record](slim/Imposition.lean#L1-L13) for the person affected by the act. Imagine Bob and Carol standing beside the bicycle. Both have opinions about the ride. Defining *standing* hasn’t told us which person has it. We’ll give our answer under A5.
+*Standing* means having a say about the option under discussion. It tells us [whose position to record](slim/Imposition.lean#L1-L13) for the person affected by the act. Imagine Bob and Carol standing beside the bicycle. Both have opinions about the ride. Defining *standing* hasn’t told us which person has it. We’ll return to [who has a say](#standing-who-has-a-say) when we state the moral premises.
 
-### A6. Initiation, defense and emergency
+### Initiation, defense and emergency<a id="a6-initiation-defense-and-emergency"></a>
 
 **Each case specifies whether the act starts an intervention, qualifies as a defense or occurs in an emergency.**
 
@@ -140,35 +140,35 @@ Lean calls this possibility [`Joint`](proof/Direct.lean#L13-L15). If Bob’s act
 
 We can ask two questions about a standard even before we know how it treats Bob’s refusal. Does it treat like cases alike? Does it give people a way to comply?
 
-### A2. Universality
+### Uniformity: treating like cases alike<a id="a2-universality"></a>
 
 **For any two cases with the same relevant facts, a plan is permitted in one if and only if the corresponding plan is permitted in the other.**
 
-This defines what we mean by a *uniform* standard. We have two further choices to defend: which facts count as relevant, and why a moral standard should be uniform in those facts.
+This is the sense of *universality* we use when we call a standard *uniform*. We have two further choices to defend: which facts count as relevant, and why a moral standard should be uniform in those facts.
 
 Lean calls this [uniformity](proof/Frame.lean#L90-L91). Imagine two descriptions of a proposed ride. In the first, Alice wants to ride Bob’s bicycle and Bob has refused. In the second, Bob wants to ride Alice’s bicycle and Alice has refused. The names have changed places, but in both cases the person proposing the ride faces the same answer from the owner.
 
-Which [facts must match](proof/Frame.lean#L132-L139) for A2 to apply?
+Which [facts must match](proof/Frame.lean#L132-L139) for uniformity to require the same verdict?
 
 - **The act:** what someone proposes to do, in what circumstances, and any conditions the description puts on the parties or on consent.
-- **Each person’s decision, by role:** compare rider with rider and owner with owner. For each, keep the same answers about agreement, freedom, information and capacity (A7).
+- **Each person’s decision, by role:** compare rider with rider and owner with owner. For each, keep the same answers about agreement, freedom, information and capacity.
 - **Two further facts:** whether the act saves resources and whether it stops a current attack.
 
-The model records names, group labels, a wish and an allegation separately. **A uniform standard** cannot change its verdict on the strength of those differences alone. Changing the owner’s answer from no to yes is different: now A2 no longer requires the two verdicts to match. It doesn’t require them to differ either.
+The model records names, group labels, a wish and an allegation separately. **A uniform standard** cannot change its verdict on the strength of those differences alone. Changing the owner’s answer from no to yes is different: uniformity now allows the verdicts to differ, but doesn’t require them to.
 
-Compare riding with riding, then refraining with refraining. A standard that permits the ride in both otherwise identical cases gives a uniform answer about riding. So does one that forbids it in both. **A2 tells us when the answers must match. It doesn’t tell us which answer to give.**
+Compare riding with riding, then refraining with refraining. A standard that permits the ride in both otherwise identical cases gives a uniform answer about riding. So does one that forbids it in both. **Uniformity tells us when the answers must match. It doesn’t tell us which answer to give.**
 
-### A4. A way to comply
+### A way to comply<a id="a4-a-way-to-comply"></a>
 
 **In every case, the standard must permit at least one plan.**
 
 Lean calls this [`Live`](proof/Frame.lean#L93). Imagine a standard that says, “Alice mustn’t ride away.” You might expect that leaving the bicycle alone is allowed. But what if the standard also rules that out?
 
-A1 and A4 catch different problems. Forbidding both plans gives the same answer, “no,” to two different questions. There’s no contradiction of the kind in A1. The problem is that Alice has no way to comply.
+A standard can be consistent and still leave Alice no way to comply. Forbidding both plans gives the same answer, “no,” to two different questions. That’s different from saying both yes and no to the same question.
 
-A4 allows a standard to permit just one plan or both. It doesn’t tell us which plan to choose. To see how it helps establish a duty, suppose we’ve already proved that the standard cannot permit the ride:
+The standard can leave Alice a way to comply by permitting one plan or both. To see how this requirement helps establish a duty, suppose we’ve already proved that the standard cannot permit the ride:
 
-1. At least one plan must be permitted (A4).
+1. At least one plan must be permitted.
 2. Riding is ruled out, and there’s no third plan.
 3. Refraining is permitted and is the only permitted plan.
 
@@ -176,15 +176,15 @@ That last line is what the proof means by a *duty to refrain*.
 
 ## Moral premises
 
-### A5. Standing
+### Standing: who has a say?<a id="a5-standing"></a>
 
 **We take the affected person to have a say about their own body and their legitimately held property.**
 
-Suppose Bob owns the bicycle and Carol would like Alice to ride it. Why record Bob’s answer? **The case tells us who owns the bicycle. A5 says why that person has a say.** Change just the ownership to Carol and we record her answer instead. If the title is disputed, we have to settle it before we can use the example. Lean starts with the affected person already selected.
+Suppose Bob owns the bicycle and Carol would like Alice to ride it. Why record Bob’s answer? **The case tells us who owns the bicycle. The standing premise says why that person has a say.** Change just the ownership to Carol and we record her answer instead. If the title is disputed, we have to settle it before we can use the example. Lean starts with the affected person already selected.
 
 Bob needn’t be the only person with a say. He can offer Alice the bicycle and she can decline. So far we have said whose answer matters, without saying what a standard must do when that person refuses.
 
-### A3. When must joint willingness be possible?<a id="a3-could-both-people-will-this-very-act"></a>
+### The joint willingness test<a id="a3-when-must-joint-willingness-be-possible"></a><a id="a3-could-both-people-will-this-very-act"></a>
 
 **Suppose someone initiates an act that removes an option from a person who has a say over it. If the standard permits that act, it must be possible for both people to will that very act together, without changing the affected person’s position if they’ve already made up their mind.**
 
@@ -198,36 +198,36 @@ Read `∀ x` as “for every case.” The expression `f x` gives the facts of th
 
 **2. Does the standard permit the ride?** Yes. Our proposed rule permits both choices. In Lean, `p x true` says the standard permits Alice to perform the act. The other permission, `p x false`, says she may refrain. Only the first triggers the next question.
 
-**3. Could both answers be yes?** `Share` asks about the very ride the rule permits. Bob’s settled no makes that impossible. So this rule fails A3. Permission to leave the bicycle alone doesn’t rescue its permission to ride.
+**3. Could both answers be yes?** `Share` asks about the very ride the rule permits. Bob’s settled no makes that impossible. So this rule fails the joint willingness test. Permission to leave the bicycle alone doesn’t rescue its permission to ride.
 
-**Where did the moral judgment enter?** We defined what it means for Alice and Bob to be able to will the same act. A3 adds that every permission in scope must meet that condition. A critic can accept the definition, agree that the ride fails it, and still think Alice may ride. Conversely, even if Bob is willing, A3 doesn’t require anyone to permit the ride. Section 1.3 [checks how strong this premise is](slim/Imposition.lean#L79-L83).
+**Where did the moral judgment enter?** We defined what it means for Alice and Bob to be able to will the same act. The joint willingness test adds that a standard may permit an act in scope only if both people could will it. A critic can accept the definition, agree that the ride fails it, and still think Alice may ride. Conversely, even if Bob is willing, the test doesn’t require the standard to permit the ride. Section 1.3 [checks how strong this premise is](slim/Imposition.lean#L79-L83).
 
-### A7. When does permission require valid authorization?<a id="a7-could-both-people-validly-authorize-this-act"></a>
+### The authorization test<a id="a7-when-does-permission-require-valid-authorization"></a><a id="a7-could-both-people-validly-authorize-this-act"></a>
 
 **For every initiated intervention, if the standard permits it, there must be at least one way for both parties to validly authorize that very intervention while preserving the affected person’s actual decision.**
 
-Lean calls this [`Covers`](proof/Direct.lean#L55-L58). A7 applies to initiated interventions whether or not we’ve separately shown a loss of an option. It also asks more about the decision than A3 does.
+Lean calls this [`Covers`](proof/Direct.lean#L55-L58). The authorization test applies to every initiated intervention, whether or not we’ve shown a loss of an option. It also asks more of the affected person’s decision.
 
-The definition of a valid decision tells us how to check Bob’s answer. A7 tells us when the absence of a valid decision rules out permission.
+The definition of a valid decision tells us how to check Bob’s answer. The authorization test tells us when the absence of a valid decision rules out permission.
 
-**How does this differ from A3?** Go back to the version of the case where Bob is undecided. At eight he says, “I haven’t decided yet.” He’s free to refuse, has the relevant information and has capacity. Consider a standard that permits Alice to take the bicycle now, removing Bob’s option to use it.
+**When do the two tests give different answers?** Go back to the version of the case where Bob is undecided. At eight he says, “I haven’t decided yet.” He’s free to refuse, has the relevant information and has capacity. Consider a standard that permits Alice to take the bicycle now, removing Bob’s option to use it.
 
-- **A3 asks:** Could Bob be willing without reversing a settled answer? Yes. He hasn’t settled on an answer. A3 doesn’t rule out this permission.
-- **A7 asks:** Has Bob actually agreed, freely, with the relevant information and capacity? No. He hasn’t agreed. The proposed permission fails A7.
+- **Joint willingness:** Could Bob be willing without reversing a settled answer? Yes. He hasn’t settled on an answer, so this test leaves permission open.
+- **Authorization:** Has Bob actually agreed, freely, with the relevant information and capacity? No. He hasn’t agreed, so this test rules out permission.
 
-Now suppose that at eight Bob instead agrees freely, with the relevant information and capacity. His decision in that version of the case is valid. Even then, A7 doesn’t require the standard to permit the ride. It tells us what must be true *if* the standard permits it.
+Now suppose that at eight Bob instead agrees freely, with the relevant information and capacity. His decision in that version of the case is valid. Even then, the authorization test doesn’t require the standard to permit the ride. It tells us what must be true *if* the standard permits it.
 
 ### Which premises does each proof use?
 
-- **The opposed act (§1).** We supply the person with standing, the initiation, the loss of an option and the settled refusal. A3 rules out permission. We don’t need A7. The lost option is use of the bicycle in one case and continued life in the case of an opposed premeditated killing.
-- **The five descriptions (§4).** The descriptions and the conditions on valid decisions rule out joint authorization. A7 rules out permission. We don’t also need A3 or a separate finding of settled opposition.
-- **The duty in either proof.** A4 supplies a permitted choice. On our two-plan menu, that leaves only refraining. Neither direct proof uses A2 to establish the prohibition. We use A2 to compare general rules, including a rival in §2.
+- **The opposed act (§1).** We supply the person with standing, the initiation, the loss of an option and the settled refusal. The [joint willingness test](#the-joint-willingness-test) rules out permission without appealing to authorization. The lost option is use of the bicycle in one case and continued life in the case of an opposed premeditated killing.
+- **The five descriptions (§4).** The descriptions and the conditions on valid decisions rule out joint authorization. The [authorization test](#the-authorization-test) rules out permission. We don’t need the joint willingness test or a separate finding of settled opposition.
+- **The duty in either proof.** Requiring [a way to comply](#a-way-to-comply) means at least one plan must be permitted. Once we rule out acting, only refraining remains. Neither proof needs uniformity to establish the prohibition. We use uniformity to compare general rules, including a rival in §2.
 
 ## Where could we disagree?<a id="what-would-we-have-to-accept-instead"></a>
 
 Imagine you’re helping put on a school concert. In each example, ask what you would have to change: the description of what happened, the meaning of a word, or the rule for deciding what someone may do.
 
-### A1. Is the piano in tune?<a id="a1-can-the-very-same-ride-be-both-permitted-and-forbidden"></a>
+### Consistency: Is the piano in tune?<a id="a1-is-the-piano-in-tune"></a><a id="a1-can-the-very-same-ride-be-both-permitted-and-forbidden"></a>
 
 The tuner hands you a report: “Middle C is in tune. Middle C is not in tune.”
 
@@ -235,11 +235,11 @@ The tuner hands you a report: “Middle C is in tune. Middle C is not in tune.�
 
 “No, at the same instant, by the same test. Both statements are true.”
 
-### A2. What’s the time limit?<a id="a2-would-changing-the-names-change-the-verdict"></a>
+### Uniformity: What’s the time limit?<a id="a2-whats-the-time-limit"></a><a id="a2-would-changing-the-names-change-the-verdict"></a>
 
 Alice submits a four-minute recording. The audition panel says it’s too long. You change just the name on the file to Bob’s. Now it fits. “How do you work out the time limit?” you ask. “Three minutes for Alice. Five for Bob.”
 
-### A3. Which take?<a id="a3-may-alice-take-bobs-turn-anyway"></a><a id="a3-did-they-agree"></a><a id="a3-which-night-did-they-agree-on"></a><a id="a3-is-an-equal-chance-to-impose-enough"></a>
+### Joint willingness: Which take?<a id="a3-which-take"></a><a id="a3-may-alice-take-bobs-turn-anyway"></a><a id="a3-did-they-agree"></a><a id="a3-which-night-did-they-agree-on"></a><a id="a3-is-an-equal-chance-to-impose-enough"></a>
 
 Alice and Bob record their duet twice. Both have a say in which take they enter for the concert. Once Alice submits one, Bob can no longer enter the other.
 
@@ -251,15 +251,15 @@ Consider a rule that permits Alice to submit either take. **Is there a take they
 
 Now check the rule’s other permission. **Could they both agree to Alice sending the second take?** Only if Bob changed his mind.
 
-Both submissions fall within A3’s scope: Alice makes the entry, and Bob loses the option of entering the other take. So for **each** take the rule permits Alice to send, A3 asks, “Could they both be willing for her to send **this one**?”
+Both submissions fall within the scope of the joint willingness test: Alice makes the entry, and Bob loses the option of entering the other take. For **each** take the rule permits Alice to send, the test asks, “Could they both be willing for her to send **this one**?”
 
-A critic could agree that the second take fails the joint willingness test and still allow Alice to send it. A3 would rule out that permission. To reject A3 you need only one exception within its scope, whether or not you think this is it.
+The first take passes that test. The rule still fails because it also permits the second. A critic could agree that the two players can’t both will the second submission on these facts and still think Alice may send it. To reject the premise, a critic needs only one such exception within its scope. It needn’t be this duet.
 
-### A4. How do you submit the form?<a id="a4-what-should-alice-have-done"></a>
+### A way to comply: How do you submit the form?<a id="a4-how-do-you-submit-the-form"></a><a id="a4-what-should-alice-have-done"></a>
 
 The entry form has one box. Tick it and the screen says, “This box must be empty.” Leave it empty and the screen says, “This box must be ticked.” What would a correctly filled-in form look like?
 
-### A5. What’s it got to do with Bob?<a id="a5-whom-did-we-forget-to-ask"></a>
+### Standing: What’s it got to do with Bob?<a id="a5-whats-it-got-to-do-with-bob"></a><a id="a5-whom-did-we-forget-to-ask"></a>
 
 Alice asks an engraver to carve her initials into the back of her violin. As he lifts it out of the case, she spots a familiar scratch.
 
@@ -271,11 +271,11 @@ Alice asks an engraver to carve her initials into the back of her violin. As he 
 
 Even if Bob says yes, the engraver can turn down the job. But if owning the violin gives Bob no say at all, why ask him rather than the next person who walks past the shop?
 
-### A6. Who interrupted the song?<a id="a6-can-an-aggressor-veto-a-defense"></a>
+### Initiation and defense: Who interrupted the song?<a id="a6-who-interrupted-the-song"></a><a id="a6-can-an-aggressor-veto-a-defense"></a>
 
 Halfway through Bob’s song, Alice presses the mute button on his microphone. Bob presses it again so the audience can hear him. The stage manager counts two button presses and reports two interruptions. Which press started the interruption? Which ended it? We can distinguish the acts before deciding whether either person was entitled to press the button.
 
-### A7. Who volunteered for the solo?<a id="a7-when-would-a-yes-be-enough"></a>
+### Authorization: Who volunteered for the solo?<a id="a7-who-volunteered-for-the-solo"></a><a id="a7-when-would-a-yes-be-enough"></a>
 
 The director announces, “We have four volunteers!” You ask how each one signed up.
 
@@ -284,9 +284,9 @@ The director announces, “We have four volunteers!” You ask how each one sign
 - **Information:** “She said yes. I told her the part was in the chorus.”
 - **Capacity:** “My two-year-old says yes to every question. He can’t understand what I’m asking yet.”
 
-How many volunteered? Each name on the list is missing a different condition for valid agreement. Now suppose the director admits this but says, “It’s still all right for me to make them sing.” That last claim challenges A7: the director would permit an intervention even though the singers haven’t validly agreed.
+How many volunteered? Each name on the list is missing a different condition for valid agreement. Now suppose the director admits this but says, “It’s still all right for me to make them sing.” That last claim challenges the authorization test: the director would permit an intervention even though the singers haven’t validly agreed.
 
-Now return to the bicycle. **Whose answer counts?** That’s the question behind A5. **What if the owner’s answer is a firm no?** That’s where A3 comes in.
+Now return to the bicycle. **Whose answer counts?** That’s a question of standing. **Could both people will the ride if the owner’s answer is a firm no?** That’s a question about joint willingness. We still need to explain how the answer bears on permission.
 
 ## 1. The difference between asking and imposing
 
@@ -327,11 +327,11 @@ Why hold Bob’s position fixed? If the only defense of Monday’s taking is tha
 Here is the [proof in four steps](slim/Imposition.lean):
 
 1. **Establish the intermediate result.** Keep Bob’s settled no fixed. If both parties willed this taking, Bob would will it. His answer to the same question would have to be both yes and no. So they cannot jointly will this taking (`no_share`). This step mentions no moral rule.
-2. **Identify the act to which A3 applies.** Bob owns the bicycle and has standing over its use (A5). Alice initiates the taking (A6). At five past eight, Bob could use the bicycle if Alice left it there and could not if she rode away with it. The taking removes an option. Alice merely asking would not.
-3. **Test permission.** Suppose Alice may take it. A3 (`Test`) then requires precisely the possibility of joint willing that step 1 ruled out. So the rule cannot permit the taking (`exclude_of_no_share`). This is the first moral verdict in the proof.
-4. **Establish the duty.** A4 requires at least one permitted choice. Since the choices are taking and refraining, only refraining remains, and it must be permitted (`duty_of_exclusion`).
+2. **Check the scope of the joint willingness test.** Bob owns the bicycle and has standing over its use. Alice initiates the taking. At five past eight, Bob could use the bicycle if Alice left it there and could not if she rode away with it. The taking removes an option. Alice merely asking would not.
+3. **Test permission.** Suppose Alice may take it. The joint willingness test (`Test`) then requires precisely the possibility of joint willing that step 1 ruled out. So the rule cannot permit the taking (`exclude_of_no_share`). This is the first moral verdict in the proof.
+4. **Establish the duty.** For Alice to have a way to comply, the standard must permit at least one choice. Since the choices are taking and refraining, only refraining remains, and it must be permitted (`duty_of_exclusion`).
 
-**Could someone accept step 1 and still permit the ride?** Yes. The [same-ride check](checks/ImpositionAudit.lean) (`same_ride`) holds the encounter fixed and compares two rules. The reciprocal rule of §6.8 lets Alice take the bicycle or leave it. It fails A3. The rule of §5 satisfies A3 and permits only leaving it. The disagreement is about what a permission must respect, not about whether Bob said no.
+**Could someone accept step 1 and still permit the ride?** Yes. The [same-ride check](checks/ImpositionAudit.lean) (`same_ride`) holds the encounter fixed and compares two rules. The reciprocal rule of §6.8 lets Alice take the bicycle or leave it. It fails the joint willingness test. The rule of §5 passes the test and permits only leaving it. The disagreement is about what a permission must respect, not about whether Bob said no.
 
 The combined results (`exclude` and `duty`) require no obligation for Bob to surrender, no obligation for Alice to exercise a permission and no premise about preserving agency or practical means. Bob need not resist.
 
@@ -339,7 +339,7 @@ The combined results (`exclude` and `duty`) require no obligation for Bob to sur
 
 Consider the objection **B**: “I may take your bicycle although you owe me nothing.” The answer under `Test` is no. Keeping Bob’s duties out of the claim does not change the exercise of Alice’s permission. [The audit](checks/ImpositionAudit.lean) checks the completed taking under the reciprocal rule of §6.8, where both keeping and taking are optional. That rule fails `Test` (`reciprocal`). The proof does not presume it requires Bob’s cooperation.
 
-The reverse direction matters. The model lets the prospective actor choose to act. The other person can be in favour, opposed, or unsettled. Only settled opposition prevents a shared willing profile (`share_iff`). Consequently, requiring `Test` is **equivalent** to forbidding all initiated losses of the specified kind over settled opposition (`price`). The contradiction in step 1 establishes an impossibility. A3 gives that impossibility its moral significance in step 3. Calling the latter a test of universality does not establish its authority.
+The reverse direction matters. The model lets the prospective actor choose to act. The other person can be in favour, opposed, or unsettled. Only settled opposition prevents a shared willing profile (`share_iff`). Consequently, requiring `Test` is **equivalent** to forbidding all initiated losses of the specified kind over settled opposition (`price`). The contradiction in step 1 establishes an impossibility. The joint willingness test gives that impossibility its moral significance in step 3. Calling the latter a test of universality does not establish its authority.
 
 A weaker claim says that Alice’s wish alone cannot create permission. Remove the wish and keep the rest of the facts fixed. If a rule already allowed the taking for another reason, it can still pass that weaker test. Section 2 supplies a concrete example (`rival_case`).
 
@@ -359,7 +359,7 @@ Return to the bicycle. Assume Bob made it from previously unclaimed materials, k
 
 Consider a rule that ordinarily requires authorization for initiating an intervention but makes an exception for taking property when doing so saves resources. Apply the exception to anyone in Alice’s circumstances. If Alice had made the bicycle and Bob wanted to take it, the rule would give Bob the same answer.
 
-Lean checks [this rival](proof/Audit.lean#L68) against the same bicycle case. It treats like cases alike, always leaves a permitted option and permits both taking and refraining here. Alice can refrain, so at least one of her choices passes the authorization test. Yet the taking fails both tests: Bob’s refusal rules out joint willingness and his lack of valid consent rules out joint authorization. [One rule therefore satisfies A2 and A4 while failing both A3 and A7](checks/ImpositionAudit.lean#L190-L199).
+Lean checks [this rival](proof/Audit.lean#L68) against the same bicycle case. It treats like cases alike, always leaves a permitted option and permits both taking and refraining here. Alice can refrain, so at least one of her choices passes the authorization test. Yet the taking fails both tests: Bob’s refusal rules out joint willingness and his lack of valid consent rules out joint authorization. [A uniform rule can leave a way to comply and still fail both permission tests](checks/ImpositionAudit.lean#L190-L199).
 
 Now consider a rule that permits **nothing**. It treats like cases alike. Can you name a permission it gives that fails either test? There isn’t one. Yet Alice cannot comply even by leaving the bicycle alone. [The second check](checks/ImpositionAudit.lean#L201-L208) shows why we need a way to comply as well as a restriction on permission.
 
@@ -410,8 +410,8 @@ Here is the argument for the bicycle. Suppose the rule permits taking. By the se
 Here are the three steps in Lean. You can stop after any one and see what has been established.
 
 1. **Definitions and case facts.** Four descriptions specify the absence of valid consent. In the fifth, the capacity condition rules it out. [None of the five admits joint authorization](proof/Direct.lean#L35-L53) (`blocked_joint`). This statement mentions no moral standard.
-2. **Add A7.** A permission would require the very joint authorization that step 1 excludes. [The standard cannot permit the act](proof/Direct.lean#L73-L88) (`exclude_target`). We haven’t used A4.
-3. **Add A4.** There must be a permitted choice. On the two-plan menu, [refraining is now a duty](proof/Direct.lean#L60-L71) (`only_refrain`). With a third option, excluding one would no longer select a unique remaining plan.
+2. **Apply the authorization test.** A permission would require the very joint authorization that step 1 excludes. [The standard cannot permit the act](proof/Direct.lean#L73-L88) (`exclude_target`). We haven’t yet required a way to comply.
+3. **Require a way to comply.** There must be a permitted choice. On the two-plan menu, [refraining is now a duty](proof/Direct.lean#L60-L71) (`only_refrain`). With a third option, excluding one would no longer select a unique remaining plan.
 
 ### Have we derived the authority of consent?
 
@@ -537,9 +537,9 @@ The [reverse checks](checks/DemandAudit.lean) locate the cost. `price` in [Deman
 
 ## 7. Conclusion
 
-Keep Bob’s refusal fixed. **Could they both will this ride?** No. That follows from the meaning of joint willingness. **May Alice ride?** A3 says no when she initiates the loss of an option over which Bob has standing. **Must she refrain?** Yes, if the standard leaves a way to comply and those are the only two choices. Alice can take the bicycle without Bob doing anything, so this argument rules out the reciprocal permission B even when Bob is asleep. It takes title as given.
+Keep Bob’s refusal fixed. **Could they both will this ride?** No. That follows from the meaning of joint willingness. **May Alice ride?** The joint willingness test says no when she initiates the loss of an option over which Bob has standing. **Must she refrain?** Yes, if the standard leaves a way to comply and those are the only two choices. Alice can take the bicycle without Bob doing anything, so this argument rules out the reciprocal permission B even when Bob is asleep. It takes title as given.
 
-The five-duty proof makes a different commitment. It requires valid authorization even where there is no settled refusal. We can define authorization and prove which acts lack it without settling why every permitted initiation must have it. That last requirement is A7.
+The five-duty proof makes a different commitment. It requires valid authorization even where there is no settled refusal. We can define authorization and prove which acts lack it without settling why every permitted initiation must have it. That last requirement is the authorization test.
 
 The open question is **why a rule permitting an initiated loss must answer to the affected party’s settled opposition**. Uniformity does not supply that principle, and ignoring the initiator’s private wish does not supply it either. The equivalence in §1.3 shows exactly where accepting the principle changes the result. Readers who accept it need no further argument about surrender. Readers seeking a deduction from impartiality alone have a checked counterexample to that inference.
 

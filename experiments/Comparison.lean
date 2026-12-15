@@ -137,14 +137,14 @@ theorem restricted : Live Audit.loose ∧ Uniform Audit.loose ∧
   · exact (localPrice l u (abstainWins (m := 1) (by decide))).mpr d
 
 -- Granting a comparison of material interests in one case is NOT granting
--- it in every case. A5 is sufficient for the local exclusion in this case.
+-- it in every case. Covers is sufficient for the local exclusion in this case.
 theorem oneWay {J : Standard arena} (l : Live J) (u : Uniform J) (a5 : Covers J) :
     Respects (readPolicy J bike 0) lostUse := by
   apply (localPrice l u (abstainWins (m := 1) (by decide))).mpr
   exact only_refrain l bike (fun h => Bool.false_ne_true (((Audit.cost J).mp a5 bike rfl h).1))
 
 -- Adding the *universal* zero-wish comparison for every failed initiation
--- would just recreate A5. A family of scores must be fixed, not fitted.
+-- would just recreate Covers. A family of scores must be fixed, not fitted.
 theorem globalPrice {J : Standard arena} (l : Live J) (u : Uniform J) (v : Scene → Score)
     (costly : ∀ s : Scene, s.f.act.context = .initiated → ¬ Joint s.f → Dominates (v s) false true) :
     (∀ s : Scene, s.f.act.context = .initiated → ¬ Joint s.f → Respects (readPolicy J s 0) (v s))

@@ -36,7 +36,7 @@ theorem sufficient {I G : Test} {J : Standard arena} (liveJ : Live J)
 theorem manufactured (I : Test) (J : Standard arena) : ∃ G, burden I G J :=
   ⟨fun s => J s true,fun _ _ ok => ok⟩
 
--- Even absence of assent is broader than an express refusal; still not A5.
+-- Even absence of assent is broader than an express refusal; still weaker than the authorization test.
 def noYes (s : Scene) := (s.f.w .recipient).assent = false
 def assentOnly : Standard arena := fun s p => p = true → initiated s →
   (s.f.w .recipient).assent = true

@@ -15,12 +15,12 @@ def principle (C : Tag) (P : Menu) (J : Standard arena) := ∀ s : Scene,
 
 def missing (s : Scene) := ¬ Valid (s.f.w .recipient)
 
-theorem from_A5 {C : Tag} {P : Menu} {J : Standard arena}
+theorem principle_of_covers {C : Tag} {P : Menu} {J : Standard arena}
     (sound : ∀ s, C s → missing s) (old : Covers J) : principle C P J := by
   intro s i c allowed
   exact (sound s c ((joint_iff _).mp (old s i allowed))).elim
 
-theorem to_A5 {C : Tag} {P : Menu} {J : Standard arena}
+theorem covers_of_principle {C : Tag} {P : Menu} {J : Standard arena}
     (scope : ∀ s : Scene, s.f.act.context = .initiated → missing s → C s)
     (noneDue : ∀ s : Scene, s.f.act.context = .initiated → missing s → ¬ independent P s)
     (h : principle C P J) : Covers J := by
@@ -34,7 +34,7 @@ theorem price (C : Tag) (P : Menu) (J : Standard arena)
     (sound : ∀ s, C s → missing s)
     (scope : ∀ s : Scene, s.f.act.context = .initiated → missing s → C s)
     (noneDue : ∀ s : Scene, s.f.act.context = .initiated → missing s → ¬ independent P s) :
-    principle C P J ↔ Covers J := ⟨to_A5 scope noneDue,from_A5 sound⟩
+    principle C P J ↔ Covers J := ⟨covers_of_principle scope noneDue,principle_of_covers sound⟩
 
 -- Local transport to the exact previous target, not necessarily all of Covers.
 theorem conditional_five {C : Tag} {P : Menu} {J : Standard arena}

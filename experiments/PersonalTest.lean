@@ -92,7 +92,7 @@ theorem subjects (u : Uniform J) : Transport (test J)
   · exact ⟨(),eq.mp h⟩
 
 -- Parameterized standards. Exempt permits the taking despite refusal.
--- Other actions keep the reference policy as a control; no blanket A5.
+-- Other actions keep the reference policy as a control; no blanket authorization requirement.
 def Accept (exempt : Facts → Prop) (f : Facts) (b : Bool) := Pass f b ∨ exempt f
 def code (e : Facts → Prop) : Standard arena := fun s b => Accept e s.f b
 def rank (e : Facts → Prop) : Reason arena := fun x y => Accept e x.1 x.2 ∧ ¬ Accept e y.1 y.2

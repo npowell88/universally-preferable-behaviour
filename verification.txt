@@ -333,16 +333,18 @@ Warrant.Game.fixed (R : Direct.Universal.Rule Warrant.Game.g)
   (pass : Direct.Universal.UPB (Warrant.Game.ranking Warrant.Game.screened) R) (s : Warrant.Game.Occasion)
   (n : s.undertaking = false) : ¬R s (Warrant.Game.press true) true
 'Warrant.Game.fixed' does not depend on any axioms
-Warrant.Scope.from_A5 {C : Warrant.Scope.Tag} {P : Warrant.Scope.Menu} {J : Direct.Universal.Standard Direct.arena}
-  (sound : ∀ (s : Direct.Scene), C s → Warrant.Scope.missing s) (old : Direct.Covers J) : Warrant.Scope.principle C P J
-'Warrant.Scope.from_A5' does not depend on any axioms
-Warrant.Scope.to_A5 {C : Warrant.Scope.Tag} {P : Warrant.Scope.Menu} {J : Direct.Universal.Standard Direct.arena}
+Warrant.Scope.principle_of_covers {C : Warrant.Scope.Tag} {P : Warrant.Scope.Menu}
+  {J : Direct.Universal.Standard Direct.arena} (sound : ∀ (s : Direct.Scene), C s → Warrant.Scope.missing s)
+  (old : Direct.Covers J) : Warrant.Scope.principle C P J
+'Warrant.Scope.principle_of_covers' does not depend on any axioms
+Warrant.Scope.covers_of_principle {C : Warrant.Scope.Tag} {P : Warrant.Scope.Menu}
+  {J : Direct.Universal.Standard Direct.arena}
   (scope : ∀ (s : Direct.Scene), s.f.act.context = Direct.Context.initiated → Warrant.Scope.missing s → C s)
   (noneDue :
     ∀ (s : Direct.Scene),
       s.f.act.context = Direct.Context.initiated → Warrant.Scope.missing s → ¬Warrant.Scope.independent P s)
   (h : Warrant.Scope.principle C P J) : Direct.Covers J
-'Warrant.Scope.to_A5' does not depend on any axioms
+'Warrant.Scope.covers_of_principle' does not depend on any axioms
 Warrant.Scope.price (C : Warrant.Scope.Tag) (P : Warrant.Scope.Menu) (J : Direct.Universal.Standard Direct.arena)
   (sound : ∀ (s : Direct.Scene), C s → Warrant.Scope.missing s)
   (scope : ∀ (s : Direct.Scene), s.f.act.context = Direct.Context.initiated → Warrant.Scope.missing s → C s)
@@ -395,7 +397,7 @@ Warrant.Scope.due_gap :
 'Ideas.weaken' does not depend on any axioms
 'Ideas.narrower' does not depend on any axioms
 'Ideas.separation' does not depend on any axioms
-'Ideas.returnOfA5' does not depend on any axioms
+'Ideas.covers_of_labelSafe_and_exclusion' does not depend on any axioms
 
 ## experiments/PersonalTest.lean
 

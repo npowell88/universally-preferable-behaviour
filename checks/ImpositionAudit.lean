@@ -188,7 +188,7 @@ theorem same_ride (i : Bool) :
   · exact fun test => exclude_of_no_share test eight facts.1 blocked grant.1
 
 -- The same uniform, live standard permits an opposed ride that fails both
--- descriptive tests. Neither moral condition follows from A2 and A4.
+-- descriptive tests. Neither moral condition follows from uniformity and a way to comply.
 theorem structure_without_bridges :
     ∃ j : Standard arena, Uniform j ∧ Live j ∧ Scope (event ride) ∧
       ¬ Imposition.Share (event ride) ∧ ¬ Joint ride.s.f ∧ j ride.s true ∧

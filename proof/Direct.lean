@@ -70,7 +70,7 @@ theorem only_refrain {J : Standard arena} (live : Live J) (s : Scene)
   obtain ⟨b,h⟩ := live s
   exact ⟨(all b h) ▸ h, all⟩
 
--- A7 alone suffices for exclusion. The actual decision can block Joint
+-- The authorization test (Covers) suffices for exclusion. The actual decision can block Joint
 -- even when the description leaves consent open.
 theorem exclude_of_no_joint {J : Standard arena} (cover : Covers J) (s : Scene)
     (i : s.f.act.context = .initiated) (no : ¬ Joint s.f) : ¬ J s true :=
