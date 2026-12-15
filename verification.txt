@@ -157,6 +157,15 @@ Direct.joint_iff (f : Direct.Facts) : Direct.Joint f ↔ Direct.Valid (f.w Direc
 'Direct.joint_iff' does not depend on any axioms
 Direct.blocked (a : Direct.Description) (t : Direct.targeted a) : a.context = Direct.Context.initiated ∧ ¬Direct.Share a
 'Direct.blocked' does not depend on any axioms
+Direct.blocked_joint (f : Direct.Facts) (t : Direct.targeted f.act) :
+  f.act.context = Direct.Context.initiated ∧ ¬Direct.Joint f
+'Direct.blocked_joint' does not depend on any axioms
+Direct.exclude_of_no_joint {J : Direct.Universal.Standard Direct.arena} (cover : Direct.Covers J) (s : Direct.Scene)
+  (i : s.f.act.context = Direct.Context.initiated) (no : ¬Direct.Joint s.f) : ¬J s true
+'Direct.exclude_of_no_joint' does not depend on any axioms
+Direct.exclude_target {J : Direct.Universal.Standard Direct.arena} (cover : Direct.Covers J) (s : Direct.Scene)
+  (t : Direct.targeted s.f.act) : ¬J s true
+'Direct.exclude_target' does not depend on any axioms
 Direct.only_refrain {J : Direct.Universal.Standard Direct.arena} (live : Direct.Universal.Live J) (s : Direct.Scene)
   (no : ¬J s true) : Direct.Duty J s
 'Direct.only_refrain' does not depend on any axioms
@@ -600,6 +609,8 @@ Imposition.share_iff (e : Imposition.Event) : Imposition.Share e ↔ e.stance �
 'Imposition.share_iff' does not depend on any axioms
 Imposition.no_share {e : Imposition.Event} (no : e.stance = some false) : ¬Imposition.Share e
 'Imposition.no_share' does not depend on any axioms
+Imposition.no_share_iff (e : Imposition.Event) : ¬Imposition.Share e ↔ e.stance = some false
+'Imposition.no_share_iff' does not depend on any axioms
 Imposition.exclude_of_no_share {X : Type} {F : X → Imposition.Event} {P : X → Bool → Prop} (test : Imposition.Test F P)
   (x : X) (scope : Imposition.Scope (F x)) (blocked : ¬Imposition.Share (F x)) : ¬P x true
 'Imposition.exclude_of_no_share' does not depend on any axioms
@@ -718,6 +729,22 @@ Imposition.Audit.reciprocal (i : Bool) :
             ¬Imposition.Test (fun v => Imposition.Audit.event (Imposition.Audit.opposedBike v))
                 (Imposition.Audit.menu Enforcement.Tests.Mode.reciprocal i)
 'Imposition.Audit.reciprocal' does not depend on any axioms
+Imposition.Audit.structure_without_bridges :
+  ∃ j,
+    Direct.Universal.Uniform j ∧
+      Direct.Universal.Live j ∧
+        Imposition.Scope (Imposition.Audit.event Imposition.Audit.ride) ∧
+          ¬Imposition.Share (Imposition.Audit.event Imposition.Audit.ride) ∧
+            ¬Direct.Joint Imposition.Audit.ride.s.f ∧
+              j Imposition.Audit.ride.s true ∧ ¬Imposition.Audit.Checks j ∧ ¬Direct.Covers j
+'Imposition.Audit.structure_without_bridges' does not depend on any axioms
+Imposition.Audit.exclusion_without_duty :
+  ∃ j,
+    Direct.Universal.Uniform j ∧
+      Imposition.Audit.Checks j ∧
+        Direct.Covers j ∧
+          ¬Direct.Universal.Live j ∧ ¬j Imposition.Audit.ride.s true ∧ ¬Direct.Duty j Imposition.Audit.ride.s
+'Imposition.Audit.exclusion_without_duty' does not depend on any axioms
 
 ## checks/Replay.lean
 
@@ -1784,4 +1811,4 @@ Verdict.hardTest :
     Refusal.transport (Verdict.access false) ∧ ¬Refusal.safe (Verdict.access false) ∧ Refusal.safe (Verdict.access true)
 'Verdict.hardTest' does not depend on any axioms
 
-PASS: 63 Lean files; 347 axiom checks; no axiom dependencies.
+PASS: 63 Lean files; 353 axiom checks; no axiom dependencies.

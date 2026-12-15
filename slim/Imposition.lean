@@ -4,6 +4,8 @@
 set_option autoImplicit false
 namespace Imposition
 
+-- A5 selects whose option and stance to record before constructing an Event.
+-- A6 supplies the classification. Neither field states a moral verdict.
 structure Event where
   initiated : Bool
   available : Bool → Bool
@@ -16,7 +18,7 @@ def Loss (e : Event) := e.available false = true ∧ e.available true = false
 def Scope (e : Event) := e.initiated = true ∧ Loss e
 inductive Role where | actor | affected
 
--- One profile, both roles, the same event. The prospective actor can
+-- Joint willability: one profile for both roles in the same event. The actor can
 -- choose to act. An unsettled stance can be completed, not a fixed refusal.
 def Share (e : Event) := ∃ w : Role → Bool,
   (∀ b, e.stance = some b → w .affected = b) ∧ ∀ r, w r = true
@@ -36,9 +38,16 @@ theorem share_iff (e : Event) : Share e ↔ e.stance ≠ some false := by
 theorem no_share {e : Event} (no : e.stance = some false) : ¬ Share e :=
   fun together => (share_iff e).mp together no
 
+-- Exactly which events fail? Still no standard or permission in the statement.
+theorem no_share_iff (e : Event) : ¬ Share e ↔ e.stance = some false := by
+  refine ⟨fun h => ?_, no_share⟩
+  cases Decidable.em (e.stance = some false) with
+  | inl no => exact no
+  | inr other => exact False.elim (h ((share_iff e).mpr other))
+
 variable {X : Type} {F : X → Event} {P : X → Bool → Prop}
--- The moral premise. A permission must cover that particular exercise;
--- being able to refrain cannot be its witness. Not a test of all wishes.
+-- A3 is the hypothesis `test : Test F P`, not a consequence of defining Share.
+-- The permission concerns this particular exercise; refraining cannot witness it.
 def Test (f : X → Event) (p : X → Bool → Prop) :=
   ∀ x, Scope (f x) → p x true → Share (f x)
 

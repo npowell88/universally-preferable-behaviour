@@ -2,7 +2,9 @@
 
 Suppose Alice takes Bob’s bicycle while he sleeps. Which part of the argument changes if it was a loan? Which part changes if we know nothing about Bob’s wishes? These questions separate three things the proof needs: who has standing, what that person wants, and what weight a rule gives their answer.
 
-The [paper’s opening](PAPER.md#what-we-assume) introduces A1–A7 and [tests each one](PAPER.md#what-would-we-have-to-accept-instead). A1 governs reasoning. A2 concerns general rules. The checklist below maps the short argument to A5 (standing), A6 (initiation), A3 (the same act) and A4 (a permitted choice). The wider consent argument uses A7. The numbers below are steps in the argument, not additional assumptions.
+A1–A7 are reference labels. The paper separates [logic](PAPER.md#logical-foundations) (A1), [definitions and case classifications](PAPER.md#definitions-and-scope) (including A6), [structural requirements](PAPER.md#structural-requirements) (A2 and A4) and [moral premises](PAPER.md#moral-premises) (A5 and the two alternative tests A3 and A7). The [concert examples](PAPER.md#where-could-we-disagree) illustrate the different kinds of disagreement.
+
+The [Lean counterexamples](checks/ImpositionAudit.lean#L190-L208) separate the requirements. `structure_without_bridges` supplies one uniform, live rule that fails both permission tests on the bicycle case. `exclusion_without_duty` supplies a uniform rule that satisfies both tests but permits neither plan. The former shows what A2 and A4 leave open; the latter shows why A4 matters for the duty.
 
 ## The short argument · paper §1
 
@@ -16,6 +18,6 @@ See [the complete short proof](slim/Imposition.lean) and [its applications](chec
 
 ## When opposition is unknown · paper §§3–4
 
-The five duties use [a stronger test](proof/Direct.lean). `Covers` requires a joint valid authorization for any permitted initiation. The case descriptions rule out such authorization; `Live` ensures a permitted alternative exists. The [authorization audit](proof/Audit.lean) explains how assent, freedom, information and capacity enter. The short argument alone cannot rule out every case of missing consent.
+The five duties use [a stronger test](proof/Direct.lean). `blocked_joint` rules out joint authorization from the descriptions and the conditions on valid decisions alone. `exclude_target` adds A7 (`Covers`) to rule out permission. `five` adds A4 (`Live`) to establish the duties. Neither A2 nor A3 is an additional hypothesis of `five`. The [authorization audit](proof/Audit.lean) explains how assent, freedom, information and capacity enter. The short argument alone cannot rule out every case of missing consent.
 
 The [counterexamples](COUNTEREXAMPLES.md) compare these commitments. The [Lean report](verification.txt) checks deductions from the stated inputs. It does not certify those inputs as moral truths.

@@ -7,7 +7,8 @@ This working paper (version 0.7) reconstructs part of Stefan Molyneux’s argume
 ## Table of contents
 
 - [Why seek a proof of secular ethics?](PAPER.md#why-seek-a-proof-of-secular-ethics) · [What the rules protect](PAPER.md#what-the-rules-protect) · [Why formalize the argument?](PAPER.md#why-formalize-a-moral-argument)
-- [Assumptions A1–A7](PAPER.md#what-we-assume) · [What would it mean to reject one?](PAPER.md#what-would-we-have-to-accept-instead)
+- [Logical foundations](PAPER.md#logical-foundations) · [Definitions and scope](PAPER.md#definitions-and-scope) · [Structural requirements](PAPER.md#structural-requirements) · [Moral premises](PAPER.md#moral-premises)
+- [Which premises does each proof use?](PAPER.md#which-premises-does-each-proof-use) · [Where could we disagree?](PAPER.md#where-could-we-disagree)
 
 1. [The difference between asking and imposing](PAPER.md#1-the-difference-between-asking-and-imposing)
 2. [A rule that treats everyone alike](PAPER.md#2-a-rule-that-treats-everyone-alike)
@@ -47,14 +48,16 @@ python3 verify.py --log replay.txt && diff -u verification.txt replay.txt
 The [verifier](verify.py) checks the Lean files against [their recorded hashes](sources.sha256), builds them in a fresh temporary directory with warnings treated as errors and checks the axiom reports. Look for:
 
 ```text
-PASS: 63 Lean files; 347 axiom checks; no axiom dependencies.
+PASS: 63 Lean files; 353 axiom checks; no axiom dependencies.
 ```
 
 If `diff` prints nothing and exits successfully, your report matches [the recorded run](verification.txt). If you see `Source mismatch`, check for local edits or line-ending changes before retrying. The verifier stopped before checking the proofs.
 
 ### 3. Inspect a result
 
-Search `replay.txt` for `Imposition.price`. Compare the statement with [the proof](slim/Imposition.lean) and §1.3 of the paper. The `↔` means the implication goes both ways: the test is exactly as strong as excluding the acts defined as `Opposed`. **“No axiom dependencies” does not mean “no assumptions.”** Lean checks the deduction; readers can still dispute the premises or the interpretation of Molyneux’s argument.
+Search `replay.txt` for `Imposition.no_share_iff`. Its statement mentions no moral rule. Then compare `Imposition.exclude_of_no_share` (adds `Test` and scope) with `Imposition.duty_of_exclusion` (needs a permitted choice). For the five descriptions, follow `Direct.blocked_joint` → `Direct.exclude_target` → `Direct.five`.
+
+Compare `Imposition.price` with [the proof](slim/Imposition.lean) and §1.3 of the paper. The `↔` means the implication goes both ways: the test is exactly as strong as excluding the acts defined as `Opposed`. **“No axiom dependencies” does not mean “no assumptions.”** Lean checks the deduction; readers can still dispute the premises or the interpretation of Molyneux’s argument.
 
 ## Proofs and examples
 

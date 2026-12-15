@@ -3,6 +3,12 @@ import Audit
 #print axioms Direct.joint_iff
 #check Direct.blocked
 #print axioms Direct.blocked
+#check Direct.blocked_joint
+#print axioms Direct.blocked_joint
+#check Direct.exclude_of_no_joint
+#print axioms Direct.exclude_of_no_joint
+#check Direct.exclude_target
+#print axioms Direct.exclude_target
 #check Direct.only_refrain
 #print axioms Direct.only_refrain
 #check Direct.exclude

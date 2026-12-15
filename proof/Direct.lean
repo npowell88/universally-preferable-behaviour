@@ -46,6 +46,12 @@ theorem blocked (a : Description) (t : targeted a) :
   · exact ⟨rfl,ordinary _ rfl⟩
   · exact ⟨rfl,ordinary _ rfl⟩
 
+-- From the description alone to the actual case, still without a standard.
+theorem blocked_joint (f : Facts) (t : targeted f.act) :
+    f.act.context = .initiated ∧ ¬ Joint f := by
+  obtain ⟨i, no⟩ := blocked _ t
+  exact ⟨i, fun ⟨w, real, _, valid⟩ => no ⟨w, real, valid⟩⟩
+
 -- Two plans: perform this intervention (true), or refrain (false).
 -- Covers is the proposed moral bridge. It mentions none of the five labels.
 def Covers (J : Standard arena) := ∀ s : Scene,
@@ -64,11 +70,22 @@ theorem only_refrain {J : Standard arena} (live : Live J) (s : Scene)
   obtain ⟨b,h⟩ := live s
   exact ⟨(all b h) ▸ h, all⟩
 
+-- A7 alone suffices for exclusion. The actual decision can block Joint
+-- even when the description leaves consent open.
+theorem exclude_of_no_joint {J : Standard arena} (cover : Covers J) (s : Scene)
+    (i : s.f.act.context = .initiated) (no : ¬ Joint s.f) : ¬ J s true :=
+  fun allowed => no (cover s i allowed)
+
 theorem exclude {J : Standard arena} (cover : Covers J) (s : Scene)
     (i : s.f.act.context = .initiated) (no : ¬ Share s.f.act) : ¬ J s true := by
-  intro allowed
-  obtain ⟨w,r,_,v⟩ := cover s i allowed
+  apply exclude_of_no_joint cover s i
+  rintro ⟨w,r,_,v⟩
   exact no ⟨w,r,v⟩
+
+theorem exclude_target {J : Standard arena} (cover : Covers J) (s : Scene)
+    (t : targeted s.f.act) : ¬ J s true := by
+  obtain ⟨i, no⟩ := blocked_joint s.f t
+  exact exclude_of_no_joint cover s i no
 
 theorem cases_of_target {P : Description → Prop} (h : ∀ a, targeted a → P a) :
     AllFive P :=
@@ -80,8 +97,7 @@ theorem five {J : Standard arena} (live : Live J) (cover : Covers J) :
     AllFive (fun a => ∀ s : Scene, s.f.act = a → Duty J s) := by
   apply cases_of_target
   rintro _ t s rfl
-  obtain ⟨i,no⟩ := blocked _ t
-  exact only_refrain live s (exclude cover s i no)
+  exact only_refrain live s (exclude_target cover s t)
 
 /-! Rule-level UPB, using the original abstract test.
 P4 choice: a passing plan decisively outranks a failing one. Abstention
