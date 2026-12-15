@@ -187,4 +187,24 @@ theorem same_ride (i : Bool) :
     exact Bool.false_ne_true (Option.some.inj (facts.2.symm.trans h))
   · exact fun test => exclude_of_no_share test eight facts.1 blocked grant.1
 
+-- The same uniform, live standard permits an opposed ride that fails both
+-- descriptive tests. Neither moral condition follows from uniformity and a way to comply.
+theorem structure_without_bridges :
+    ∃ j : Standard arena, Uniform j ∧ Live j ∧ Scope (event ride) ∧
+      ¬ Imposition.Share (event ride) ∧ ¬ Joint ride.s.f ∧ j ride.s true ∧
+      ¬ Checks j ∧ ¬ Covers j := by
+  obtain ⟨_,u,l,_,_,opp,yes,_,_,fails⟩ := rival_case
+  have target : targeted ride.s.f.act := .inr (.inr (.inr (.inr rfl)))
+  have notJoint := (blocked_joint ride.s.f target).2
+  exact ⟨loose,u,l,opp.1,no_share opp.2,notJoint,yes,fails,fun c => fails (from_consent c)⟩
+
+-- With no permitted plan, both restrictions hold but there is no duty.
+theorem exclusion_without_duty :
+    ∃ j : Standard arena, Uniform j ∧ Checks j ∧ Covers j ∧ ¬ Live j ∧
+      ¬ j ride.s true ∧ ¬ Duty j ride.s := by
+  refine ⟨fun _ _ => False, ?_, fun _ _ h => h.elim, fun _ _ h => h.elim,
+    fun l => (l ride.s).elim (fun _ h => h), id, fun d => d.1⟩
+  intro s a t b _
+  exact ⟨fun ⟨_,h,_⟩ => h.elim, fun ⟨_,h,_⟩ => h.elim⟩
+
 end Imposition.Audit

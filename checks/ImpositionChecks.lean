@@ -4,6 +4,8 @@ import ImpositionAudit
 #print axioms Imposition.share_iff
 #check Imposition.no_share
 #print axioms Imposition.no_share
+#check Imposition.no_share_iff
+#print axioms Imposition.no_share_iff
 #check Imposition.exclude_of_no_share
 #print axioms Imposition.exclude_of_no_share
 #check Imposition.exclude
@@ -40,3 +42,7 @@ import ImpositionAudit
 #print axioms Imposition.Audit.same_ride
 #check Imposition.Audit.reciprocal
 #print axioms Imposition.Audit.reciprocal
+#check Imposition.Audit.structure_without_bridges
+#print axioms Imposition.Audit.structure_without_bridges
+#check Imposition.Audit.exclusion_without_duty
+#print axioms Imposition.Audit.exclusion_without_duty

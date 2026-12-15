@@ -94,7 +94,7 @@ def named : Kind → Description
   | .bodilyForce => assault
   | .takingAnothersProperty => theft
 
-theorem returnOfA5 (same : labelSafe J)
+theorem covers_of_labelSafe_and_exclusion (same : labelSafe J)
     (no : ∀ s : Scene, targeted s.f.act → ¬ J s true) : Covers J := by
   intro s i ok
   apply (joint_iff _).mpr
@@ -156,5 +156,5 @@ theorem savings_matter :
 #print axioms weaken
 #print axioms narrower
 #print axioms separation
-#print axioms returnOfA5
+#print axioms covers_of_labelSafe_and_exclusion
 end Ideas

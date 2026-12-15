@@ -61,11 +61,11 @@ import Scope
 #check Warrant.Game.fixed
 #print axioms Warrant.Game.fixed
 -- Scope.lean:18
-#check Warrant.Scope.from_A5
-#print axioms Warrant.Scope.from_A5
+#check Warrant.Scope.principle_of_covers
+#print axioms Warrant.Scope.principle_of_covers
 -- Scope.lean:23
-#check Warrant.Scope.to_A5
-#print axioms Warrant.Scope.to_A5
+#check Warrant.Scope.covers_of_principle
+#print axioms Warrant.Scope.covers_of_principle
 -- Scope.lean:33
 #check Warrant.Scope.price
 #print axioms Warrant.Scope.price

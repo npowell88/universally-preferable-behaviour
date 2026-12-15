@@ -49,7 +49,7 @@ theorem refusalPrice {J : Standard arena} (u : Uniform J)
   exact p t personal r ((unchanged u s 1 true).mpr ok)
 
 -- Conversely, forbid just explicit refusals in the property cases but allow
--- an uninformed transfer. This distinguishes the narrower target from A5.
+-- an uninformed transfer. This distinguishes the narrower target from the authorization test.
 def apparent (f : Facts) := access f ∧ (f.w .recipient).assent = true
 def uninformed : Scene := Audit.scene ⟨Audit.agreement.act,offer {yes with informed := false},
   ⟨(fun h => nomatch h),(fun h => nomatch h.1)⟩,false,false⟩
